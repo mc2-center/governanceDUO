@@ -12,9 +12,6 @@
       "description": "The identifier associated with the award funding this study.",
       "oneOf": [
         {
-          "items": {
-            "type": "string"
-          },
           "title": "array",
           "type": "array"
         },
@@ -104,9 +101,6 @@
       "description": "DUO code - A data item that is used to indicate consent permissions for datasets and/or materials and relates to the purposes for which datasets and/or material might be removed, stored, or used.",
       "oneOf": [
         {
-          "items": {
-            "type": "string"
-          },
           "title": "array",
           "type": "array"
         },
@@ -185,9 +179,6 @@
       "description": "The list of diseases where data shared through this study is allowed to be reused.",
       "oneOf": [
         {
-          "items": {
-            "type": "string"
-          },
           "title": "array",
           "type": "array"
         },
@@ -202,9 +193,6 @@
       "description": "The list of countries where this data is not allowed to be accessed.",
       "oneOf": [
         {
-          "items": {
-            "type": "string"
-          },
           "title": "array",
           "type": "array"
         },
@@ -243,9 +231,6 @@
       "description": "The list of institutions where access to this data is restricted.",
       "oneOf": [
         {
-          "items": {
-            "type": "string"
-          },
           "title": "array",
           "type": "array"
         },
@@ -260,9 +245,6 @@
       "description": "Investigator(s) associated with the project. Multiple names should be provided as a comma-separated list.",
       "oneOf": [
         {
-          "items": {
-            "type": "string"
-          },
           "title": "array",
           "type": "array"
         }
@@ -338,9 +320,6 @@
       "description": "The list of research types in which reuse of this data is allowed.",
       "oneOf": [
         {
-          "items": {
-            "type": "string"
-          },
           "title": "array",
           "type": "array"
         },
@@ -360,9 +339,6 @@
       "description": "The list of country(ies) where the data associated with this study was generated. Maps to DUOplus1.",
       "oneOf": [
         {
-          "items": {
-            "type": "string"
-          },
           "title": "array",
           "type": "array"
         },
