@@ -1,1622 +1,1374 @@
 {
-  "$id": "http://example.com/AccessRequirement",
+  "$id": "http://example.com/AccessRequirement_validation",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "allOf": [
     {
       "if": {
         "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "RS"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "researchSpecificRestrictions": {}
-        },
-        "required": [
-          "researchSpecificRestrictions"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "DUOPlus4"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "dataPermission": {
-            "items": {
-              "enum": [
-                "Agreement",
-                "Attestation",
-                "Other",
-                "Award",
-                ""
-              ]
-            },
-            "maxItems": 4,
-            "type": "array"
-          }
-        },
-        "required": [
-          "dataPermission"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "DUOPlus5"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "dataTier": {
-            "items": {
-              "enum": [
-                "Anonymous",
-                "Private",
-                "Controlled",
-                "Open",
-                ""
-              ]
-            },
-            "maxItems": 4,
-            "type": "array"
-          }
-        },
-        "required": [
-          "dataTier"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "US"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "userSpecificRestriction": {}
-        },
-        "required": [
-          "userSpecificRestriction"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
+          "DataUseModifiers": {
             "enum": [
               "COL"
             ]
           }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
+        }
       },
       "then": {
         "properties": {
-          "collaborationRequired": {}
+          "CollaborationRequired": {
+            "not": {
+              "type": "null"
+            }
+          }
         },
         "required": [
-          "collaborationRequired"
+          "CollaborationRequired"
         ]
       }
     },
     {
       "if": {
         "properties": {
-          "dataUseModifiers": {
+          "DataUseModifiers": {
             "enum": [
-              "DUOPlus3"
+              "DSR"
             ]
           }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
+        }
       },
       "then": {
         "properties": {
-          "deidentificationType": {
-            "items": {
-              "enum": [
-                "ExpertDetermination",
-                "SafeHarbor",
-                "HIPPA_LDS",
-                "Other",
-                "Anonymized",
-                "Pseudonymized",
-                ""
-              ]
-            },
-            "maxItems": 6,
-            "type": "array"
+          "DiseaseSpecificResearch": {
+            "not": {
+              "type": "null"
+            }
           }
         },
         "required": [
-          "deidentificationType"
+          "DiseaseSpecificResearch"
         ]
       }
     },
     {
       "if": {
         "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "GSR"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "geographicalRestriction": {
-            "items": {
-              "enum": [
-                "AX",
-                "MV",
-                "RS",
-                "PR",
-                "LY",
-                "KW",
-                "CA",
-                "LC",
-                "NE",
-                "AL",
-                "DM",
-                "GP",
-                "IR",
-                "TK",
-                "TW",
-                "SY",
-                "UG",
-                "MQ",
-                "AT",
-                "UZ",
-                "KP",
-                "SV",
-                "RO",
-                "TL",
-                "MG",
-                "ZA",
-                "VA",
-                "TF",
-                "SN",
-                "VE",
-                "LT",
-                "EC",
-                "ST",
-                "UA",
-                "UY",
-                "ZW",
-                "ER",
-                "GT",
-                "CG",
-                "PG",
-                "BW",
-                "TR",
-                "AU",
-                "NU",
-                "NZ",
-                "MH",
-                "RE",
-                "TM",
-                "IM",
-                "TH",
-                "TT",
-                "IE",
-                "SM",
-                "IT",
-                "JP",
-                "DK",
-                "AF",
-                "KZ",
-                "PF",
-                "PW",
-                "DJ",
-                "GY",
-                "MX",
-                "NA",
-                "FI",
-                "TJ",
-                "CH",
-                "AS",
-                "AE",
-                "BO",
-                "SC",
-                "GE",
-                "BA",
-                "IO",
-                "HR",
-                "GR",
-                "TO",
-                "EG",
-                "IN",
-                "JM",
-                "BB",
-                "GI",
-                "SL",
-                "SO",
-                "LV",
-                "GA",
-                "DE",
-                "HT",
-                "IQ",
-                "PY",
-                "TZ",
-                "NG",
-                "HK",
-                "PE",
-                "HU",
-                "PS",
-                "BG",
-                "BY",
-                "FO",
-                "MW",
-                "SG",
-                "MZ",
-                "BM",
-                "MM",
-                "JE",
-                "KR",
-                "MD",
-                "KE",
-                "BD",
-                "CD",
-                "BN",
-                "GF",
-                "PT",
-                "ML",
-                "BF",
-                "CI",
-                "DO",
-                "CC",
-                "SH",
-                "KH",
-                "PA",
-                "AQ",
-                "NO",
-                "VI",
-                "NC",
-                "US",
-                "CL",
-                "SA",
-                "VC",
-                "SK",
-                "LK",
-                "BI",
-                "EH",
-                "GD",
-                "PN",
-                "VN",
-                "BH",
-                "HN",
-                "TG",
-                "KG",
-                "AM",
-                "ME",
-                "GG",
-                "HM",
-                "IS",
-                "CN",
-                "BE",
-                "FJ",
-                "AO",
-                "IL",
-                "SD",
-                "MY",
-                "SI",
-                "SS",
-                "WS",
-                "LR",
-                "NR",
-                "NL",
-                "KY",
-                "GL",
-                "LA",
-                "CX",
-                "AZ",
-                "QA",
-                "ZM",
-                "GB",
-                "MP",
-                "AD",
-                "GU",
-                "PH",
-                "BQ",
-                "GW",
-                "BJ",
-                "GM",
-                "BL",
-                "FM",
-                "PK",
-                "AW",
-                "ES",
-                "RU",
-                "NF",
-                "MN",
-                "TN",
-                "BV",
-                "BR",
-                "EE",
-                "BT",
-                "MF",
-                "SB",
-                "TV",
-                "YE",
-                "ID",
-                "MS",
-                "YT",
-                "SE",
-                "UM",
-                "AG",
-                "NP",
-                "SZ",
-                "BS",
-                "GQ",
-                "KN",
-                "MA",
-                "KM",
-                "TD",
-                "SJ",
-                "CK",
-                "MT",
-                "SX",
-                "MK",
-                "OM",
-                "CM",
-                "TC",
-                "CY",
-                "LI",
-                "CR",
-                "JO",
-                "SR",
-                "BZ",
-                "GH",
-                "PM",
-                "MU",
-                "GS",
-                "PL",
-                "AR",
-                "VU",
-                "CU",
-                "KI",
-                "FR",
-                "RW",
-                "LB",
-                "MO",
-                "WF",
-                "MR",
-                "GN",
-                "CZ",
-                "CO",
-                "VG",
-                "CW",
-                "DZ",
-                "LS",
-                "MC",
-                "CF",
-                "NI",
-                "LU",
-                "FK",
-                "ET",
-                "CV",
-                "AI",
-                ""
-              ]
-            },
-            "maxItems": 249,
-            "type": "array"
-          }
-        },
-        "required": [
-          "geographicalRestriction"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "TS"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "timeLimitOnUse": {}
-        },
-        "required": [
-          "timeLimitOnUse"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "DS"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "diseaseSpecificResearch": {}
-        },
-        "required": [
-          "diseaseSpecificResearch"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "DUOPlus6"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "license": {
-            "items": {
-              "enum": [
-                "CC_BY",
-                "BSD_3_Clause",
-                "CC_BY_SA",
-                "CC_BY_NC",
-                "CC_BY_NC_ND",
-                "CC0",
-                "Apache_2.0",
-                "MIT",
-                "CC_BY_NC_SA",
-                "CC_BY_ND",
-                "GPL_3.0",
-                ""
-              ]
-            },
-            "maxItems": 11,
-            "type": "array"
-          }
-        },
-        "required": [
-          "license"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "DUOPlus7"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "attribution": {}
-        },
-        "required": [
-          "attribution"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "geographicalRestriction": {
-            "enum": [
-              "IS"
-            ]
-          }
-        },
-        "required": [
-          "geographicalRestriction"
-        ]
-      },
-      "then": {
-        "properties": {
-          "institutionSpecificRestriction": {}
-        },
-        "required": [
-          "institutionSpecificRestriction"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "geographicalRestriction": {
-            "enum": [
-              "IS"
-            ]
-          }
-        },
-        "required": [
-          "geographicalRestriction"
-        ]
-      },
-      "then": {
-        "properties": {
-          "institutionSpecificRestriction": {}
-        },
-        "required": [
-          "institutionSpecificRestriction"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
-            "enum": [
-              "DUOPlus2"
-            ]
-          }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
-      },
-      "then": {
-        "properties": {
-          "populationType": {}
-        },
-        "required": [
-          "populationType"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "dataUseModifiers": {
+          "DataUseModifiers": {
             "enum": [
               "DUOPlus1"
             ]
           }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
+        }
       },
       "then": {
         "properties": {
-          "sourceGeography": {
-            "items": {
-              "enum": [
-                "AX",
-                "MV",
-                "RS",
-                "PR",
-                "LY",
-                "KW",
-                "CA",
-                "LC",
-                "NE",
-                "AL",
-                "DM",
-                "GP",
-                "IR",
-                "TK",
-                "TW",
-                "SY",
-                "UG",
-                "MQ",
-                "AT",
-                "UZ",
-                "KP",
-                "SV",
-                "RO",
-                "TL",
-                "MG",
-                "ZA",
-                "VA",
-                "TF",
-                "SN",
-                "VE",
-                "LT",
-                "EC",
-                "ST",
-                "UA",
-                "UY",
-                "ZW",
-                "ER",
-                "GT",
-                "CG",
-                "PG",
-                "BW",
-                "TR",
-                "AU",
-                "NU",
-                "NZ",
-                "MH",
-                "RE",
-                "TM",
-                "IM",
-                "TH",
-                "TT",
-                "IE",
-                "SM",
-                "IT",
-                "JP",
-                "DK",
-                "AF",
-                "KZ",
-                "PF",
-                "PW",
-                "DJ",
-                "GY",
-                "MX",
-                "NA",
-                "FI",
-                "TJ",
-                "CH",
-                "AS",
-                "AE",
-                "BO",
-                "SC",
-                "GE",
-                "BA",
-                "IO",
-                "HR",
-                "GR",
-                "TO",
-                "EG",
-                "IN",
-                "JM",
-                "BB",
-                "GI",
-                "SL",
-                "SO",
-                "LV",
-                "GA",
-                "DE",
-                "HT",
-                "IQ",
-                "PY",
-                "TZ",
-                "NG",
-                "HK",
-                "PE",
-                "HU",
-                "PS",
-                "BG",
-                "BY",
-                "FO",
-                "MW",
-                "SG",
-                "MZ",
-                "BM",
-                "MM",
-                "JE",
-                "KR",
-                "MD",
-                "KE",
-                "BD",
-                "CD",
-                "BN",
-                "GF",
-                "PT",
-                "ML",
-                "BF",
-                "CI",
-                "DO",
-                "CC",
-                "SH",
-                "KH",
-                "PA",
-                "AQ",
-                "NO",
-                "VI",
-                "NC",
-                "US",
-                "CL",
-                "SA",
-                "VC",
-                "SK",
-                "LK",
-                "BI",
-                "EH",
-                "GD",
-                "PN",
-                "VN",
-                "BH",
-                "HN",
-                "TG",
-                "KG",
-                "AM",
-                "ME",
-                "GG",
-                "HM",
-                "IS",
-                "CN",
-                "BE",
-                "FJ",
-                "AO",
-                "IL",
-                "SD",
-                "MY",
-                "SI",
-                "SS",
-                "WS",
-                "LR",
-                "NR",
-                "NL",
-                "KY",
-                "GL",
-                "LA",
-                "CX",
-                "AZ",
-                "QA",
-                "ZM",
-                "GB",
-                "MP",
-                "AD",
-                "GU",
-                "PH",
-                "BQ",
-                "GW",
-                "BJ",
-                "GM",
-                "BL",
-                "FM",
-                "PK",
-                "AW",
-                "ES",
-                "RU",
-                "NF",
-                "MN",
-                "TN",
-                "BV",
-                "BR",
-                "EE",
-                "BT",
-                "MF",
-                "SB",
-                "TV",
-                "YE",
-                "ID",
-                "MS",
-                "YT",
-                "SE",
-                "UM",
-                "AG",
-                "NP",
-                "SZ",
-                "BS",
-                "GQ",
-                "KN",
-                "MA",
-                "KM",
-                "TD",
-                "SJ",
-                "CK",
-                "MT",
-                "SX",
-                "MK",
-                "OM",
-                "CM",
-                "TC",
-                "CY",
-                "LI",
-                "CR",
-                "JO",
-                "SR",
-                "BZ",
-                "GH",
-                "PM",
-                "MU",
-                "GS",
-                "PL",
-                "AR",
-                "VU",
-                "CU",
-                "KI",
-                "FR",
-                "RW",
-                "LB",
-                "MO",
-                "WF",
-                "MR",
-                "GN",
-                "CZ",
-                "CO",
-                "VG",
-                "CW",
-                "DZ",
-                "LS",
-                "MC",
-                "CF",
-                "NI",
-                "LU",
-                "FK",
-                "ET",
-                "CV",
-                "AI",
-                ""
-              ]
-            },
-            "maxItems": 249,
-            "type": "array"
+          "SourceGeography": {
+            "not": {
+              "type": "null"
+            }
           }
         },
         "required": [
-          "sourceGeography"
+          "SourceGeography"
         ]
       }
     },
     {
       "if": {
         "properties": {
-          "dataUseModifiers": {
+          "DataUseModifiers": {
+            "enum": [
+              "DUOPlus2"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "PopulationType": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "PopulationType"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "DUOPlus3"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "DeidentificationType": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "DeidentificationType"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "DUOPlus4"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "DataPermission": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "DataPermission"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "DUOPlus5"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "DataTier": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "DataTier"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "DUOPlus6"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "License": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "License"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "DUOPlus7"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "Attribution": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "Attribution"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "GSR"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "GeographicalRestriction": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "GeographicalRestriction"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "IST"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "InstitutionSpecificRestriction": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "InstitutionSpecificRestriction"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
             "enum": [
               "MOR"
             ]
           }
-        },
-        "required": [
-          "dataUseModifiers"
-        ]
+        }
       },
       "then": {
         "properties": {
-          "publicationMoratorium": {}
+          "PublicationMoratorium": {
+            "not": {
+              "type": "null"
+            }
+          }
         },
         "required": [
-          "publicationMoratorium"
+          "PublicationMoratorium"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "RST"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ResearchSpecificRestrictions": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "ResearchSpecificRestrictions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "TSM"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "TimeLimitOnUse": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "TimeLimitOnUse"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "DataUseModifiers": {
+            "enum": [
+              "USE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "UserSpecificRestriction": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "UserSpecificRestriction"
         ]
       }
     }
   ],
+  "description": "Representation of a Synapse Access Requirement and its relationships to entities, grants, and projects.",
   "properties": {
-    "AccessRequirement_id": {
-      "minLength": 1,
-      "not": {
-        "type": "null"
-      }
+    "AccessRequirementId": {
+      "description": "A unique identifier for the access requirement. This should be the numeric identifier of the access requirement.",
+      "title": "AccessRequirement_id",
+      "type": "string"
+    },
+    "ActivatedByAttribute": {
+      "description": "The name of a Synapse annotation key that will be applied to entities released under this AR. Setting this attribute to activationValue designates that the AR should be active.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "activatedByAttribute"
+    },
+    "ActivationValue": {
+      "description": "The value of Synapse annotation recorded under activatedByAttribute that will be applied to entities released under this AR to indicate the AR should be active",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "activationValue"
+    },
+    "Attribution": {
+      "description": "The attribution statement for the data associated with the access requirement. Equivalent to DUOPlus7.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "attribution"
+    },
+    "CollaborationRequired": {
+      "description": "If collaboration is required for the access requirement, provide the PI email address. Provide multiple as a comma-separated list.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "collaborationRequired"
     },
     "Component": {
-      "minLength": 1,
-      "not": {
-        "type": "null"
-      }
+      "description": "Category of metadata (e.g. Tools, Publications, etc.); provide the same one for all items/rows.",
+      "title": "Component",
+      "type": "string"
     },
-    "activatedByAttribute": {},
-    "activationValue": {},
-    "attribution": {},
-    "collaborationRequired": {},
-    "contributionDate": {
-      "minLength": 1,
-      "not": {
-        "type": "null"
-      }
+    "ContributionDate": {
+      "description": "The date on which the access requirement was added.",
+      "format": "date",
+      "title": "contributionDate",
+      "type": "string"
     },
-    "contributorName": {
-      "minLength": 1,
-      "not": {
-        "type": "null"
-      }
+    "ContributorName": {
+      "description": "The name of the person who added this access requirement.",
+      "title": "contributorName",
+      "type": "string"
     },
-    "dataPermission": {
-      "items": {
-        "enum": [
-          "Agreement",
-          "Attestation",
-          "Other",
-          "Award",
-          ""
-        ]
-      },
-      "maxItems": 4,
-      "type": "array"
+    "DataPermission": {
+      "description": "The permissions associated with the data under the access requirement. Equivalent to DUOPlus4.",
+      "oneOf": [
+        {
+          "items": {
+            "enum": [
+              "Agreement",
+              "Attestation",
+              "Award",
+              "Other"
+            ]
+          },
+          "title": "array",
+          "type": "array"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "dataPermission"
     },
-    "dataTier": {
-      "items": {
-        "enum": [
-          "Anonymous",
-          "Private",
-          "Controlled",
-          "Open",
-          ""
-        ]
-      },
-      "maxItems": 4,
-      "type": "array"
+    "DataTier": {
+      "description": "The tier of data access associated with the access requirement. Equivalent to DUOPlus5.",
+      "oneOf": [
+        {
+          "items": {
+            "enum": [
+              "Anonymous",
+              "Controlled",
+              "Open",
+              "Private"
+            ]
+          },
+          "title": "array",
+          "type": "array"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "dataTier"
     },
-    "dataTypeKey": {},
-    "dataTypeValue": {},
-    "dataUseModifiers": {
-      "items": {
-        "enum": [
-          "NCU",
-          "RS",
-          "PUB",
-          "CC",
-          "DUOPlus4",
-          "DUOPlus5",
-          "US",
-          "NRES",
-          "COL",
-          "Pending Annotation",
-          "POA",
-          "DUM",
-          "DUOPlus3",
-          "NMDS",
-          "NPOA",
-          "GSR",
-          "TS",
-          "DS",
-          "DUOPlus6",
-          "DUOPlus7",
-          "GSO",
-          "IS",
-          "NPU",
-          "PS",
-          "RTN",
-          "DUOPlus2",
-          "GRU",
-          "IRB",
-          "HMB",
-          "DUOPlus1",
-          "MOR",
-          "NPUNCU",
-          ""
-        ]
-      },
-      "maxItems": 32,
-      "type": "array"
+    "DataTypeKey": {
+      "description": "The annotation key applied to a Synapse entity that contains a data type identifier.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "dataTypeKey"
     },
-    "deidentificationType": {
-      "items": {
-        "enum": [
-          "ExpertDetermination",
-          "SafeHarbor",
-          "HIPPA_LDS",
-          "Other",
-          "Anonymized",
-          "Pseudonymized",
-          ""
-        ]
-      },
-      "maxItems": 6,
-      "type": "array"
+    "DataTypeValue": {
+      "description": "The value that will be assigned to the key provided under dataTypeKey. Value should be applied to Synapse entities released with this AR.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "dataTypeValue"
     },
-    "diseaseSpecificResearch": {},
-    "entityIdList": {},
-    "geographicalRestriction": {
-      "items": {
-        "enum": [
-          "AX",
-          "MV",
-          "RS",
-          "PR",
-          "LY",
-          "KW",
-          "CA",
-          "LC",
-          "NE",
-          "AL",
-          "DM",
-          "GP",
-          "IR",
-          "TK",
-          "TW",
-          "SY",
-          "UG",
-          "MQ",
-          "AT",
-          "UZ",
-          "KP",
-          "SV",
-          "RO",
-          "TL",
-          "MG",
-          "ZA",
-          "VA",
-          "TF",
-          "SN",
-          "VE",
-          "LT",
-          "EC",
-          "ST",
-          "UA",
-          "UY",
-          "ZW",
-          "ER",
-          "GT",
-          "CG",
-          "PG",
-          "BW",
-          "TR",
-          "AU",
-          "NU",
-          "NZ",
-          "MH",
-          "RE",
-          "TM",
-          "IM",
-          "TH",
-          "TT",
-          "IE",
-          "SM",
-          "IT",
-          "JP",
-          "DK",
-          "AF",
-          "KZ",
-          "PF",
-          "PW",
-          "DJ",
-          "GY",
-          "MX",
-          "NA",
-          "FI",
-          "TJ",
-          "CH",
-          "AS",
-          "AE",
-          "BO",
-          "SC",
-          "GE",
-          "BA",
-          "IO",
-          "HR",
-          "GR",
-          "TO",
-          "EG",
-          "IN",
-          "JM",
-          "BB",
-          "GI",
-          "SL",
-          "SO",
-          "LV",
-          "GA",
-          "DE",
-          "HT",
-          "IQ",
-          "PY",
-          "TZ",
-          "NG",
-          "HK",
-          "PE",
-          "HU",
-          "PS",
-          "BG",
-          "BY",
-          "FO",
-          "MW",
-          "SG",
-          "MZ",
-          "BM",
-          "MM",
-          "JE",
-          "KR",
-          "MD",
-          "KE",
-          "BD",
-          "CD",
-          "BN",
-          "GF",
-          "PT",
-          "ML",
-          "BF",
-          "CI",
-          "DO",
-          "CC",
-          "SH",
-          "KH",
-          "PA",
-          "AQ",
-          "NO",
-          "VI",
-          "NC",
-          "US",
-          "CL",
-          "SA",
-          "VC",
-          "SK",
-          "LK",
-          "BI",
-          "EH",
-          "GD",
-          "PN",
-          "VN",
-          "BH",
-          "HN",
-          "TG",
-          "KG",
-          "AM",
-          "ME",
-          "GG",
-          "HM",
-          "IS",
-          "CN",
-          "BE",
-          "FJ",
-          "AO",
-          "IL",
-          "SD",
-          "MY",
-          "SI",
-          "SS",
-          "WS",
-          "LR",
-          "NR",
-          "NL",
-          "KY",
-          "GL",
-          "LA",
-          "CX",
-          "AZ",
-          "QA",
-          "ZM",
-          "GB",
-          "MP",
-          "AD",
-          "GU",
-          "PH",
-          "BQ",
-          "GW",
-          "BJ",
-          "GM",
-          "BL",
-          "FM",
-          "PK",
-          "AW",
-          "ES",
-          "RU",
-          "NF",
-          "MN",
-          "TN",
-          "BV",
-          "BR",
-          "EE",
-          "BT",
-          "MF",
-          "SB",
-          "TV",
-          "YE",
-          "ID",
-          "MS",
-          "YT",
-          "SE",
-          "UM",
-          "AG",
-          "NP",
-          "SZ",
-          "BS",
-          "GQ",
-          "KN",
-          "MA",
-          "KM",
-          "TD",
-          "SJ",
-          "CK",
-          "MT",
-          "SX",
-          "MK",
-          "OM",
-          "CM",
-          "TC",
-          "CY",
-          "LI",
-          "CR",
-          "JO",
-          "SR",
-          "BZ",
-          "GH",
-          "PM",
-          "MU",
-          "GS",
-          "PL",
-          "AR",
-          "VU",
-          "CU",
-          "KI",
-          "FR",
-          "RW",
-          "LB",
-          "MO",
-          "WF",
-          "MR",
-          "GN",
-          "CZ",
-          "CO",
-          "VG",
-          "CW",
-          "DZ",
-          "LS",
-          "MC",
-          "CF",
-          "NI",
-          "LU",
-          "FK",
-          "ET",
-          "CV",
-          "AI",
-          ""
-        ]
-      },
-      "maxItems": 249,
-      "type": "array"
+    "DataUseModifiers": {
+      "description": "A list of data use modifiers that apply to the access requirement. Examples include GRU, IRB, etc.",
+      "oneOf": [
+        {
+          "items": {
+            "enum": [
+              "CC",
+              "COL",
+              "DSR",
+              "DUM",
+              "DUOPlus1",
+              "DUOPlus2",
+              "DUOPlus3",
+              "DUOPlus4",
+              "DUOPlus5",
+              "DUOPlus6",
+              "DUOPlus7",
+              "GRU",
+              "GSO",
+              "GSR",
+              "HMB",
+              "IRB",
+              "IST",
+              "MOR",
+              "NCU",
+              "NMDS",
+              "NPOA",
+              "NPU",
+              "NPUNCU",
+              "NRES",
+              "POA",
+              "PS",
+              "PUB",
+              "Pending Annotation",
+              "RST",
+              "RTN",
+              "TSM",
+              "USE"
+            ]
+          },
+          "title": "array",
+          "type": "array"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "dataUseModifiers"
     },
-    "grantAnnotationKey": {},
-    "grantAnnotationValue": {},
-    "institutionSpecificRestriction": {},
-    "license": {
-      "items": {
-        "enum": [
-          "CC_BY",
-          "BSD_3_Clause",
-          "CC_BY_SA",
-          "CC_BY_NC",
-          "CC_BY_NC_ND",
-          "CC0",
-          "Apache_2.0",
-          "MIT",
-          "CC_BY_NC_SA",
-          "CC_BY_ND",
-          "GPL_3.0",
-          ""
-        ]
-      },
-      "maxItems": 11,
-      "type": "array"
+    "DeidentificationType": {
+      "description": "The type of de-identification applied to the data associated with the access requirement. Equivalent to DUOPlus3.",
+      "oneOf": [
+        {
+          "items": {
+            "enum": [
+              "Anonymized",
+              "ExpertDetermination",
+              "HIPPA_LDS",
+              "Other",
+              "Pseudonymized",
+              "SafeHarbor"
+            ]
+          },
+          "title": "array",
+          "type": "array"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "deidentificationType"
     },
-    "populationType": {},
-    "publicationMoratorium": {},
-    "researchSpecificRestrictions": {},
-    "schemaUrl": {
-      "minLength": 1,
-      "not": {
-        "type": "null"
-      }
+    "DiseaseSpecificResearch": {
+      "description": "The type(s) of disease research allowed by this access requirement. Provide multiple values as a comma-separated list.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "diseaseSpecificResearch"
     },
-    "sourceGeography": {
-      "items": {
-        "enum": [
-          "AX",
-          "MV",
-          "RS",
-          "PR",
-          "LY",
-          "KW",
-          "CA",
-          "LC",
-          "NE",
-          "AL",
-          "DM",
-          "GP",
-          "IR",
-          "TK",
-          "TW",
-          "SY",
-          "UG",
-          "MQ",
-          "AT",
-          "UZ",
-          "KP",
-          "SV",
-          "RO",
-          "TL",
-          "MG",
-          "ZA",
-          "VA",
-          "TF",
-          "SN",
-          "VE",
-          "LT",
-          "EC",
-          "ST",
-          "UA",
-          "UY",
-          "ZW",
-          "ER",
-          "GT",
-          "CG",
-          "PG",
-          "BW",
-          "TR",
-          "AU",
-          "NU",
-          "NZ",
-          "MH",
-          "RE",
-          "TM",
-          "IM",
-          "TH",
-          "TT",
-          "IE",
-          "SM",
-          "IT",
-          "JP",
-          "DK",
-          "AF",
-          "KZ",
-          "PF",
-          "PW",
-          "DJ",
-          "GY",
-          "MX",
-          "NA",
-          "FI",
-          "TJ",
-          "CH",
-          "AS",
-          "AE",
-          "BO",
-          "SC",
-          "GE",
-          "BA",
-          "IO",
-          "HR",
-          "GR",
-          "TO",
-          "EG",
-          "IN",
-          "JM",
-          "BB",
-          "GI",
-          "SL",
-          "SO",
-          "LV",
-          "GA",
-          "DE",
-          "HT",
-          "IQ",
-          "PY",
-          "TZ",
-          "NG",
-          "HK",
-          "PE",
-          "HU",
-          "PS",
-          "BG",
-          "BY",
-          "FO",
-          "MW",
-          "SG",
-          "MZ",
-          "BM",
-          "MM",
-          "JE",
-          "KR",
-          "MD",
-          "KE",
-          "BD",
-          "CD",
-          "BN",
-          "GF",
-          "PT",
-          "ML",
-          "BF",
-          "CI",
-          "DO",
-          "CC",
-          "SH",
-          "KH",
-          "PA",
-          "AQ",
-          "NO",
-          "VI",
-          "NC",
-          "US",
-          "CL",
-          "SA",
-          "VC",
-          "SK",
-          "LK",
-          "BI",
-          "EH",
-          "GD",
-          "PN",
-          "VN",
-          "BH",
-          "HN",
-          "TG",
-          "KG",
-          "AM",
-          "ME",
-          "GG",
-          "HM",
-          "IS",
-          "CN",
-          "BE",
-          "FJ",
-          "AO",
-          "IL",
-          "SD",
-          "MY",
-          "SI",
-          "SS",
-          "WS",
-          "LR",
-          "NR",
-          "NL",
-          "KY",
-          "GL",
-          "LA",
-          "CX",
-          "AZ",
-          "QA",
-          "ZM",
-          "GB",
-          "MP",
-          "AD",
-          "GU",
-          "PH",
-          "BQ",
-          "GW",
-          "BJ",
-          "GM",
-          "BL",
-          "FM",
-          "PK",
-          "AW",
-          "ES",
-          "RU",
-          "NF",
-          "MN",
-          "TN",
-          "BV",
-          "BR",
-          "EE",
-          "BT",
-          "MF",
-          "SB",
-          "TV",
-          "YE",
-          "ID",
-          "MS",
-          "YT",
-          "SE",
-          "UM",
-          "AG",
-          "NP",
-          "SZ",
-          "BS",
-          "GQ",
-          "KN",
-          "MA",
-          "KM",
-          "TD",
-          "SJ",
-          "CK",
-          "MT",
-          "SX",
-          "MK",
-          "OM",
-          "CM",
-          "TC",
-          "CY",
-          "LI",
-          "CR",
-          "JO",
-          "SR",
-          "BZ",
-          "GH",
-          "PM",
-          "MU",
-          "GS",
-          "PL",
-          "AR",
-          "VU",
-          "CU",
-          "KI",
-          "FR",
-          "RW",
-          "LB",
-          "MO",
-          "WF",
-          "MR",
-          "GN",
-          "CZ",
-          "CO",
-          "VG",
-          "CW",
-          "DZ",
-          "LS",
-          "MC",
-          "CF",
-          "NI",
-          "LU",
-          "FK",
-          "ET",
-          "CV",
-          "AI",
-          ""
-        ]
-      },
-      "maxItems": 249,
-      "type": "array"
+    "EntityIdList": {
+      "description": "Synapse ID(s) for Synapse container(s) (e.g. Project, Dataset, Folder, Table, etc.) with which the Access Requirement is expected to be associated. Provide multiple values as a comma-separated list.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "entityIdList"
     },
-    "speciesTypeKey": {},
-    "speciesTypeValue": {},
-    "studyAnnotationKey": {},
-    "studyAnnotationValue": {},
-    "timeLimitOnUse": {},
-    "usedInProject": {
-      "items": {
-        "enum": [
-          "ADKP",
-          "MC2",
-          "ELITE",
-          "HTAN2",
-          "None",
-          ""
-        ]
-      },
-      "maxItems": 5,
-      "type": "array"
+    "GeographicalRestriction": {
+      "description": "Geographical regions with restrictions associated with the access requirement.",
+      "oneOf": [
+        {
+          "items": {
+            "enum": [
+              "AD",
+              "AE",
+              "AF",
+              "AG",
+              "AI",
+              "AL",
+              "AM",
+              "AO",
+              "AQ",
+              "AR",
+              "AS",
+              "AT",
+              "AU",
+              "AW",
+              "AX",
+              "AZ",
+              "BA",
+              "BB",
+              "BD",
+              "BE",
+              "BF",
+              "BG",
+              "BH",
+              "BI",
+              "BJ",
+              "BL",
+              "BM",
+              "BN",
+              "BO",
+              "BQ",
+              "BR",
+              "BS",
+              "BT",
+              "BV",
+              "BW",
+              "BY",
+              "BZ",
+              "CA",
+              "CC",
+              "CD",
+              "CF",
+              "CG",
+              "CH",
+              "CI",
+              "CK",
+              "CL",
+              "CM",
+              "CN",
+              "CO",
+              "CR",
+              "CU",
+              "CV",
+              "CW",
+              "CX",
+              "CY",
+              "CZ",
+              "DE",
+              "DJ",
+              "DK",
+              "DM",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "EH",
+              "ER",
+              "ES",
+              "ET",
+              "FI",
+              "FJ",
+              "FK",
+              "FM",
+              "FO",
+              "FR",
+              "GA",
+              "GB",
+              "GD",
+              "GE",
+              "GF",
+              "GG",
+              "GH",
+              "GI",
+              "GL",
+              "GM",
+              "GN",
+              "GP",
+              "GQ",
+              "GR",
+              "GS",
+              "GT",
+              "GU",
+              "GW",
+              "GY",
+              "HK",
+              "HM",
+              "HN",
+              "HR",
+              "HT",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IM",
+              "IN",
+              "IO",
+              "IQ",
+              "IR",
+              "IS",
+              "IT",
+              "JE",
+              "JM",
+              "JO",
+              "JP",
+              "KE",
+              "KG",
+              "KH",
+              "KI",
+              "KM",
+              "KN",
+              "KP",
+              "KR",
+              "KW",
+              "KY",
+              "KZ",
+              "LA",
+              "LB",
+              "LC",
+              "LI",
+              "LK",
+              "LR",
+              "LS",
+              "LT",
+              "LU",
+              "LV",
+              "LY",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MF",
+              "MG",
+              "MH",
+              "MK",
+              "ML",
+              "MM",
+              "MN",
+              "MO",
+              "MP",
+              "MQ",
+              "MR",
+              "MS",
+              "MT",
+              "MU",
+              "MV",
+              "MW",
+              "MX",
+              "MY",
+              "MZ",
+              "NA",
+              "NC",
+              "NE",
+              "NF",
+              "NG",
+              "NI",
+              "NL",
+              "NO",
+              "NP",
+              "NR",
+              "NU",
+              "NZ",
+              "OM",
+              "PA",
+              "PE",
+              "PF",
+              "PG",
+              "PH",
+              "PK",
+              "PL",
+              "PM",
+              "PN",
+              "PR",
+              "PS",
+              "PT",
+              "PW",
+              "PY",
+              "QA",
+              "RE",
+              "RO",
+              "RS",
+              "RU",
+              "RW",
+              "SA",
+              "SB",
+              "SC",
+              "SD",
+              "SE",
+              "SG",
+              "SH",
+              "SI",
+              "SJ",
+              "SK",
+              "SL",
+              "SM",
+              "SN",
+              "SO",
+              "SR",
+              "SS",
+              "ST",
+              "SV",
+              "SX",
+              "SY",
+              "SZ",
+              "TC",
+              "TD",
+              "TF",
+              "TG",
+              "TH",
+              "TJ",
+              "TK",
+              "TL",
+              "TM",
+              "TN",
+              "TO",
+              "TR",
+              "TT",
+              "TV",
+              "TW",
+              "TZ",
+              "UA",
+              "UG",
+              "UM",
+              "US",
+              "UY",
+              "UZ",
+              "VA",
+              "VC",
+              "VE",
+              "VG",
+              "VI",
+              "VN",
+              "VU",
+              "WF",
+              "WS",
+              "YE",
+              "YT",
+              "ZA",
+              "ZM",
+              "ZW"
+            ]
+          },
+          "title": "array",
+          "type": "array"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "geographicalRestriction"
     },
-    "userSpecificRestriction": {}
+    "GrantAnnotationKey": {
+      "description": "The annotation key applied to a Synapse entity that contains a grant identifier.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "grantAnnotationKey"
+    },
+    "GrantAnnotationValue": {
+      "description": "The value that will be assigned to the key provided under grantAnnotationKey. Value should be applied to Synapse entities released with this AR.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "grantAnnotationValue"
+    },
+    "InstitutionSpecificRestriction": {
+      "description": "Institutions with specific restrictions associated with the access requirement. Provide multiple entries as a comma-separated list.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "institutionSpecificRestriction"
+    },
+    "License": {
+      "description": "The license under which the data associated with the access requirement is shared. Equivalent to DUOPlus6.",
+      "oneOf": [
+        {
+          "items": {
+            "enum": [
+              "Apache_2.0",
+              "BSD_3_Clause",
+              "CC0",
+              "CC_BY",
+              "CC_BY_NC",
+              "CC_BY_NC_ND",
+              "CC_BY_NC_SA",
+              "CC_BY_ND",
+              "CC_BY_SA",
+              "GPL_3.0",
+              "MIT"
+            ]
+          },
+          "title": "array",
+          "type": "array"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "license"
+    },
+    "PopulationType": {
+      "description": "The population studied in the research associated with the access requirement. Equivalent to DUOPlus2",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "populationType"
+    },
+    "PublicationMoratorium": {
+      "description": "End date of the publication moratorium associated with the access requirement.",
+      "format": "date",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "publicationMoratorium"
+    },
+    "ResearchSpecificRestrictions": {
+      "description": "Research-specific restrictions associated with the access requirement.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "researchSpecificRestrictions"
+    },
+    "SchemaUrl": {
+      "description": "URL associated with the access requirement schema.",
+      "title": "schemaUrl",
+      "type": "string"
+    },
+    "SourceGeography": {
+      "description": "The geographical source of the data associated with the access requirement. Equivalent to DUOPlus1.",
+      "oneOf": [
+        {
+          "items": {
+            "enum": [
+              "AD",
+              "AE",
+              "AF",
+              "AG",
+              "AI",
+              "AL",
+              "AM",
+              "AO",
+              "AQ",
+              "AR",
+              "AS",
+              "AT",
+              "AU",
+              "AW",
+              "AX",
+              "AZ",
+              "BA",
+              "BB",
+              "BD",
+              "BE",
+              "BF",
+              "BG",
+              "BH",
+              "BI",
+              "BJ",
+              "BL",
+              "BM",
+              "BN",
+              "BO",
+              "BQ",
+              "BR",
+              "BS",
+              "BT",
+              "BV",
+              "BW",
+              "BY",
+              "BZ",
+              "CA",
+              "CC",
+              "CD",
+              "CF",
+              "CG",
+              "CH",
+              "CI",
+              "CK",
+              "CL",
+              "CM",
+              "CN",
+              "CO",
+              "CR",
+              "CU",
+              "CV",
+              "CW",
+              "CX",
+              "CY",
+              "CZ",
+              "DE",
+              "DJ",
+              "DK",
+              "DM",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "EH",
+              "ER",
+              "ES",
+              "ET",
+              "FI",
+              "FJ",
+              "FK",
+              "FM",
+              "FO",
+              "FR",
+              "GA",
+              "GB",
+              "GD",
+              "GE",
+              "GF",
+              "GG",
+              "GH",
+              "GI",
+              "GL",
+              "GM",
+              "GN",
+              "GP",
+              "GQ",
+              "GR",
+              "GS",
+              "GT",
+              "GU",
+              "GW",
+              "GY",
+              "HK",
+              "HM",
+              "HN",
+              "HR",
+              "HT",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IM",
+              "IN",
+              "IO",
+              "IQ",
+              "IR",
+              "IS",
+              "IT",
+              "JE",
+              "JM",
+              "JO",
+              "JP",
+              "KE",
+              "KG",
+              "KH",
+              "KI",
+              "KM",
+              "KN",
+              "KP",
+              "KR",
+              "KW",
+              "KY",
+              "KZ",
+              "LA",
+              "LB",
+              "LC",
+              "LI",
+              "LK",
+              "LR",
+              "LS",
+              "LT",
+              "LU",
+              "LV",
+              "LY",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MF",
+              "MG",
+              "MH",
+              "MK",
+              "ML",
+              "MM",
+              "MN",
+              "MO",
+              "MP",
+              "MQ",
+              "MR",
+              "MS",
+              "MT",
+              "MU",
+              "MV",
+              "MW",
+              "MX",
+              "MY",
+              "MZ",
+              "NA",
+              "NC",
+              "NE",
+              "NF",
+              "NG",
+              "NI",
+              "NL",
+              "NO",
+              "NP",
+              "NR",
+              "NU",
+              "NZ",
+              "OM",
+              "PA",
+              "PE",
+              "PF",
+              "PG",
+              "PH",
+              "PK",
+              "PL",
+              "PM",
+              "PN",
+              "PR",
+              "PS",
+              "PT",
+              "PW",
+              "PY",
+              "QA",
+              "RE",
+              "RO",
+              "RS",
+              "RU",
+              "RW",
+              "SA",
+              "SB",
+              "SC",
+              "SD",
+              "SE",
+              "SG",
+              "SH",
+              "SI",
+              "SJ",
+              "SK",
+              "SL",
+              "SM",
+              "SN",
+              "SO",
+              "SR",
+              "SS",
+              "ST",
+              "SV",
+              "SX",
+              "SY",
+              "SZ",
+              "TC",
+              "TD",
+              "TF",
+              "TG",
+              "TH",
+              "TJ",
+              "TK",
+              "TL",
+              "TM",
+              "TN",
+              "TO",
+              "TR",
+              "TT",
+              "TV",
+              "TW",
+              "TZ",
+              "UA",
+              "UG",
+              "UM",
+              "US",
+              "UY",
+              "UZ",
+              "VA",
+              "VC",
+              "VE",
+              "VG",
+              "VI",
+              "VN",
+              "VU",
+              "WF",
+              "WS",
+              "YE",
+              "YT",
+              "ZA",
+              "ZM",
+              "ZW"
+            ]
+          },
+          "title": "array",
+          "type": "array"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "sourceGeography"
+    },
+    "SpeciesTypeKey": {
+      "description": "The annotation key applied to a Synapse entity that contains a species identifier.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "speciesTypeKey"
+    },
+    "SpeciesTypeValue": {
+      "description": "The value that will be assigned to the key provided under speciesTypeKey. Value should be applied to Synapse entities released with this AR.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "speciesTypeValue"
+    },
+    "StudyAnnotationKey": {
+      "description": "The annotation key applied to a Synapse entity that contains a study identifier.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "studyAnnotationKey"
+    },
+    "StudyAnnotationValue": {
+      "description": "The value that will be assigned to the key provided under studyAnnotationKey. Value should be applied to Synapse entities released with this AR.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "studyAnnotationValue"
+    },
+    "TimeLimitOnUse": {
+      "description": "Time limit on the use of the data associated with the access requirement.",
+      "oneOf": [
+        {
+          "title": "number",
+          "type": "number"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "timeLimitOnUse"
+    },
+    "UsedInProject": {
+      "description": "The identifier of the project in which this access requirement is used.",
+      "oneOf": [
+        {
+          "items": {
+            "enum": [
+              "ADKP",
+              "ELITE",
+              "HTAN2",
+              "MC2",
+              "None"
+            ]
+          },
+          "title": "array",
+          "type": "array"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "usedInProject"
+    },
+    "UserSpecificRestriction": {
+      "description": "The user-specific restrictions associated with the access requirement.",
+      "oneOf": [
+        {
+          "title": "string",
+          "type": "string"
+        },
+        {
+          "title": "null",
+          "type": "null"
+        }
+      ],
+      "title": "userSpecificRestriction"
+    }
   },
   "required": [
-    "contributionDate",
-    "contributorName",
+    "AccessRequirementId",
     "Component",
-    "AccessRequirement_id",
-    "schemaUrl"
+    "ContributionDate",
+    "ContributorName",
+    "SchemaUrl"
   ],
-  "title": "AccessRequirement",
+  "title": "AccessRequirement_validation",
   "type": "object"
 }
