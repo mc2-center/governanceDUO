@@ -9,7 +9,7 @@ curated data, including DUO conditions on AccessRequirement,
 replacing the archived schematic-driven
 generator (archive/scripts/create_json_from_model.py,
 archive/scripts/generate_duo_schema.py) and the `schematic` CLI submission
-workflow, both deprecated (README's "Materials available in this repository").
+workflow, both deprecated.
 
 Uses LinkML's own JsonSchemaGenerator directly against
 src/governance_duo/schema/governance_duo.yaml -- no dependency on schematic or the archived

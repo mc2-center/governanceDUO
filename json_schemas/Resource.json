@@ -996,7 +996,7 @@
     "dataTier": {
       "description": "The tier of data access associated with the access requirement. Equivalent to DUOPlus5. Range is the DataTier enum (enums.yaml).",
       "items": {
-        "description": "How restricted data is, in increasing order. Each concept's gov:rank is its position.",
+        "description": "How restricted data is, in increasing order. The rank of each value is its position.",
         "enum": [
           "Anonymous",
           "Open",

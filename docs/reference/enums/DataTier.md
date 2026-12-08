@@ -9,7 +9,7 @@ search:
 
 
 
-_How restricted data is, in increasing order. Each concept's gov:rank is its position._
+_How restricted data is, in increasing order. The rank of each value is its position._
 
 
 
@@ -70,8 +70,8 @@ URI: [gov:DataTier](https://w3id.org/synapse/governance#DataTier)
 name: DataTier
 implements:
 - skos:Concept
-description: How restricted data is, in increasing order. Each concept's gov:rank
-  is its position.
+description: How restricted data is, in increasing order. The rank of each value is
+  its position.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 rank: 1000
 enum_uri: gov:DataTier

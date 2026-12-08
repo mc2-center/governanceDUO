@@ -5,7 +5,7 @@ description: >-
   SageCommonDataModel's mixins.yaml (ProvenanceMixin pattern). Imports only
   linkml:types, props, and enums — never an entity file — to avoid import cycles.
   Enum permissible_value descriptions and DUO shorthand codes (annotations.duo_shorthand,
-  e.g. GRU, HMB) were originally curated against ../archive/model/valid_values.csv,
+  e.g. GRU, HMB) were originally curated against archive/model/valid_values.csv,
   the repo's former standalone controlled-vocabulary reference (not one of the
   four class model/*.model.csv files collated into sage-ar.model.csv, so it wasn't
   part of the earlier CSV rename). This LinkML schema is the sole source of truth

@@ -21,6 +21,7 @@ json-schemas:
 
 # Rebuild into build/ and compare with the committed json_schemas/.
 json-schemas-check:
+	rm -rf build/json_schemas
 	python3 scripts/build_json_schemas.py --schema $(LINKML_SCHEMA) --out-dir build/json_schemas
 	diff -r build/json_schemas json_schemas || (echo "json_schemas/ is out of date: run 'make json-schemas' and commit the result." && exit 1)
 

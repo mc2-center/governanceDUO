@@ -131,6 +131,7 @@ Each class sets a regex `pattern` for its `id` slot in `slot_usage`:
 | Class | Pattern |
 | --- | --- |
 | `AccessRequirement` | `^access_requirement\.\d+$` |
+| `Resource` | `^resource\.[A-Za-z0-9]+$` |
 | `Study` | `^study\.[A-Za-z0-9_-]+$` |
 | `IRB` | `^irb\.[A-Za-z0-9_-]+$` |
 | `Schema` | `^schema\.[A-Za-z0-9_-]+$` |

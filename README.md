@@ -39,7 +39,8 @@ All five classes extend the abstract class `BaseEntity`. The classes use four mi
 The model also defines these enums:
 `DataUseModifierEnum`, `DataPermissionEnum`, `LicenseEnum`, `Permission`,
 `AccessRequirementType`, `DataTier`, `GeographicalRegionEnum`,
-`DeidentificationTypeEnum`, `IRBApprovalStatusEnum`, and `CredentialTypeEnum`.
+`DeidentificationTypeEnum`, `IRBApprovalStatusEnum`, `StudyIndexDateEnum`, and
+`CredentialTypeEnum`.
 
 Policy Fabric is part of the model. Read [Policy Fabric](docs/policy-fabric.md)
 for the details.
@@ -175,20 +176,22 @@ The script enables derived annotations for any schema with the file name compone
 `AccessRequirement`. It also enables them when you give `-ar`.
 
 The script takes the schema name and version from the file name when you give no
-`-v`. Check the script's docstring for the file name conventions.
+`-v`. The file names in `json_schemas/` do not follow those conventions. Always give
+`-v` for these files. The value must start with `v`, for example `v1.0.0`. The
+function `get_schema_from_url` in the script documents the file name conventions.
 
 Example: register the `Study` schema and bind it to a folder.
 
 ```
 python utils/synapse_json_schema_bind.py \
-  -p path/to/Study_schema.json -n "Example Organization" -v v1.0.0 -t syn12345678
+  -p json_schemas/Study.json -n "Example Organization" -v v1.0.0 -t syn12345678
 ```
 
 Example: register the schema and do not bind it.
 
 ```
 python utils/synapse_json_schema_bind.py \
-  -p path/to/Study_schema.json -n "Example Organization" -v v1.0.0 --no_bind
+  -p json_schemas/Study.json -n "Example Organization" -v v1.0.0 --no_bind
 ```
 
 ## Using schemas to record governance metadata

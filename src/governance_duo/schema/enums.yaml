@@ -124,7 +124,7 @@ enums:
     enum_uri: gov:DataTier
     implements: [skos:Concept]
     description: >-
-      How restricted data is, in increasing order. Each concept's gov:rank is
+      How restricted data is, in increasing order. The rank of each value is
       its position.
     permissible_values:
       Anonymous:

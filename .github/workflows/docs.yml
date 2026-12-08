@@ -8,6 +8,9 @@ on:
       - docs/**
       - src/**
       - examples/**
+      - data/**
+      - scripts/**
+      - Makefile
       - mkdocs.yml
       - requirements.txt
       - .github/workflows/docs.yml
