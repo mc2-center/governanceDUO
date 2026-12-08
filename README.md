@@ -1,152 +1,239 @@
+# governanceDUO model
 
-The Data Use Ontology (DUO) provides a helpful framework for gating access to data managed by Sage Bionetworks on the Synapse platform. 
+This repository holds the governance metadata model of Sage Bionetworks. The model
+is written in [LinkML](https://linkml.io). It describes Synapse Access Requirements
+(ARs) with Data Use Ontology (DUO) terms.
 
-[DUO was developed by members of the Global Alliance for Genomic Health (GA4GH)](https://github.com/EBISPOT/DUO/blob/master/README.md): "DUO allows [users] to semantically tag datasets with restriction about their usage, making them discoverable automatically based on the authorization level of users, or intended usage".
+The LinkML schema in `src/governance_duo/schema/` is the single source of truth.
+The repository also holds example records, Synapse JSON schemas generated from the
+model, and the documentation site.
 
-At Sage, we extended DUO modifiers for our use cases and incorporated [derived annotations](https://sagebionetworks.jira.com/wiki/spaces/PLFM/pages/2597617665/API+Changes+to+support+Extension+of+Data+Access+Management+to+Users+outside+of+Sage+ACT) as a way of scaling governance support on projects by assigning access requirements (ARs)* to entities based on its DUO annotation.
+Documentation: <https://mc2-center.github.io/governanceDUO/>
 
-_*ARs are applied in the form of a clickwrap (i.e., the user must agree to terms) and/or a managed access requirement (i.e., the user must provide evidence). Managed ARs may require evidence in the form of **Authentication** (e.g., training certification, profile validation, two-factor authorization) and/or **Authorization** (e.g., intended data use (IDU) statement, data use certificate (DUC), ethics approval letter from an institutional review board (IRB) or independent ethics committee (IEC))._
+## What the model describes
 
+The Data Use Ontology (DUO) lets users tag datasets with conditions for use. Sage
+extends DUO with seven local terms (see [DUOPlus1-7](#the-duoplus1-7-extension)).
+Synapse can use these terms as derived annotations. Synapse then assigns ARs to
+entities based on those annotations.
 
-# Resources
- - [GA4GH Products](https://www.ga4gh.org/product/data-use-ontology-duo/)
- - [EBISPOT DUO](https://github.com/EBISPOT/DUO/blob/master/README.md)
- - [Extension of Data Access Management](https://sagebionetworks.jira.com/wiki/spaces/PLFM/pages/2597617665/API+Changes+to+support+Extension+of+Data+Access+Management+to+Users+outside+of+Sage+ACT)
+The model has five classes:
 
+| Class | Purpose |
+| --- | --- |
+| `AccessRequirement` | A Synapse AR, with its DUO conditions and curator provenance |
+| `Study` | A grant, publication, data source, or other grouping of resources |
+| `Resource` | A file, code, or other resource that is stored in Synapse |
+| `Schema` | A registered JSON schema |
+| `IRB` | An Institutional Review Board approval record |
 
-# Related Publications
- - The Data Use Ontology to streamline responsible access to human biomedical datasets. Lawson, Jonathan et al., Cell Genomics, Volume 1, Issue 2, 100028, doi: https://doi.org/10.1016/j.xgen.2021.100028
- - Aligning NIH’s existing data use restrictions to the GA4GH DUO standard. Lawson, Jonathan et al., Cell Genomics, Volume 3, Issue 9, 100381, doi: https://doi.org/10.1016/j.xgen.2023.100381
- - Enhancing Data Use Ontology (DUO) for health-data sharing by extending it with ODRL and DPV. Pandit HJ, Esteves B., Semantic Web. 2024;15(4):1473-1498, doi: https://doi.org/10.3233/SW-243583
- - Getting your DUCs in a row - standardising the representation of Digital Use Conditions. Jeanson, F., Gibson, S.J., Alper, P. et al., Sci Data 11, 464 (2024), doi: https://doi.org/10.1038/s41597-024-03280-6
+All five classes extend the abstract class `BaseEntity`. The classes use four mixins:
 
+| Mixin | Purpose |
+| --- | --- |
+| `GovernanceMixin` | The DUO data use modifiers, their detail slots, and the conditional rules |
+| `ContributionMixin` | The curator name and the contribution date |
+| `PolicyFabricMixin` | Optional fields for deployment into Policy Fabric |
+| `SynapseAccessRequirementMixin` | The native Synapse access requirement fields |
 
-# Materials available in this repository
- - The modular data model CSV source files are available under `model/schematic`
- - All model artifacts can be generated from the top-level directory using the included `Makefile`, provided the schematic python package is available in your environment. To run the `Makefile`, use the following command: 
-   ```
-   make CONFIG=path/to/your/config.yml
-   ```
- - The entirety of the Sage Governance-related metadata model is available in two formats:
-   - [CSV](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/sage-ar.model.csv) (column format compatible with Curator tools / schematic)
-   - [JSON-LD](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/sage-ar.model.jsonld)
+The model also defines these enums:
+`DataUseModifierEnum`, `DataPermissionEnum`, `LicenseEnum`, `Permission`,
+`AccessRequirementType`, `DataTier`, `GeographicalRegionEnum`,
+`DeidentificationTypeEnum`, `IRBApprovalStatusEnum`, and `CredentialTypeEnum`.
 
+Policy Fabric is part of the model. Read [Policy Fabric](docs/policy-fabric.md)
+for the details.
 
- - Empty CSV templates are available for each model type:
-   - [Access Requirement](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/sage-ar.AccessRequirement.manifest.csv)
-   - [Resource](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/sage-ar.Resource.manifest.csv)
-   - [Study](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/sage-ar.Study.manifest.csv)
-   - [Schema](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/sage-ar.Schema.manifest.csv)
+## Repository layout
 
+| Path | Contents |
+| --- | --- |
+| [`src/governance_duo/schema/`](src/governance_duo/schema/governance_duo.yaml) | The LinkML schema. `governance_duo.yaml` is the entry point. |
+| [`examples/`](examples/) | Example records that the schema validates |
+| [`data/policy_fabric_bindings.yaml`](data/policy_fabric_bindings.yaml) | Policy Fabric binding data (`PolicyCardBindingCollection`) |
+| `json_schemas/` | Generated Synapse JSON schemas, one for each curated class |
+| `scripts/` | Scripts that build the JSON schemas and validate the examples |
+| `docs/` | Source of the documentation site |
+| [`archive/`](archive/) | Legacy `schematic` CSV model, JSON schemas, and scripts. Nothing builds from these files. |
 
- - Synapse-compatible JSON schemas are available for each model type. These can be associated or "bound" to a Synapse container and/or used to create views, Record Sets, Curator tasks, and working sessions. Current versions are linked below and numbered versions are available in the [sage-ar.model folder](https://github.com/mc2-center/governanceDUO/tree/ar-dictionary-schema/sage-ar.model)
-   - [Access Requirement](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/AccessRequirement_validation_schema-updated.json)
-   - [Resource](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/Resource_validation_schema-updated.json)
-   - [Study](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/Study_validation_schema-updated.json)
-   - [Schema](https://github.com/mc2-center/governanceDUO/blob/ar-dictionary-schema/Schema_validation_schema-updated.json)
+Files in `src/governance_duo/schema/`:
 
-## Submitting metadata to the database
-- A dedicated [Synapse Project](https://www.synapse.org/Synapse:syn71723047/files/) is available for programs at Sage Bionetworks to contribute Study, Resource, and AR information
-- Records will be stored in the following folders on a per-program basis (one folder per program)
-   - [requirements](https://www.synapse.org/Synapse:syn71723125)
-   - [resources](https://www.synapse.org/Synapse:syn71723130)
-   - [studies](https://www.synapse.org/Synapse:syn71723121)
-   >**Note**: If a subfolder with the name of your program/DCC (e.g., "mc2", "elite") is not present in a folder linked above, please request that a new subfolder is created and configured to store your submissions.
-- Curation tasks associated with your program's records will be listed in the project [Metadata tab](https://www.synapse.org/Synapse:syn71723047/metadata/)
-  - task names will use the format `program.dataType` (e.g., mc2.Study, adkp.Resource)
-  - after accessing a task, record the requested metadata in the grid and allow it to validate
-    - add as many rows as necessary to represent your program records, using the `+ Add` button
-    - alternatively, document your entries in a CSV and use the `Upload` button to populate the grid
-  - once you've finished adding information, select `Apply Changes` to store the entries
+| File | Contents |
+| --- | --- |
+| `governance_duo.yaml` | Entry point. It imports all other files. |
+| `base_entity.yaml` | The abstract `BaseEntity` class and the shared `id` slot |
+| `props.yaml` | Shared key slots and the `GeographicalRegionEnum` and `DeidentificationTypeEnum` enums |
+| `enums.yaml` | The `Permission`, `AccessRequirementType`, and `DataTier` enums |
+| `mixins.yaml` | The four mixins, `AssetBinding`, and the DUO enums |
+| `policy_fabric.yaml` | The Policy Fabric binding and credential classes |
+| `access_requirement.yaml`, `resource.yaml`, `schema.yaml`, `study.yaml`, `irb.yaml` | One file for each entity class |
 
-- Any conditional JSON schemas generated from your inputs will be stored in the [schemas folder](https://www.synapse.org/Synapse:syn71723124) and registered in Synapse, where they can be easily accessed via their URI. 
+## Working with the model
 
-  >**Note**: when binding schemas, derivedAnnotations <u>must</u> be set to TRUE for conditional JSON statements to function in Synapse.
+Install the tools:
 
-## Creating conditional JSON schemas from database records
-:construction: *Content in development* :construction:
+```
+pip install -r requirements.txt
+```
 
-## Using schemas to record governance metadata (Study example)
- - **Note**: It is recommended that separate tables, Record Sets, and/or curation tasks are created within each Synapse Project under consideration.
- - Implementation options:
-   - <details>
-     <summary>Using Curator to create Record Sets</summary>
-	 
-	 ### Example workflow
-	 
-	 - Bind the selected schema to the folder where you intend to store the associated Record Set
-	 - Create a Record Set and record-based curation task using either the applicable schema URI or a path to a local version of the JSON schema
-	 - Select the curation task from the `Metadata` tab
-	 - Add Study information, one Study per row
-	   - If it isn't clear how to define a Study for your project, the examples in section **What should be considered a Study?** may be helpful.
-	</details>
-   
-   - <details>
-     <summary>Create records externaly and upload to Synapse (via schematic)</summary>
-	 
-	 ### Example workflow
-	 
-	 - Download an empty CSV template, generate your own template, or make a Google sheet template copy, using the following link: [Study v4.1.0](https://docs.google.com/spreadsheets/d/1j5-JexPB3p767Vs7ITVuiSGDRWaSR1xDtGPyqn90evE/copy)
-	 - Add Study information, one Study per row, *one sheet per Synapse Project*
-	   - If it isn't clear how to define a Study for your Project(s), the examples in section **What should be considered a Study?** may be helpful.
-	 - If your Study entries aren't already in CSV format, download or convert to CSV
-	 - Validate your Study CSV
-	   - (Suggested) Use schematic: `schematic model -c config.yml validate -mp /path/to/Study.csv -dt Study`
-	 - Upload the validated Study CSV(s) to a folder in your Synapse Project(s)
-	   - (Suggested) Use schematic: `schematic model -c config.yml submit -mp /path/to/Study.csv -d {target folder Synapse Id} -mrt table_and_file -tm upsert -tcn display_name`
-	</details>
+Run the targets from the repository root:
 
-<n></n>
+| Command | Action |
+| --- | --- |
+| `make test` | Run `lint`, `validate-examples`, and `json-schemas-check`. This is the default target. |
+| `make lint` | Lint the LinkML schema |
+| `make validate-examples` | Validate every file in `examples/` and the Policy Fabric binding data |
+| `make json-schemas` | Write `json_schemas/<Class>.json` for `AccessRequirement`, `Study`, `Resource`, `Schema`, and `IRB` |
+| `make json-schemas-check` | Check that `json_schemas/` matches a fresh build |
+| `make docs` | Generate the schema reference pages in `docs/reference/` |
+| `make docs-build` | Build the documentation site |
+| `make docs-serve` | Serve the documentation site locally |
+| `make clean` | Remove generated files |
 
-## Additional information
+The workflow `.github/workflows/validate.yml` runs `make test` on every change. The
+workflow `.github/workflows/docs.yml` publishes the documentation site.
 
-<details>
-<summary><b>What should be considered a Study?</b></summary>
+## Ontology mappings
 
->**In this context, a Study can be considered any one grant, publication, data source, or other grouping(s) that apply to resources (files, code, etc.) stored in a Synapse Project.** 
+The model reuses real DUO terms by IRI (`meaning: DUO:0000007`). It does not mint
+them again. Some slots also carry `exact_mappings` or `close_mappings` to other
+ontology terms. An exact mapping means the concepts match. A close mapping means the
+shape differs. For example, a slot holds a literal value and the term is an object
+property.
 
-**Note**: If you have previously defined Studies within your program (via a Data Landscape/intake process, governance review, etc.), it is recommended that you reuse the same groupings, to ensure consistency between records.  
+| Slot | Mapping | Term |
+| --- | --- | --- |
+| `ContributionMixin.contributorName` | close | `prov:wasAttributedTo` |
+| `ContributionMixin.contributionDate` | close | `prov:generatedAtTime` |
+| `GovernanceMixin.collaborationRequired` | exact | `NCIT:C221739` |
+| `GovernanceMixin.dataTier` | exact | `NCIT:C175887` "Open or Controlled Data Access Indicator" |
+| `GovernanceMixin.deidentificationType`, `Study.studyDeidentificationType` | close | `T4FS:0000414` "de-identification" |
+| `GovernanceMixin.attribution` | close | `ebiswo:9000006` "Attribution clause" |
+| `Study.studyInvestigator` | close | `NCIT:C19924` "Principal Investigator" |
+| `Study.studyDbgapAccessionId` | exact | `NCIT:C173940` "dbGaP Accession Number" |
+| `Study.grantNumber` | exact | `EVORAO:grantNumber` |
+| `Resource.registeredSchemaUrl`, `Schema.schemaUrl` | exact | `dcterms:conformsTo` |
 
-</details>
+The `ebiswo:` prefix is `http://www.ebi.ac.uk/swo/SWO_`. The name `SWO:` is not used.
+That name is the canonical OBO Foundry Software Ontology namespace, which is a
+different namespace.
 
-<n></n>
-   
-  - <details>
+## The DUOPlus1-7 extension
 
-    <summary><b>Example 1</b></summary>
-	  
-	  - Synapse Project A has data from lab 1, lab 2, and lab 3
-		- Each lab is supported by the same grant, but each data submission represents a different sub-project within the parent grant
-		- Each lab belongs to an independent institution. 
-	  - Suggested Study grouping: Study entries should be created for each lab (1, 2, and 3), to represent distinct data types or sharing conditions associated with the independent labs
-	  
-	  </details>
+Sage extends the DUO data use modifiers with seven local terms, `DUOPlus1` to
+`DUOPlus7`. DUO has no term for these concepts. The terms are values of
+`DataUseModifierEnum` in `mixins.yaml`.
 
-<n></n>
+Each term has the annotation `sage_extension: true`. Each term has a `meaning` in the
+`sagegov:` namespace (`https://sagebionetworks.org/governance/`). Real DUO terms use
+`obo:DUO_` IRIs instead.
 
-  - <details>
+Each term means that one detail slot is relevant to governance decisions. A
+conditional rule in `GovernanceMixin` makes that slot required when the term is
+present.
 
-    <summary><b>Example 2</b></summary>
+| Term | Meaning | Required slot |
+| --- | --- | --- |
+| `DUOPlus1` | Source geography is relevant | `sourceGeography` |
+| `DUOPlus2` | Study population is relevant | `populationType` |
+| `DUOPlus3` | Data deidentification is relevant | `deidentificationType` |
+| `DUOPlus4` | A data permission designation applies | `dataPermission` |
+| `DUOPlus5` | A data tier designation applies | `dataTier` |
+| `DUOPlus6` | A license applies | `license` |
+| `DUOPlus7` | Attribution conditions apply | `attribution` |
 
-      - Synapse Projects B, C, and D have data from lab 4, lab 5, and lab 6, respectively.
-	  - Suggested Study grouping: A Study Record Set should be created in each Project and populated with an entry for the single associated Study.
-	
-	</details>
+The value `Pending Annotation` is also a value of `DataUseModifierEnum`. It marks a
+record that a curator has not annotated yet. It is not a data use condition and it
+has no `meaning`.
 
-<n></n>
-  
-  - <details>
+## JSON schemas
 
-    <summary><b>Example 3</b></summary>
+`make json-schemas` writes one Synapse-compatible JSON schema for each curated class
+to `json_schemas/`. The script `scripts/build_json_schemas.py` uses the LinkML
+`JsonSchemaGenerator` and then applies fixes for Synapse compatibility. The DUO
+conditional rules become `if/then` conditions in the JSON schema.
 
-	  - Synapse Projects E and F have data from lab 7, lab 8, and lab 9.
-	    - Project E has data from lab 7 and lab 8
-	    - Project F has data from lab 8 and lab 9
-	    - Project E and F store distinct kinds of data
+### Register and bind a schema
 
-	  - Suggested Study grouping:
-	    - A Study Record Set should be created in each Project
-		- Lab 8 is responsible for data in both Projects, but the data is distinct and intentionally stored separately, so independent Study entries should be captured in both Projects E and F, for the data submitted by lab 8
-		- Study entries for labs 7 and 9 should only be created in Synapse Projects E and F, respectively
-	
-	</details>
+Use `utils/synapse_json_schema_bind.py` from the
+[mc2-center-dcc](https://github.com/mc2-center/mc2-center-dcc) repository. This
+repository does not contain the script. The script registers a JSON schema in a
+Synapse organization. It can then bind the schema to a Synapse entity.
+
+| Argument | Meaning |
+| --- | --- |
+| `-p` | Path to the JSON schema file |
+| `-l` | URL of the JSON schema |
+| `-n` | Name of the Synapse organization. The default is `Example Organization`. |
+| `-v` | Version number to apply to the registered schema |
+| `-t` | Synapse ID of the entity to bind the schema to |
+| `--no_bind` | Register the schema and do not bind it |
+| `-ar` | Mark that the schema includes Access Requirement information. The script then enables derived annotations. |
+
+Give either `-p` or `-l`. If you give no `-t`, the script only registers the schema.
+The script enables derived annotations for any schema with the file name component
+`AccessRequirement`. It also enables them when you give `-ar`.
+
+The script takes the schema name and version from the file name when you give no
+`-v`. Check the script's docstring for the file name conventions.
+
+Example: register the `Study` schema and bind it to a folder.
+
+```
+python utils/synapse_json_schema_bind.py \
+  -p path/to/Study_schema.json -n "Example Organization" -v v1.0.0 -t syn12345678
+```
+
+Example: register the schema and do not bind it.
+
+```
+python utils/synapse_json_schema_bind.py \
+  -p path/to/Study_schema.json -n "Example Organization" -v v1.0.0 --no_bind
+```
+
+## Using schemas to record governance metadata
+
+Curator Record Sets are the way to record governance metadata. Use one Record Set for
+each class. Make separate Record Sets and curation tasks in each Synapse Project.
+
+1. Bind the JSON schema (for example `Study.json`) to the folder for the Record Set.
+2. Create a Record Set and a record-based curation task. Use the schema URI or a
+   path to a local copy of the JSON schema.
+3. Select the curation task on the `Metadata` tab.
+4. Add one record in each row. In the Study example, add one Study in each row.
+5. Select `Apply Changes` to store the entries.
+
+You can also fill the grid from a CSV file. Use the `Upload` button.
+
+### What is a Study?
+
+A Study is any grant, publication, data source, or other grouping that applies to
+resources stored in a Synapse Project. If your program already defined Studies
+(for example in a data landscape review), reuse the same groupings.
+
+- Project A holds data from labs 1, 2, and 3. One grant supports all labs. Each lab
+  is at a different institution. Make one Study for each lab.
+- Projects B, C, and D hold data from labs 4, 5, and 6. Make one Study Record Set in
+  each Project with one Study.
+- Project E holds data from labs 7 and 8. Project F holds data from labs 8 and 9. The
+  two Projects hold different kinds of data. Make one Study Record Set in each
+  Project. Record lab 8 as a separate Study in both Projects.
+
+## Legacy files
+
+The `archive/` directory holds the legacy `schematic` CSV model, the old JSON
+schemas, and the old generator scripts. The `schematic` tool is deprecated. Nothing
+in this repository builds from these files.
+
+## Resources
+
+- [GA4GH Products](https://www.ga4gh.org/product/data-use-ontology-duo/)
+- [EBISPOT DUO](https://github.com/EBISPOT/DUO/blob/master/README.md)
+- [Extension of Data Access Management](https://sagebionetworks.jira.com/wiki/spaces/PLFM/pages/2597617665/API+Changes+to+support+Extension+of+Data+Access+Management+to+Users+outside+of+Sage+ACT)
+
+## Related Publications
+
+- The Data Use Ontology to streamline responsible access to human biomedical datasets. Lawson, Jonathan et al., Cell Genomics, Volume 1, Issue 2, 100028, doi: https://doi.org/10.1016/j.xgen.2021.100028
+- Aligning NIH's existing data use restrictions to the GA4GH DUO standard. Lawson, Jonathan et al., Cell Genomics, Volume 3, Issue 9, 100381, doi: https://doi.org/10.1016/j.xgen.2023.100381
+- Enhancing Data Use Ontology (DUO) for health-data sharing by extending it with ODRL and DPV. Pandit HJ, Esteves B., Semantic Web. 2024;15(4):1473-1498, doi: https://doi.org/10.3233/SW-243583
+- Getting your DUCs in a row - standardising the representation of Digital Use Conditions. Jeanson, F., Gibson, S.J., Alper, P. et al., Sci Data 11, 464 (2024), doi: https://doi.org/10.1038/s41597-024-03280-6
