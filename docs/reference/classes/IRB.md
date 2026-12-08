@@ -217,15 +217,8 @@ attributes:
     description: The Access Requirement id(s) associated with this object. Provide
       multiple values as a comma-separated list.
     comments:
-    - 'Deliberately an untyped string, not range: AccessRequirement: giving it a real
-      typed range would require importing access_requirement.yaml into this file,
-      but this file (like mixins.yaml) is a leaf that imports only linkml:types specifically
-      so it can never import an entity file and risk an import cycle (see the schema-level
-      description above). Same rationale applies to StudyKey below and to ResourceKey
-      (schema.yaml)/SchemaKey (resource.yaml). The pattern above (matching AccessRequirement.id''s
-      own slot_usage pattern in access_requirement.yaml) is the cycle-free substitute:
-      it catches a malformed id without needing a typed range at all -- the same approach
-      already used for entityIdList in that same file.'
+    - 'An untyped string with a pattern, not a typed range: this leaf file cannot
+      import entity files without an import cycle.'
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     owner: IRB
@@ -338,7 +331,6 @@ attributes:
     name: contributionDate
     description: The date on which the access requirement was added.
     comments:
-    - 'schematic Format: date'
     - prov:generatedAtTime ("The time at which an entity was completely created and
       is available for use") matches this slot's semantics closely, treating the AccessRequirement
       record itself as the generated prov:Entity.

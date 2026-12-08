@@ -975,7 +975,7 @@
       "type": "array"
     },
     "assetBindings": {
-      "description": "Policy Fabric Asset-registry DID(s), each paired with the Synapse entity id it registers. Replaces a pair of positionally order-aligned lists (dataUseModifiers-adjacent entityIdList and a since-removed flat assetDids list) with an explicit pairing, so which DID belongs to which Synapse entity is structural rather than convention-only. Each synapseId here should also appear in the containing record's entityIdList (documented, not schema-enforced). GovernanceMixin's own `rules:` are cross-slot too, but only in the simpler \"value X on slot A requires slot B to be present\" sense; this would need the harder kind -- a positional/arity correspondence between two multivalued lists -- which LinkML's `rules:` preconditions/postconditions don't express, so it's left as a documented, not enforced, invariant.",
+      "description": "Policy Fabric Asset-registry DID(s), each paired with the Synapse entity id it registers. The explicit pairing makes it structural, not a convention, which DID belongs to which Synapse entity. Each synapseId here should also appear in the containing record's entityIdList (documented, not schema-enforced). GovernanceMixin's own `rules:` are cross-slot too, but only in the simpler \"value X on slot A requires slot B to be present\" sense; this would need the harder kind -- a positional/arity correspondence between two multivalued lists -- which LinkML's `rules:` preconditions/postconditions don't express, so it's left as a documented, not enforced, invariant.",
       "items": {
         "description": "One (Synapse entity id -> Policy Fabric Asset DID) pairing. Mirrors the Django Asset model's `did` field (unique per Asset) in tmp-policies/tools/asset_registry. synapseId is a plain string.",
         "properties": {
@@ -1147,7 +1147,7 @@
     "geographicalRestriction": {
       "description": "The specific geographic region(s) to which use is limited by the access requirement.",
       "items": {
-        "description": "ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) \u2014 the source CSV (archive/model/shared.model.csv) duplicated this same value list under both attributes; this schema keeps one enum and points both slots at it.",
+        "description": "ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) \u2014 the one enum serves both slots.",
         "enum": [
           "AD",
           "AE",
@@ -1412,7 +1412,7 @@
       "type": "string"
     },
     "id": {
-      "description": "A unique identifier for the access requirement (schematic source attribute: AccessRequirement_id \u2014 the numeric Synapse access-requirement identifier).",
+      "description": "A unique identifier for the access requirement. It is the numeric Synapse access-requirement identifier.",
       "pattern": "^access_requirement\\.\\d+$",
       "type": "string"
     },
@@ -1439,7 +1439,7 @@
     "license": {
       "description": "The license under which the data associated with the access requirement is shared. Equivalent to DUOPlus6.",
       "items": {
-        "description": "The archived archive/model/shared.model.csv's license Valid Values list read Apache_2.0/GPL_3.0; the standalone CV reference archive/model/valid_values.csv previously documented Apache_2/GPL_3 (no \".0\"/\"3.0\" suffix) for the same two licenses -- that mismatch was fixed there before both files were archived. This LinkML enum is the current source of truth for these values.",
+        "description": "Licenses that can apply to a resource.",
         "enum": [
           "CC0",
           "CC_BY",
@@ -1511,7 +1511,7 @@
     "sourceGeography": {
       "description": "The geographical source of the data associated with the access requirement. Equivalent to DUOPlus1.",
       "items": {
-        "description": "ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) \u2014 the source CSV (archive/model/shared.model.csv) duplicated this same value list under both attributes; this schema keeps one enum and points both slots at it.",
+        "description": "ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) \u2014 the one enum serves both slots.",
         "enum": [
           "AD",
           "AE",

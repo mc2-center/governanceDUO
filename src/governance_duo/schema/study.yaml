@@ -24,8 +24,7 @@ classes:
     slot_usage:
       id:
         description: >-
-          A unique primary key that enables record updates using schematic
-          (schematic source attribute: Study_id).
+          A unique primary key for the study record.
         pattern: '^study\.[A-Za-z0-9_-]+$'
         annotations:
           cde_id: '12960571'

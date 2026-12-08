@@ -3,8 +3,6 @@ site_description: >-
   LinkML governance model and Policy Fabric integration for Sage Bionetworks'
   governanceDUO data governance model.
 repo_url: https://github.com/mc2-center/governanceDUO
-docs_dir: docs
-site_dir: site
 exclude_docs: |
   example_instances/
 

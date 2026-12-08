@@ -26,8 +26,8 @@ classes:
     slot_usage:
       id:
         description: >-
-          A unique identifier for the access requirement (schematic source attribute:
-          AccessRequirement_id — the numeric Synapse access-requirement identifier).
+          A unique identifier for the access requirement. It is the numeric Synapse
+          access-requirement identifier.
         pattern: '^access_requirement\.\d+$'
         examples:
           - value: access_requirement.42

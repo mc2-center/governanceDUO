@@ -240,7 +240,7 @@ URI: [governanceduo:class/Resource](https://w3id.org/sage-bionetworks/governance
 | [allowedAccountTypes](../slots/allowedAccountTypes.md) | * <br/> [String](../types/String.md) | Account type(s) permitted to access the data (checked against UserPlatformCre... | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [requiredProfileStatuses](../slots/requiredProfileStatuses.md) | * <br/> [String](../types/String.md) | Profile status value(s) a requester's account must have (checked against User... | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [IRBKey](../slots/IRBKey.md) | * <br/> [String](../types/String.md) | The IRB record id(s) associated with this object | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique identifier for the resource type (schematic source attribute: Resour... | [BaseEntity](../classes/BaseEntity.md) |
+| [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique identifier for the resource type Examples: mc2Res1, adkpRes1, adkpRe... | [BaseEntity](../classes/BaseEntity.md) |
 
 
 
@@ -314,8 +314,8 @@ slots:
 slot_usage:
   id:
     name: id
-    description: 'A unique identifier for the resource type (schematic source attribute:
-      Resource_id). Examples: mc2Res1, adkpRes1, adkpRes2.'
+    description: 'A unique identifier for the resource type Examples: mc2Res1, adkpRes1,
+      adkpRes2.'
     examples:
     - value: resource.mc2Res1
     pattern: ^resource\.[A-Za-z0-9]+$
@@ -337,8 +337,8 @@ mixins:
 slot_usage:
   id:
     name: id
-    description: 'A unique identifier for the resource type (schematic source attribute:
-      Resource_id). Examples: mc2Res1, adkpRes1, adkpRes2.'
+    description: 'A unique identifier for the resource type Examples: mc2Res1, adkpRes1,
+      adkpRes2.'
     examples:
     - value: resource.mc2Res1
     pattern: ^resource\.[A-Za-z0-9]+$
@@ -371,15 +371,8 @@ attributes:
     description: The Access Requirement id(s) associated with this object. Provide
       multiple values as a comma-separated list.
     comments:
-    - 'Deliberately an untyped string, not range: AccessRequirement: giving it a real
-      typed range would require importing access_requirement.yaml into this file,
-      but this file (like mixins.yaml) is a leaf that imports only linkml:types specifically
-      so it can never import an entity file and risk an import cycle (see the schema-level
-      description above). Same rationale applies to StudyKey below and to ResourceKey
-      (schema.yaml)/SchemaKey (resource.yaml). The pattern above (matching AccessRequirement.id''s
-      own slot_usage pattern in access_requirement.yaml) is the cycle-free substitute:
-      it catches a malformed id without needing a typed range at all -- the same approach
-      already used for entityIdList in that same file.'
+    - 'An untyped string with a pattern, not a typed range: this leaf file cannot
+      import entity files without an import cycle.'
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     owner: Resource
@@ -400,10 +393,7 @@ attributes:
     description: The Schema id corresponding to a registered JSON schema that describes
       the access conditions relevant to this Resource.
     comments:
-    - 'Untyped string, not range: Schema -- see props.yaml''s AccessRequirementKey
-      comment for why (this file cannot import schema.yaml without risking a cycle).
-      The pattern below (matching Schema.id''s own slot_usage pattern in schema.yaml)
-      is the cycle-free substitute.'
+    - Untyped string, not a typed range. See AccessRequirementKey in props.yaml.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     owner: Resource
@@ -624,7 +614,6 @@ attributes:
     description: End date of the publication moratorium associated with the access
       requirement.
     comments:
-    - 'schematic Format: date'
     - Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
@@ -940,8 +929,8 @@ attributes:
     pattern: ^irb\.[A-Za-z0-9_-]+$
   id:
     name: id
-    description: 'A unique identifier for the resource type (schematic source attribute:
-      Resource_id). Examples: mc2Res1, adkpRes1, adkpRes2.'
+    description: 'A unique identifier for the resource type Examples: mc2Res1, adkpRes1,
+      adkpRes2.'
     examples:
     - value: resource.mc2Res1
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

@@ -58,7 +58,6 @@ URI: [governanceduo:slot/publicationMoratorium](https://w3id.org/sage-bionetwork
 
 ## Comments
 
-* schematic Format: date
 * Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.
 
 
@@ -94,7 +93,6 @@ URI: [governanceduo:slot/publicationMoratorium](https://w3id.org/sage-bionetwork
 name: publicationMoratorium
 description: End date of the publication moratorium associated with the access requirement.
 comments:
-- 'schematic Format: date'
 - Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 rank: 1000

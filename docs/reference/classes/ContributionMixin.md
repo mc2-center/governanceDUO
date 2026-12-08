@@ -173,7 +173,6 @@ attributes:
     name: contributionDate
     description: The date on which the access requirement was added.
     comments:
-    - 'schematic Format: date'
     - prov:generatedAtTime ("The time at which an entity was completely created and
       is available for use") matches this slot's semantics closely, treating the AccessRequirement
       record itself as the generated prov:Entity.

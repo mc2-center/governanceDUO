@@ -282,7 +282,7 @@ URI: [governanceduo:class/AccessRequirement](https://w3id.org/sage-bionetworks/g
 | [isTwoFaRequired](../slots/isTwoFaRequired.md) | 0..1 <br/> [Boolean](../types/Boolean.md) | Whether two-factor authentication is required (ACCESS_REQUIREMENT | [SynapseAccessRequirementMixin](../classes/SynapseAccessRequirementMixin.md) |
 | [createdBy](../slots/createdBy.md) | 0..1 <br/> [Integer](../types/Integer.md) | Synapse numeric user id of the record's creator | [SynapseAccessRequirementMixin](../classes/SynapseAccessRequirementMixin.md) |
 | [createdOn](../slots/createdOn.md) | 0..1 <br/> [Integer](../types/Integer.md) | When the record was created (epoch milliseconds in the source Synapse tables) | [SynapseAccessRequirementMixin](../classes/SynapseAccessRequirementMixin.md) |
-| [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique identifier for the access requirement (schematic source attribute: A... | [BaseEntity](../classes/BaseEntity.md) |
+| [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique identifier for the access requirement | [BaseEntity](../classes/BaseEntity.md) |
 
 
 
@@ -403,8 +403,8 @@ slots:
 slot_usage:
   id:
     name: id
-    description: 'A unique identifier for the access requirement (schematic source
-      attribute: AccessRequirement_id — the numeric Synapse access-requirement identifier).'
+    description: A unique identifier for the access requirement. It is the numeric
+      Synapse access-requirement identifier.
     examples:
     - value: access_requirement.42
     pattern: ^access_requirement\.\d+$
@@ -430,8 +430,8 @@ mixins:
 slot_usage:
   id:
     name: id
-    description: 'A unique identifier for the access requirement (schematic source
-      attribute: AccessRequirement_id — the numeric Synapse access-requirement identifier).'
+    description: A unique identifier for the access requirement. It is the numeric
+      Synapse access-requirement identifier.
     examples:
     - value: access_requirement.42
     pattern: ^access_requirement\.\d+$
@@ -563,7 +563,6 @@ attributes:
     description: End date of the publication moratorium associated with the access
       requirement.
     comments:
-    - 'schematic Format: date'
     - Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
@@ -897,7 +896,6 @@ attributes:
     name: contributionDate
     description: The date on which the access requirement was added.
     comments:
-    - 'schematic Format: date'
     - prov:generatedAtTime ("The time at which an entity was completely created and
       is available for use") matches this slot's semantics closely, treating the AccessRequirement
       record itself as the generated prov:Entity.
@@ -913,13 +911,11 @@ attributes:
   assetBindings:
     name: assetBindings
     description: Policy Fabric Asset-registry DID(s), each paired with the Synapse
-      entity id it registers. Replaces a pair of positionally order-aligned lists
-      (dataUseModifiers-adjacent entityIdList and a since-removed flat assetDids list)
-      with an explicit pairing, so which DID belongs to which Synapse entity is structural
-      rather than convention-only. Each synapseId here should also appear in the containing
-      record's entityIdList (documented, not schema-enforced). GovernanceMixin's own
-      `rules:` are cross-slot too, but only in the simpler "value X on slot A requires
-      slot B to be present" sense; this would need the harder kind -- a positional/arity
+      entity id it registers. The explicit pairing makes it structural, not a convention,
+      which DID belongs to which Synapse entity. Each synapseId here should also appear
+      in the containing record's entityIdList (documented, not schema-enforced). GovernanceMixin's
+      own `rules:` are cross-slot too, but only in the simpler "value X on slot A
+      requires slot B to be present" sense; this would need the harder kind -- a positional/arity
       correspondence between two multivalued lists -- which LinkML's `rules:` preconditions/postconditions
       don't express, so it's left as a documented, not enforced, invariant.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -1068,8 +1064,8 @@ attributes:
     range: integer
   id:
     name: id
-    description: 'A unique identifier for the access requirement (schematic source
-      attribute: AccessRequirement_id — the numeric Synapse access-requirement identifier).'
+    description: A unique identifier for the access requirement. It is the numeric
+      Synapse access-requirement identifier.
     examples:
     - value: access_requirement.42
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

@@ -1,25 +1,19 @@
 """
 prepare_doc_examples.py
 
-gen-doc only embeds an example on a class's generated reference page if the example
-file is named <ClassName>-<ExampleName>.<ext> in its --example-directory. The real
-example instances under examples/ don't follow that convention (and are
-referenced by their current names elsewhere, e.g. scripts/validate_examples.py) —
-so this script copies each one to a correctly-named file under a separate, build-time-only directory instead of
-renaming it in place.
+Copies each example under examples/ to docs/example_instances/<ClassName>-<name>.yaml,
+the file name gen-doc needs to embed it on the class page.
 
 Usage:
-    python scripts/prepare_doc_examples.py [--examples-dir examples]
-                                            [--out-dir docs/example_instances]
-
-author: orion.banks
+    python scripts/prepare_doc_examples.py [--examples-dir examples] [--out-dir docs/example_instances]
 """
 
 import argparse
 import shutil
 from pathlib import Path
 
-# source path (relative to --examples-dir) -> destination filename (<ClassName>-<name>.yaml)
+# Source path (relative to --examples-dir) -> destination file name.
+# Keep this list in sync with FILES in scripts/validate_examples.py.
 EXAMPLE_MAP = {
     "access_requirement.example.yaml": "AccessRequirement-001.yaml",
     "access_requirement_policy_fabric.example.yaml": "AccessRequirement-002-policy-fabric.yaml",

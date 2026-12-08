@@ -7,9 +7,8 @@ LINKML_SCHEMA := src/governance_duo/schema/governance_duo.yaml
 
 test: lint validate-examples json-schemas-check
 
-# --ignore-warnings: this schema deliberately keeps the schematic CSV's camelCase
-# attribute names (e.g. dataUseModifiers, StudyKey) instead of linkml-lint's preferred
-# snake_case, since those names are also live Synapse annotation keys.
+# --ignore-warnings: slot names stay camelCase (e.g. dataUseModifiers, StudyKey),
+# not snake_case, because they are also live Synapse annotation keys.
 lint:
 	linkml-lint --ignore-warnings $(LINKML_SCHEMA)
 

@@ -28,7 +28,7 @@
       "type": "array"
     },
     "id": {
-      "description": "A unique identifier for the schema (schematic source attribute: Schema_id).",
+      "description": "A unique identifier for the schema.",
       "pattern": "^schema\\.[A-Za-z0-9_-]+$",
       "type": "string"
     },

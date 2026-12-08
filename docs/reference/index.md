@@ -142,7 +142,7 @@ Name: governance_duo
 | [DeidentificationTypeEnum](enums/DeidentificationTypeEnum.md) | De-identification method categories |
 | [GeographicalRegionEnum](enums/GeographicalRegionEnum.md) | ISO 3166-1 alpha-2 country codes |
 | [IRBApprovalStatusEnum](enums/IRBApprovalStatusEnum.md) |  |
-| [LicenseEnum](enums/LicenseEnum.md) | The archived archive/model/shared |
+| [LicenseEnum](enums/LicenseEnum.md) | Licenses that can apply to a resource |
 | [Permission](enums/Permission.md) | A Synapse ACCESS_TYPE (org |
 | [StudyIndexDateEnum](enums/StudyIndexDateEnum.md) |  |
 

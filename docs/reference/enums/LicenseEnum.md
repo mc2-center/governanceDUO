@@ -9,7 +9,7 @@ search:
 
 
 
-_The archived archive/model/shared.model.csv's license Valid Values list read Apache_2.0/GPL_3.0; the standalone CV reference archive/model/valid_values.csv previously documented Apache_2/GPL_3 (no ".0"/"3.0" suffix) for the same two licenses -- that mismatch was fixed there before both files were archived. This LinkML enum is the current source of truth for these values._
+_Licenses that can apply to a resource._
 
 
 
@@ -73,11 +73,7 @@ URI: [governanceduo:enum/LicenseEnum](https://w3id.org/sage-bionetworks/governan
 name: LicenseEnum
 implements:
 - rdfs:Literal
-description: The archived archive/model/shared.model.csv's license Valid Values list
-  read Apache_2.0/GPL_3.0; the standalone CV reference archive/model/valid_values.csv
-  previously documented Apache_2/GPL_3 (no ".0"/"3.0" suffix) for the same two licenses
-  -- that mismatch was fixed there before both files were archived. This LinkML enum
-  is the current source of truth for these values.
+description: Licenses that can apply to a resource.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 rank: 1000
 permissible_values:

@@ -64,7 +64,7 @@ URI: [governanceduo:class/Schema](https://w3id.org/sage-bionetworks/governance-d
 | [AccessRequirementKey](../slots/AccessRequirementKey.md) | * <br/> [String](../types/String.md) | The Access Requirement id(s) associated with this object | direct |
 | [StudyKey](../slots/StudyKey.md) | * <br/> [String](../types/String.md) | The Study id(s) associated with this object | direct |
 | [schemaUrl](../slots/schemaUrl.md) | 0..1 <br/> [String](../types/String.md) | The registered URL associated with the access requirement JSON schema | direct |
-| [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique identifier for the schema (schematic source attribute: Schema_id) | [BaseEntity](../classes/BaseEntity.md) |
+| [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique identifier for the schema | [BaseEntity](../classes/BaseEntity.md) |
 
 
 
@@ -126,8 +126,7 @@ slots:
 slot_usage:
   id:
     name: id
-    description: 'A unique identifier for the schema (schematic source attribute:
-      Schema_id).'
+    description: A unique identifier for the schema.
     pattern: ^schema\.[A-Za-z0-9_-]+$
 tree_root: true
 
@@ -145,8 +144,7 @@ is_a: BaseEntity
 slot_usage:
   id:
     name: id
-    description: 'A unique identifier for the schema (schematic source attribute:
-      Schema_id).'
+    description: A unique identifier for the schema.
     pattern: ^schema\.[A-Za-z0-9_-]+$
 attributes:
   ResourceKey:
@@ -158,10 +156,7 @@ attributes:
     description: The identifier(s) for the Resource(s) associated with this schema.
       Provide multiple values as a comma-separated list.
     comments:
-    - 'Untyped string, not range: Resource -- see props.yaml''s AccessRequirementKey
-      comment for why (this file cannot import resource.yaml without risking a cycle).
-      The pattern below (matching Resource.id''s own slot_usage pattern in resource.yaml)
-      is the cycle-free substitute.'
+    - Untyped string, not a typed range. See AccessRequirementKey in props.yaml.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     owner: Schema
@@ -179,15 +174,8 @@ attributes:
     description: The Access Requirement id(s) associated with this object. Provide
       multiple values as a comma-separated list.
     comments:
-    - 'Deliberately an untyped string, not range: AccessRequirement: giving it a real
-      typed range would require importing access_requirement.yaml into this file,
-      but this file (like mixins.yaml) is a leaf that imports only linkml:types specifically
-      so it can never import an entity file and risk an import cycle (see the schema-level
-      description above). Same rationale applies to StudyKey below and to ResourceKey
-      (schema.yaml)/SchemaKey (resource.yaml). The pattern above (matching AccessRequirement.id''s
-      own slot_usage pattern in access_requirement.yaml) is the cycle-free substitute:
-      it catches a malformed id without needing a typed range at all -- the same approach
-      already used for entityIdList in that same file.'
+    - 'An untyped string with a pattern, not a typed range: this leaf file cannot
+      import entity files without an import cycle.'
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     owner: Schema
@@ -235,8 +223,7 @@ attributes:
     range: string
   id:
     name: id
-    description: 'A unique identifier for the schema (schematic source attribute:
-      Schema_id).'
+    description: A unique identifier for the schema.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     slot_uri: dcterms:identifier

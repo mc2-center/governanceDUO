@@ -6,7 +6,7 @@ search:
 # Class: GovernanceMixin 
 
 
-_DUO-based data-use-modifier vocabulary and its conditional-requirement rules, shared by every class whose schematic DependsOn list includes dataUseModifiers (AccessRequirement, Resource, Study — confirmed against the generated (now archived) archive/sage-ar-model/*.json, which resolves the full field set via schematic's own dependency expansion)._
+_DUO-based data-use-modifier vocabulary and its conditional-requirement rules, shared by every class that uses dataUseModifiers (AccessRequirement, Resource, Study)._
 
 
 
@@ -546,10 +546,8 @@ URI: [governanceduo:class/GovernanceMixin](https://w3id.org/sage-bionetworks/gov
 ```yaml
 name: GovernanceMixin
 description: DUO-based data-use-modifier vocabulary and its conditional-requirement
-  rules, shared by every class whose schematic DependsOn list includes dataUseModifiers
-  (AccessRequirement, Resource, Study — confirmed against the generated (now archived)
-  archive/sage-ar-model/*.json, which resolves the full field set via schematic's
-  own dependency expansion).
+  rules, shared by every class that uses dataUseModifiers (AccessRequirement, Resource,
+  Study).
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 mixin: true
 slots:
@@ -951,10 +949,8 @@ rules:
 ```yaml
 name: GovernanceMixin
 description: DUO-based data-use-modifier vocabulary and its conditional-requirement
-  rules, shared by every class whose schematic DependsOn list includes dataUseModifiers
-  (AccessRequirement, Resource, Study — confirmed against the generated (now archived)
-  archive/sage-ar-model/*.json, which resolves the full field set via schematic's
-  own dependency expansion).
+  rules, shared by every class that uses dataUseModifiers (AccessRequirement, Resource,
+  Study).
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 mixin: true
 attributes:
@@ -1053,7 +1049,6 @@ attributes:
     description: End date of the publication moratorium associated with the access
       requirement.
     comments:
-    - 'schematic Format: date'
     - Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000

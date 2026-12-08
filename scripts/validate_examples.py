@@ -24,6 +24,7 @@ from linkml.validator import Validator
 from linkml.validator.plugins import JsonschemaValidationPlugin
 
 EXAMPLES = Path("examples")
+# Keep this list in sync with EXAMPLE_MAP in scripts/prepare_doc_examples.py.
 FILES = {
     "examples/access_requirement.example.yaml": "AccessRequirement",
     "examples/access_requirement_two_irbs.example.yaml": "AccessRequirement",

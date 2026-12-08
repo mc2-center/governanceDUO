@@ -4,12 +4,8 @@ description: >-
   Cross-cutting concerns factored out as LinkML mixins, mirroring
   SageCommonDataModel's mixins.yaml (ProvenanceMixin pattern). Imports only
   linkml:types, props, and enums — never an entity file — to avoid import cycles.
-  Enum permissible_value descriptions and DUO shorthand codes (annotations.duo_shorthand,
-  e.g. GRU, HMB) were originally curated against archive/model/valid_values.csv,
-  the repo's former standalone controlled-vocabulary reference (not one of the
-  four class model/*.model.csv files collated into sage-ar.model.csv, so it wasn't
-  part of the earlier CSV rename). This LinkML schema is the sole source of truth
-  now; the schematic CSV model is archived (schematic itself is deprecated).
+  This LinkML schema is the only source of truth for the enum permissible_value
+  descriptions and DUO shorthand codes (annotations.duo_shorthand, e.g. GRU, HMB).
 prefixes:
   governanceduo: https://w3id.org/sage-bionetworks/governance-duo/
   linkml: https://w3id.org/linkml/
@@ -88,7 +84,6 @@ slots:
   publicationMoratorium:
     description: End date of the publication moratorium associated with the access requirement.
     comments:
-      - 'schematic Format: date'
       - 'Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.'
   researchSpecificRestrictions:
     description: Research-specific restrictions associated with the access requirement.
@@ -183,17 +178,14 @@ slots:
     close_mappings:
       - prov:generatedAtTime
     comments:
-      - 'schematic Format: date'
       - 'prov:generatedAtTime ("The time at which an entity was completely created
         and is available for use") matches this slot''s semantics closely, treating
         the AccessRequirement record itself as the generated prov:Entity.'
   assetBindings:
     description: >-
       Policy Fabric Asset-registry DID(s), each paired with the Synapse entity id it
-      registers. Replaces a pair of positionally order-aligned lists
-      (dataUseModifiers-adjacent entityIdList and a since-removed flat assetDids list)
-      with an explicit pairing, so which DID belongs to which Synapse entity is
-      structural rather than convention-only. Each synapseId here should also appear
+      registers. The explicit pairing makes it structural, not a convention, which DID
+      belongs to which Synapse entity. Each synapseId here should also appear
       in the containing record's entityIdList (documented, not schema-enforced).
       GovernanceMixin's own `rules:` are cross-slot too, but only in the simpler
       "value X on slot A requires slot B to be present" sense; this would need the
@@ -626,11 +618,7 @@ enums:
     implements:
       - rdfs:Literal
     description: >-
-      The archived archive/model/shared.model.csv's license Valid Values list read
-      Apache_2.0/GPL_3.0; the standalone CV reference archive/model/valid_values.csv
-      previously documented Apache_2/GPL_3 (no ".0"/"3.0" suffix) for the same two
-      licenses -- that mismatch was fixed there before both files were archived.
-      This LinkML enum is the current source of truth for these values.
+      Licenses that can apply to a resource.
     permissible_values:
       CC0:
         description: "Creative Commons Zero license, allowing for the free use of the data."
@@ -659,10 +647,8 @@ classes:
     mixin: true
     description: >-
       DUO-based data-use-modifier vocabulary and its conditional-requirement rules,
-      shared by every class whose schematic DependsOn list includes
-      dataUseModifiers (AccessRequirement, Resource, Study — confirmed against the
-      generated (now archived) archive/sage-ar-model/*.json, which resolves the full field set via
-      schematic's own dependency expansion).
+      shared by every class that uses dataUseModifiers (AccessRequirement,
+      Resource, Study).
     slots:
       - dataUseModifiers
       - collaborationRequired

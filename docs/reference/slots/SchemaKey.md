@@ -62,7 +62,7 @@ URI: [governanceduo:slot/SchemaKey](https://w3id.org/sage-bionetworks/governance
 
 ## Comments
 
-* Untyped string, not range: Schema -- see props.yaml's AccessRequirementKey comment for why (this file cannot import schema.yaml without risking a cycle). The pattern below (matching Schema.id's own slot_usage pattern in schema.yaml) is the cycle-free substitute.
+* Untyped string, not a typed range. See AccessRequirementKey in props.yaml.
 
 
 
@@ -109,10 +109,7 @@ annotations:
 description: The Schema id corresponding to a registered JSON schema that describes
   the access conditions relevant to this Resource.
 comments:
-- 'Untyped string, not range: Schema -- see props.yaml''s AccessRequirementKey comment
-  for why (this file cannot import schema.yaml without risking a cycle). The pattern
-  below (matching Schema.id''s own slot_usage pattern in schema.yaml) is the cycle-free
-  substitute.'
+- Untyped string, not a typed range. See AccessRequirementKey in props.yaml.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 rank: 1000
 domain_of:

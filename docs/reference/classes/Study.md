@@ -255,7 +255,7 @@ URI: [governanceduo:class/Study](https://w3id.org/sage-bionetworks/governance-du
 | [allowedAccountTypes](../slots/allowedAccountTypes.md) | * <br/> [String](../types/String.md) | Account type(s) permitted to access the data (checked against UserPlatformCre... | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [requiredProfileStatuses](../slots/requiredProfileStatuses.md) | * <br/> [String](../types/String.md) | Profile status value(s) a requester's account must have (checked against User... | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [IRBKey](../slots/IRBKey.md) | * <br/> [String](../types/String.md) | The IRB record id(s) associated with this object | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique primary key that enables record updates using schematic (schematic s... | [BaseEntity](../classes/BaseEntity.md) |
+| [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique primary key for the study record | [BaseEntity](../classes/BaseEntity.md) |
 
 
 
@@ -356,8 +356,7 @@ slot_usage:
       cde_id:
         tag: cde_id
         value: '12960571'
-    description: 'A unique primary key that enables record updates using schematic
-      (schematic source attribute: Study_id).'
+    description: A unique primary key for the study record.
     pattern: ^study\.[A-Za-z0-9_-]+$
 tree_root: true
 
@@ -381,8 +380,7 @@ slot_usage:
       cde_id:
         tag: cde_id
         value: '12960571'
-    description: 'A unique primary key that enables record updates using schematic
-      (schematic source attribute: Study_id).'
+    description: A unique primary key for the study record.
     pattern: ^study\.[A-Za-z0-9_-]+$
 attributes:
   AccessRequirementKey:
@@ -394,15 +392,8 @@ attributes:
     description: The Access Requirement id(s) associated with this object. Provide
       multiple values as a comma-separated list.
     comments:
-    - 'Deliberately an untyped string, not range: AccessRequirement: giving it a real
-      typed range would require importing access_requirement.yaml into this file,
-      but this file (like mixins.yaml) is a leaf that imports only linkml:types specifically
-      so it can never import an entity file and risk an import cycle (see the schema-level
-      description above). Same rationale applies to StudyKey below and to ResourceKey
-      (schema.yaml)/SchemaKey (resource.yaml). The pattern above (matching AccessRequirement.id''s
-      own slot_usage pattern in access_requirement.yaml) is the cycle-free substitute:
-      it catches a malformed id without needing a typed range at all -- the same approach
-      already used for entityIdList in that same file.'
+    - 'An untyped string with a pattern, not a typed range: this leaf file cannot
+      import entity files without an import cycle.'
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     owner: Study
@@ -682,7 +673,6 @@ attributes:
     description: End date of the publication moratorium associated with the access
       requirement.
     comments:
-    - 'schematic Format: date'
     - Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
@@ -1002,8 +992,7 @@ attributes:
       cde_id:
         tag: cde_id
         value: '12960571'
-    description: 'A unique primary key that enables record updates using schematic
-      (schematic source attribute: Study_id).'
+    description: A unique primary key for the study record.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     slot_uri: dcterms:identifier

@@ -22,8 +22,7 @@ classes:
     slot_usage:
       id:
         description: >-
-          A unique identifier for the resource type (schematic source attribute:
-          Resource_id). Examples: mc2Res1, adkpRes1, adkpRes2.
+          A unique identifier for the resource type Examples: mc2Res1, adkpRes1, adkpRes2.
         pattern: '^resource\.[A-Za-z0-9]+$'
         examples:
           - value: resource.mc2Res1
@@ -48,10 +47,7 @@ slots:
       The Schema id corresponding to a registered JSON schema that describes the
       access conditions relevant to this Resource.
     comments:
-      - 'Untyped string, not range: Schema -- see props.yaml''s AccessRequirementKey
-        comment for why (this file cannot import schema.yaml without risking a
-        cycle). The pattern below (matching Schema.id''s own slot_usage pattern in
-        schema.yaml) is the cycle-free substitute.'
+      - 'Untyped string, not a typed range. See AccessRequirementKey in props.yaml.'
     pattern: '^schema\.[A-Za-z0-9_-]+$'
     annotations:
       foreign_key: true

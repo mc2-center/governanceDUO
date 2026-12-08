@@ -21,16 +21,8 @@ slots:
     annotations:
       foreign_key: true
     comments:
-      - 'Deliberately an untyped string, not range: AccessRequirement: giving it a
-        real typed range would require importing access_requirement.yaml into this
-        file, but this file (like mixins.yaml) is a leaf that imports only
-        linkml:types specifically so it can never import an entity file and risk an
-        import cycle (see the schema-level description above). Same rationale applies to StudyKey below and to ResourceKey
-        (schema.yaml)/SchemaKey (resource.yaml). The pattern above (matching
-        AccessRequirement.id''s own slot_usage pattern in access_requirement.yaml)
-        is the cycle-free substitute: it catches a malformed id without needing a
-        typed range at all -- the same approach already used for entityIdList in
-        that same file.'
+      - 'An untyped string with a pattern, not a typed range: this leaf file cannot
+        import entity files without an import cycle.'
   StudyKey:
     description: >-
       The Study id(s) associated with this object. Provide multiple values as a
@@ -54,8 +46,7 @@ enums:
     description: >-
       ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots
       geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) — the
-      source CSV (archive/model/shared.model.csv) duplicated this same value list
-      under both attributes; this schema keeps one enum and points both slots at it.
+      one enum serves both slots.
     permissible_values:
       AD:
         description: "Andorra"
