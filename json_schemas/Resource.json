@@ -1019,7 +1019,7 @@
     "dataUseModifiers": {
       "description": "A list of data use modifiers that apply to the access requirement. Includes real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see README) and the literal value \"Pending Annotation\".",
       "items": {
-        "description": "Data Use Ontology (DUO) modifier codes, plus Sage-local DUOPlus1-7 extensions (see README) and \"Pending Annotation\". Real DUO terms carry `meaning:` pointing at the actual obo:DUO_ IRI (reuse-by-IRI, not re-minting \u2014 the same convention sagebrain-model documents for its own external-term reuse). The Sage-local DUOPlus1-7 extensions carry `meaning:` sagegov: IRIs (the pre-refactor namespace, https://sagebionetworks.org/governance/). \"Pending Annotation\" has no meaning: it is a curation state, not a data-use condition.",
+        "description": "Data Use Ontology (DUO) modifier codes, plus Sage-local DUOPlus1-7 extensions (see README) and \"Pending Annotation\". Real DUO terms carry `meaning:` pointing at the actual obo:DUO_ IRI (reuse-by-IRI, not re-minting \u2014 the same convention sagebrain-model documents for its own external-term reuse). The Sage-local DUOPlus1-7 extensions carry `meaning:` sagegov: IRIs (namespace https://sagebionetworks.org/governance/). \"Pending Annotation\" has no meaning: it is a curation state, not a data-use condition.",
         "enum": [
           "DUO:0000042",
           "DUO:0000027",

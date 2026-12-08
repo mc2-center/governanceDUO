@@ -386,8 +386,8 @@ enums:
       (see README) and "Pending Annotation". Real DUO terms carry `meaning:` pointing
       at the actual obo:DUO_ IRI (reuse-by-IRI, not re-minting — the same convention
       sagebrain-model documents for its own external-term reuse). The Sage-local
-      DUOPlus1-7 extensions carry `meaning:` sagegov: IRIs (the pre-refactor
-      namespace, https://sagebionetworks.org/governance/). "Pending Annotation" has no meaning: it is a
+      DUOPlus1-7 extensions carry `meaning:` sagegov: IRIs (namespace
+      https://sagebionetworks.org/governance/). "Pending Annotation" has no meaning: it is a
       curation state, not a data-use condition.
     permissible_values:
       DUO:0000042:
@@ -1006,7 +1006,7 @@ classes:
       AccessRequirement: it already carries entityIdList (the concrete Synapse
       containers governed) and dataUseModifiers (which DUO codes/policy_cards
       apply), making it the natural analog of Policy Fabric's Asset + exposed-policy
-      pairing — see linkml/policy_fabric.yaml and policy_fabric_bindings.yaml for the
+      pairing — see policy_fabric.yaml and data/policy_fabric_bindings.yaml for the
       per-DUO-code credential/reference-value crosswalk this pairs with.
     slots:
       - assetBindings
