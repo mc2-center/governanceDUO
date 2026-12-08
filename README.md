@@ -55,19 +55,10 @@ for the details.
 | `json_schemas/` | Generated Synapse JSON schemas, one for each curated class |
 | `scripts/` | Scripts that build the JSON schemas and validate the examples |
 | `docs/` | Source of the documentation site |
-| [`archive/`](archive/) | Legacy `schematic` CSV model, JSON schemas, and scripts. Nothing builds from these files. |
+| [`archive/`](archive/) | Legacy `schematic` CSV model, JSON schemas, and scripts. Nothing builds from these legacy schematic files. |
 
-Files in `src/governance_duo/schema/`:
-
-| File | Contents |
-| --- | --- |
-| `governance_duo.yaml` | Entry point. It imports all other files. |
-| `base_entity.yaml` | The abstract `BaseEntity` class and the shared `id` slot |
-| `props.yaml` | Shared key slots and the `GeographicalRegionEnum` and `DeidentificationTypeEnum` enums |
-| `enums.yaml` | The `Permission`, `AccessRequirementType`, and `DataTier` enums |
-| `mixins.yaml` | The four mixins, `AssetBinding`, and the DUO enums |
-| `policy_fabric.yaml` | The Policy Fabric binding and credential classes |
-| `access_requirement.yaml`, `resource.yaml`, `schema.yaml`, `study.yaml`, `irb.yaml` | One file for each entity class |
+The page [The LinkML model](docs/linkml-model.md#files) describes each file in
+`src/governance_duo/schema/`.
 
 ## Working with the model
 
@@ -122,30 +113,10 @@ different namespace.
 ## The DUOPlus1-7 extension
 
 Sage extends the DUO data use modifiers with seven local terms, `DUOPlus1` to
-`DUOPlus7`. DUO has no term for these concepts. The terms are values of
-`DataUseModifierEnum` in `mixins.yaml`.
-
-Each term has the annotation `sage_extension: true`. Each term has a `meaning` in the
-`sagegov:` namespace (`https://sagebionetworks.org/governance/`). Real DUO terms use
-`obo:DUO_` IRIs instead.
-
-Each term means that one detail slot is relevant to governance decisions. A
-conditional rule in `GovernanceMixin` makes that slot required when the term is
-present.
-
-| Term | Meaning | Required slot |
-| --- | --- | --- |
-| `DUOPlus1` | Source geography is relevant | `sourceGeography` |
-| `DUOPlus2` | Study population is relevant | `populationType` |
-| `DUOPlus3` | Data deidentification is relevant | `deidentificationType` |
-| `DUOPlus4` | A data permission designation applies | `dataPermission` |
-| `DUOPlus5` | A data tier designation applies | `dataTier` |
-| `DUOPlus6` | A license applies | `license` |
-| `DUOPlus7` | Attribution conditions apply | `attribution` |
-
-The value `Pending Annotation` is also a value of `DataUseModifierEnum`. It marks a
-record that a curator has not annotated yet. It is not a data use condition and it
-has no `meaning`.
+`DUOPlus7`. Each term makes one detail slot required. The value `Pending Annotation`
+is a curation state. It marks a record that a curator has not annotated yet. The
+table of terms and the required slots is in
+[The DUOPlus1-7 extension](docs/linkml-model.md#the-duoplus1-7-extension).
 
 ## JSON schemas
 
@@ -175,10 +146,31 @@ Give either `-p` or `-l`. If you give no `-t`, the script only registers the sch
 The script enables derived annotations for any schema with the file name component
 `AccessRequirement`. It also enables them when you give `-ar`.
 
-The script takes the schema name and version from the file name when you give no
-`-v`. The file names in `json_schemas/` do not follow those conventions. Always give
-`-v` for these files. The value must start with `v`, for example `v1.0.0`. The
-function `get_schema_from_url` in the script documents the file name conventions.
+The script reads the schema name and version from the file name when you give no
+`-v`. The function `get_schema_from_url` in the script documents the file name
+conventions.
+
+For `Study`, `Resource`, `Schema`, and `IRB`, use the file in `json_schemas/` as it
+is. Always give `-v`. The value must start with `v`, for example `v1.0.0`.
+
+For `AccessRequirement`, do these steps:
+
+1. Copy `json_schemas/AccessRequirement.json` to a file with the name
+   `<PREFIX>.AccessRequirement-v<version>-schema.json`. The `<PREFIX>` must not
+   contain `.` or `-`. For example, use `GOV.AccessRequirement-v1.0.0-schema.json`.
+2. Pass the copy with `-p`.
+3. Do not give `-v`. If you give `-v`, the script reads `<PREFIX>` as the schema name.
+
+The script enables derived annotations for this file automatically. In the example
+below, the registered schema name is `AccessRequirement` and the version is `1.0.0`.
+
+Example: register the `AccessRequirement` schema and bind it to a folder.
+
+```
+cp json_schemas/AccessRequirement.json /tmp/GOV.AccessRequirement-v1.0.0-schema.json
+python utils/synapse_json_schema_bind.py \
+  -p /tmp/GOV.AccessRequirement-v1.0.0-schema.json -n "Example Organization" -t syn12345678
+```
 
 Example: register the `Study` schema and bind it to a folder.
 
@@ -221,12 +213,6 @@ resources stored in a Synapse Project. If your program already defined Studies
 - Project E holds data from labs 7 and 8. Project F holds data from labs 8 and 9. The
   two Projects hold different kinds of data. Make one Study Record Set in each
   Project. Record lab 8 as a separate Study in both Projects.
-
-## Legacy files
-
-The `archive/` directory holds the legacy `schematic` CSV model, the old JSON
-schemas, and the old generator scripts. The `schematic` tool is deprecated. Nothing
-in this repository builds from these files.
 
 ## Resources
 

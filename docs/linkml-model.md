@@ -7,9 +7,7 @@ one file instead.
 
 ## Import graph
 
-The files `base_entity.yaml`, `props.yaml`, and `enums.yaml` import only
-`linkml:types`. The file `mixins.yaml` imports `props` and `enums`. No leaf file
-imports an entity file. Therefore the imports have no cycles.
+No leaf file imports an entity file, so there are no import cycles.
 
 ```mermaid
 graph LR
@@ -102,27 +100,39 @@ The model reuses real DUO terms by IRI. The permissible values of
 `DataUseModifierEnum` carry `meaning: DUO:0000007` and similar values. These point to
 the real `obo:DUO_<n>` IRI.
 
-The seven Sage extensions, `DUOPlus1` to `DUOPlus7`, have no DUO IRI. They carry
-`annotations.sage_extension: true` and a `meaning` in the `sagegov:` namespace. Each
-term makes one detail slot required:
-
-| Term | Required slot |
-| --- | --- |
-| `DUOPlus1` | `sourceGeography` |
-| `DUOPlus2` | `populationType` |
-| `DUOPlus3` | `deidentificationType` |
-| `DUOPlus4` | `dataPermission` |
-| `DUOPlus5` | `dataTier` |
-| `DUOPlus6` | `license` |
-| `DUOPlus7` | `attribution` |
-
-The value `Pending Annotation` marks a record that a curator has not annotated yet.
-
-Some slots carry `exact_mappings` or `close_mappings` to other ontology terms. An
-exact mapping means the concepts match. A close mapping means the shape differs. Each
-mapping has a `comments` entry that gives the reason. The slots in `study.yaml` also
-carry `annotations.cde_id`. This annotation links a slot to an NCI caDSR Common Data
+Some slots carry `exact_mappings` or `close_mappings` to other ontology terms. The
+[README](https://github.com/mc2-center/governanceDUO/blob/main/README.md#ontology-mappings)
+explains the difference and lists the mappings. The slots in `study.yaml` also carry
+`annotations.cde_id`. This annotation links a slot to an NCI caDSR Common Data
 Element.
+
+## The DUOPlus1-7 extension
+
+Sage extends the DUO data use modifiers with seven local terms, `DUOPlus1` to
+`DUOPlus7`. DUO has no term for these concepts. The terms are values of
+`DataUseModifierEnum` in `mixins.yaml`.
+
+Each term has the annotation `sage_extension: true`. Each term has a `meaning` in the
+`sagegov:` namespace (`https://sagebionetworks.org/governance/`). Real DUO terms use
+`obo:DUO_` IRIs instead.
+
+Each term means that one detail slot is relevant to governance decisions. A
+conditional rule in `GovernanceMixin` makes that slot required when the term is
+present.
+
+| Term | Meaning | Required slot |
+| --- | --- | --- |
+| `DUOPlus1` | Source geography is relevant | `sourceGeography` |
+| `DUOPlus2` | Study population is relevant | `populationType` |
+| `DUOPlus3` | Data deidentification is relevant | `deidentificationType` |
+| `DUOPlus4` | A data permission designation applies | `dataPermission` |
+| `DUOPlus5` | A data tier designation applies | `dataTier` |
+| `DUOPlus6` | A license applies | `license` |
+| `DUOPlus7` | Attribution conditions apply | `attribution` |
+
+The value `Pending Annotation` is also a value of `DataUseModifierEnum`. It marks a
+record that a curator has not annotated yet. It is not a data use condition and it
+has no `meaning`.
 
 ## Identifiers
 
