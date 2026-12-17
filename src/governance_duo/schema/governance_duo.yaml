@@ -1,0 +1,48 @@
+id: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
+name: governance_duo
+description: >-
+  LinkML representation of the Sage Bionetworks governanceDUO data model. The
+  model has four main classes: AccessRequirement, Resource, Schema, and Study.
+  It also has an IRB class and the Policy Fabric fields in policy_fabric.yaml.
+  The layout follows SageCommonDataModel
+  (https://github.com/Sage-Bionetworks/SageCommonDataModel): one file for each
+  entity, a shared BaseEntity with mixins, slot_usage narrowing, and prefix/URI
+  discipline. The model reuses real Data Use Ontology (DUO) terms by IRI through
+  `meaning:` CURIEs. It does not mint them again. The `sagebrain` and `biolink`
+  prefixes match the namespaces of sagebrain-model
+  (https://github.com/Sage-Bionetworks/sagebrain-model). This file is the single
+  entry point. Import this file to get the whole model. Import one file below
+  for partial use.
+prefixes:
+  governanceduo: https://w3id.org/sage-bionetworks/governance-duo/
+  linkml: https://w3id.org/linkml/
+  dcterms: http://purl.org/dc/terms/
+  schema: http://schema.org/
+  dcat: http://www.w3.org/ns/dcat#
+  DUO: http://purl.obolibrary.org/obo/DUO_
+  MONDO: http://purl.obolibrary.org/obo/MONDO_
+  ror: https://ror.org/
+  sagebrain: https://w3id.org/synapse/sagebrain#
+  biolink: https://w3id.org/biolink/vocab/
+  prov: http://www.w3.org/ns/prov#
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  T4FS: http://purl.obolibrary.org/obo/T4FS_
+  ebiswo: http://www.ebi.ac.uk/swo/SWO_
+  EVORAO: https://w3id.org/evorao/
+  dpv: https://w3id.org/dpv#
+  sagegov: https://sagebionetworks.org/governance/
+  syn: "https://www.synapse.org/Synapse:"
+default_prefix: governanceduo
+default_range: string
+imports:
+  - linkml:types
+  - base_entity
+  - props
+  - enums
+  - mixins
+  - policy_fabric
+  - access_requirement
+  - resource
+  - schema
+  - study
+  - irb

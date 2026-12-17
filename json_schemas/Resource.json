@@ -1,0 +1,1729 @@
+{
+  "$id": "https://w3id.org/sage-bionetworks/governance-duo/governance_duo",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000007"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "diseaseSpecificResearch": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "diseaseSpecificResearch"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000012"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "researchSpecificRestrictions": {}
+        },
+        "required": [
+          "researchSpecificRestrictions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000020"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "collaborationRequired": {}
+        },
+        "required": [
+          "collaborationRequired"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000022"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "geographicalRestriction": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "geographicalRestriction"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000024"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "publicationMoratorium": {}
+        },
+        "required": [
+          "publicationMoratorium"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000025"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "timeLimitOnUse": {}
+        },
+        "required": [
+          "timeLimitOnUse"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000026"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "userSpecificRestriction": {}
+        },
+        "required": [
+          "userSpecificRestriction"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000028"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "institutionSpecificRestriction": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "institutionSpecificRestriction"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUOPlus1"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sourceGeography": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "sourceGeography"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUOPlus2"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "populationType": {}
+        },
+        "required": [
+          "populationType"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUOPlus3"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "deidentificationType": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "deidentificationType"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUOPlus4"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataPermission": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataPermission"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUOPlus5"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dataTier": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataTier"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUOPlus6"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "license": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "license"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUOPlus7"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "attribution": {}
+        },
+        "required": [
+          "attribution"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000042"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requiredAgreementDocumentId": {}
+        },
+        "required": [
+          "requiredAgreementDocumentId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000024"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requiredAgreementDocumentId": {}
+        },
+        "required": [
+          "requiredAgreementDocumentId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000029"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requiredAgreementDocumentId": {}
+        },
+        "required": [
+          "requiredAgreementDocumentId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000025"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requiredAgreementDocumentId": {}
+        },
+        "required": [
+          "requiredAgreementDocumentId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000025"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notAfter": {}
+        },
+        "required": [
+          "notAfter"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000016"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "allowedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000006"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "allowedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000006"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prohibitedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "prohibitedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000011"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "allowedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000012"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "allowedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000015"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prohibitedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "prohibitedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000046"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prohibitedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "prohibitedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000018"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "nonprofitLegalForms": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "nonprofitLegalForms"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000018"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prohibitedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "prohibitedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000044"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prohibitedPurposes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "prohibitedPurposes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000045"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "nonprofitLegalForms": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "nonprofitLegalForms"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000027"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approvedProjects": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "approvedProjects"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000026"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approvedUsers": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "approvedUsers"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000026"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowedAccountTypes": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "allowedAccountTypes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000026"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requiredProfileStatuses": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "requiredProfileStatuses"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataUseModifiers": {
+            "items": {
+              "const": "DUO:0000021"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dataUseModifiers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "IRBKey": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "IRBKey"
+        ]
+      }
+    }
+  ],
+  "description": "Information that is relevant to resource access conditions.",
+  "properties": {
+    "AccessRequirementKey": {
+      "description": "The Access Requirement id(s) associated with this object. Provide multiple values as a comma-separated list.",
+      "items": {
+        "pattern": "^access_requirement\\.\\d+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "IRBKey": {
+      "description": "The IRB record id(s) associated with this object. Provide multiple values as a comma-separated list.",
+      "items": {
+        "pattern": "^irb\\.[A-Za-z0-9_-]+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "SchemaKey": {
+      "description": "The Schema id corresponding to a registered JSON schema that describes the access conditions relevant to this Resource.",
+      "pattern": "^schema\\.[A-Za-z0-9_-]+$",
+      "type": "string"
+    },
+    "StudyKey": {
+      "description": "The Study id(s) associated with this object. Provide multiple values as a comma-separated list.",
+      "items": {
+        "pattern": "^study\\.[A-Za-z0-9_-]+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "activatedByAttribute": {
+      "description": "The name of a Synapse annotation key that will be applied to entities released under this AR. Setting this attribute to activationValue designates that the AR should be active.",
+      "type": "string"
+    },
+    "activationValue": {
+      "description": "The value of Synapse annotation recorded under activatedByAttribute that will be applied to entities released under this AR to indicate the AR should be active.",
+      "type": "string"
+    },
+    "allowedAccountTypes": {
+      "description": "Account type(s) permitted to access the data (checked against UserPlatformCredential.accountType). Added to close the same user-specific-restriction gap as approvedUsers.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "allowedPurposes": {
+      "description": "Research purpose term(s) for which use is allowed. Added to close a Policy Fabric gap: genetic-studies-only, health-or-medical-or-biomedical-research, population-origins-or-ancestry-research-only, and research-specific-restrictions all key their Reference Values Schema on a multivalued allowedPurposes list; the existing researchSpecificRestrictions slot is free text and not multivalued, so this is a new, distinct slot rather than a reinterpretation of it (the two can coexist \u2014 one is a human-readable narrative, this one is the structured, machine-checkable list Policy Fabric's Rego logic actually reads).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "approvedProjects": {
+      "description": "DID(s) of project(s) approved to use the data under this access requirement. Added to close a Policy Fabric gap: project-specific-restriction keys its Reference Values Schema on a multivalued approvedProjects list of DIDs, which no existing slot held.",
+      "items": {
+        "pattern": "^did:[a-z0-9]+:.+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "approvedUsers": {
+      "description": "Identifier(s) of specifically approved users. Added to close a Policy Fabric gap: user-specific-restriction keys part of its Reference Values Schema on a multivalued approvedUsers list, checked against UserPlatformCredential.userId \u2014 the existing userSpecificRestriction slot is free text describing the restriction, not a structured list of identifiers, so this is a new, distinct slot (userSpecificRestriction, allowedAccountTypes, and requiredProfileStatuses together cover the three separate keys this one policy_card's Reference Values Schema defines).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "attribution": {
+      "description": "The attribution statement for the data associated with the access requirement. Equivalent to DUOPlus7.",
+      "type": "string"
+    },
+    "collaborationRequired": {
+      "description": "If collaboration is required for the access requirement, provide the PI email address. Provide multiple as a comma-separated list.",
+      "type": "string"
+    },
+    "dataPermission": {
+      "description": "The permissions associated with the data under the access requirement. Equivalent to DUOPlus4.",
+      "items": {
+        "description": "",
+        "enum": [
+          "Agreement",
+          "Attestation",
+          "Award",
+          "Other"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "dataTier": {
+      "description": "The tier of data access associated with the access requirement. Equivalent to DUOPlus5. Range is the DataTier enum (enums.yaml).",
+      "items": {
+        "description": "How restricted data is, in increasing order. The rank of each value is its position.",
+        "enum": [
+          "Anonymous",
+          "Open",
+          "Controlled",
+          "Private",
+          "Unclassified"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "dataTypeKey": {
+      "description": "The annotation key applied to a Synapse entity that contains a data type identifier.",
+      "type": "string"
+    },
+    "dataTypeValue": {
+      "description": "The value that will be assigned to the key provided under dataTypeKey. Value should be applied to Synapse entities released with this AR.",
+      "type": "string"
+    },
+    "dataUseModifiers": {
+      "description": "A list of data use modifiers that apply to the access requirement. Includes real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see README) and the literal value \"Pending Annotation\".",
+      "items": {
+        "description": "Data Use Ontology (DUO) modifier codes, plus Sage-local DUOPlus1-7 extensions (see README) and \"Pending Annotation\". Real DUO terms carry `meaning:` pointing at the actual obo:DUO_ IRI (reuse-by-IRI, not re-minting \u2014 the same convention sagebrain-model documents for its own external-term reuse). The Sage-local DUOPlus1-7 extensions carry `meaning:` sagegov: IRIs (namespace https://sagebionetworks.org/governance/). \"Pending Annotation\" has no meaning: it is a curation state, not a data-use condition.",
+        "enum": [
+          "DUO:0000042",
+          "DUO:0000027",
+          "DUO:0000016",
+          "DUO:0000029",
+          "DUO:0000043",
+          "DUO:0000015",
+          "DUO:0000004",
+          "DUO:0000045",
+          "DUO:0000017",
+          "DUO:0000011",
+          "DUO:0000046",
+          "DUO:0000018",
+          "DUO:0000044",
+          "DUO:0000021",
+          "DUO:0000006",
+          "DUO:0000019",
+          "DUO:0000026",
+          "DUO:0000020",
+          "DUO:0000012",
+          "DUO:0000025",
+          "DUO:0000024",
+          "DUO:0000028",
+          "DUO:0000022",
+          "DUO:0000007",
+          "DUOPlus1",
+          "DUOPlus2",
+          "DUOPlus3",
+          "DUOPlus4",
+          "DUOPlus5",
+          "DUOPlus6",
+          "DUOPlus7",
+          "Pending Annotation"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "deidentificationType": {
+      "description": "The type of de-identification applied to the data associated with the access requirement. Equivalent to DUOPlus3.",
+      "items": {
+        "description": "De-identification method categories. Shared by Study.studyDeidentificationType and the shared/GovernanceMixin deidentificationType slot (DUOPlus3) \u2014 the source CSV duplicated this same value list under both attributes; this schema keeps one enum and points both slots at it.",
+        "enum": [
+          "HIPPA_LDS",
+          "SafeHarbor",
+          "ExpertDetermination",
+          "Pseudonymized",
+          "Anonymized",
+          "Other"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "diseaseSpecificResearch": {
+      "description": "The type(s) of disease research allowed by this access requirement. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated list. MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo",
+      "items": {
+        "pattern": "MONDO:\\d{7}",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "geographicalRestriction": {
+      "description": "The specific geographic region(s) to which use is limited by the access requirement.",
+      "items": {
+        "description": "ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) \u2014 the one enum serves both slots.",
+        "enum": [
+          "AD",
+          "AE",
+          "AF",
+          "AG",
+          "AI",
+          "AL",
+          "AM",
+          "AO",
+          "AQ",
+          "AR",
+          "AS",
+          "AT",
+          "AU",
+          "AW",
+          "AX",
+          "AZ",
+          "BA",
+          "BB",
+          "BD",
+          "BE",
+          "BF",
+          "BG",
+          "BH",
+          "BI",
+          "BJ",
+          "BL",
+          "BM",
+          "BN",
+          "BO",
+          "BQ",
+          "BR",
+          "BS",
+          "BT",
+          "BV",
+          "BW",
+          "BY",
+          "BZ",
+          "CA",
+          "CC",
+          "CD",
+          "CF",
+          "CG",
+          "CH",
+          "CI",
+          "CK",
+          "CL",
+          "CM",
+          "CN",
+          "CO",
+          "CR",
+          "CU",
+          "CV",
+          "CW",
+          "CX",
+          "CY",
+          "CZ",
+          "DE",
+          "DJ",
+          "DK",
+          "DM",
+          "DO",
+          "DZ",
+          "EC",
+          "EE",
+          "EG",
+          "EH",
+          "ER",
+          "ES",
+          "ET",
+          "FI",
+          "FJ",
+          "FK",
+          "FM",
+          "FO",
+          "FR",
+          "GA",
+          "GB",
+          "GD",
+          "GE",
+          "GF",
+          "GG",
+          "GH",
+          "GI",
+          "GL",
+          "GM",
+          "GN",
+          "GP",
+          "GQ",
+          "GR",
+          "GS",
+          "GT",
+          "GU",
+          "GW",
+          "GY",
+          "HK",
+          "HM",
+          "HN",
+          "HR",
+          "HT",
+          "HU",
+          "ID",
+          "IE",
+          "IL",
+          "IM",
+          "IN",
+          "IO",
+          "IQ",
+          "IR",
+          "IS",
+          "IT",
+          "JE",
+          "JM",
+          "JO",
+          "JP",
+          "KE",
+          "KG",
+          "KH",
+          "KI",
+          "KM",
+          "KN",
+          "KP",
+          "KR",
+          "KW",
+          "KY",
+          "KZ",
+          "LA",
+          "LB",
+          "LC",
+          "LI",
+          "LK",
+          "LR",
+          "LS",
+          "LT",
+          "LU",
+          "LV",
+          "LY",
+          "MA",
+          "MC",
+          "MD",
+          "ME",
+          "MF",
+          "MG",
+          "MH",
+          "MK",
+          "ML",
+          "MM",
+          "MN",
+          "MO",
+          "MP",
+          "MQ",
+          "MR",
+          "MS",
+          "MT",
+          "MU",
+          "MV",
+          "MW",
+          "MX",
+          "MY",
+          "MZ",
+          "NA",
+          "NC",
+          "NE",
+          "NF",
+          "NG",
+          "NI",
+          "NL",
+          "NO",
+          "NP",
+          "NR",
+          "NU",
+          "NZ",
+          "OM",
+          "PA",
+          "PE",
+          "PF",
+          "PG",
+          "PH",
+          "PK",
+          "PL",
+          "PM",
+          "PN",
+          "PR",
+          "PS",
+          "PT",
+          "PW",
+          "PY",
+          "QA",
+          "RE",
+          "RO",
+          "RS",
+          "RU",
+          "RW",
+          "SA",
+          "SB",
+          "SC",
+          "SD",
+          "SE",
+          "SG",
+          "SH",
+          "SI",
+          "SJ",
+          "SK",
+          "SL",
+          "SM",
+          "SN",
+          "SO",
+          "SR",
+          "SS",
+          "ST",
+          "SV",
+          "SX",
+          "SY",
+          "SZ",
+          "TC",
+          "TD",
+          "TF",
+          "TG",
+          "TH",
+          "TJ",
+          "TK",
+          "TL",
+          "TM",
+          "TN",
+          "TO",
+          "TR",
+          "TT",
+          "TV",
+          "TW",
+          "TZ",
+          "UA",
+          "UG",
+          "UM",
+          "US",
+          "UY",
+          "UZ",
+          "VA",
+          "VC",
+          "VE",
+          "VG",
+          "VI",
+          "VN",
+          "VU",
+          "WF",
+          "WS",
+          "YE",
+          "YT",
+          "ZA",
+          "ZM",
+          "ZW"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "grantAnnotationKey": {
+      "description": "The annotation key applied to a Synapse entity that contains a grant identifier.",
+      "type": "string"
+    },
+    "grantAnnotationValue": {
+      "description": "The value that will be assigned to the key provided under grantAnnotationKey. Value should be applied to Synapse entities released with this AR.",
+      "type": "string"
+    },
+    "id": {
+      "description": "A unique identifier for the resource type Examples: mc2Res1, adkpRes1, adkpRes2.",
+      "pattern": "^resource\\.[A-Za-z0-9]+$",
+      "type": "string"
+    },
+    "institutionDids": {
+      "description": "Institutions with specific restrictions associated with the access requirement, as decentralized identifiers (DIDs) rather than ROR ids. Policy Fabric (https://github.com/hasan7n/tmp-policies)'s institution-specific-restriction policy_card expects its allowedInstitutions reference values, and the AffiliationCredential.isMemberOf claim it checks against them, to both be organization DIDs \u2014 not ROR ids. No standard ROR-to-DID resolution exists yet, so this is a separate, companion slot rather than a reinterpretation of institutionSpecificRestriction's existing pattern.",
+      "items": {
+        "pattern": "^did:[a-z0-9]+:.+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "institutionSpecificRestriction": {
+      "description": "Institutions with specific restrictions associated with the access requirement. Provide the institution ROR ID in format ROR:id. Provide multiple entries as a comma-separated list. ROR IDs can be found here: https://ror.org/search",
+      "items": {
+        "pattern": "ROR:[a-z0-9]{9}",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "license": {
+      "description": "The license under which the data associated with the access requirement is shared. Equivalent to DUOPlus6.",
+      "items": {
+        "description": "Licenses that can apply to a resource.",
+        "enum": [
+          "CC0",
+          "CC_BY",
+          "CC_BY_NC",
+          "CC_BY_ND",
+          "CC_BY_SA",
+          "CC_BY_NC_ND",
+          "CC_BY_NC_SA",
+          "Apache_2.0",
+          "MIT",
+          "GPL_3.0",
+          "BSD_3_Clause"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "nonprofitLegalForms": {
+      "description": "Legal entity form(s) qualifying as not-for-profit, coded per ISO 20275:2017 (Entity Legal Form Code List). Added to close a Policy Fabric gap: not-for-profit-organisation-use-only and not-for-profit-non-commercial-use-only both key their Reference Values Schema on a multivalued nonprofitLegalForms list, which no existing slot held.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "notAfter": {
+      "description": "ISO-8601 datetime after which use is no longer permitted. Added to close a Policy Fabric gap: time-limit-on-use's Reference Values Schema key notAfter is an absolute datetime, whereas the existing timeLimitOnUse slot holds a number of months \u2014 a different shape entirely, so this is a new, distinct slot.",
+      "type": "string"
+    },
+    "populationType": {
+      "description": "The population studied in the research associated with the access requirement. Equivalent to DUOPlus2.",
+      "type": "string"
+    },
+    "prohibitedPurposes": {
+      "description": "Research purpose term(s) for which use is explicitly disallowed. Added to close a Policy Fabric gap: health-or-medical-or-biomedical-research, no-general-methods-research, non-commercial-use-only, not-for-profit-non-commercial-use-only, and population-origins-or-ancestry-research-prohibited all key their Reference Values Schema on a multivalued prohibitedPurposes list, which no existing slot held.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "publicationMoratorium": {
+      "description": "End date of the publication moratorium associated with the access requirement.",
+      "type": "string"
+    },
+    "registeredSchemaUrl": {
+      "description": "URL associated with the annotation schema that will be applied to the resource type.",
+      "type": "string"
+    },
+    "requiredAgreementDocumentId": {
+      "description": "DID of the terms/agreement document the requester must accept before this access requirement's data use modifiers are satisfied. Added to close a Policy Fabric (https://github.com/hasan7n/tmp-policies) gap: its general-research-use, publication-moratorium, return-to-database-or-resource, and time-limit-on-use policy_cards all key their Reference Values Schema on a single requiredDocumentID, which no existing slot held \u2014 publicationMoratorium and timeLimitOnUse hold a date/duration, not a document identifier, so this is a new, distinct slot rather than a reinterpretation of either.",
+      "pattern": "^did:[a-z0-9]+:.+$",
+      "type": "string"
+    },
+    "requiredProfileStatuses": {
+      "description": "Profile status value(s) a requester's account must have (checked against UserPlatformCredential.profileStatus). Added to close the same user-specific-restriction gap as approvedUsers.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "researchSpecificRestrictions": {
+      "description": "Research-specific restrictions associated with the access requirement.",
+      "type": "string"
+    },
+    "sourceGeography": {
+      "description": "The geographical source of the data associated with the access requirement. Equivalent to DUOPlus1.",
+      "items": {
+        "description": "ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) \u2014 the one enum serves both slots.",
+        "enum": [
+          "AD",
+          "AE",
+          "AF",
+          "AG",
+          "AI",
+          "AL",
+          "AM",
+          "AO",
+          "AQ",
+          "AR",
+          "AS",
+          "AT",
+          "AU",
+          "AW",
+          "AX",
+          "AZ",
+          "BA",
+          "BB",
+          "BD",
+          "BE",
+          "BF",
+          "BG",
+          "BH",
+          "BI",
+          "BJ",
+          "BL",
+          "BM",
+          "BN",
+          "BO",
+          "BQ",
+          "BR",
+          "BS",
+          "BT",
+          "BV",
+          "BW",
+          "BY",
+          "BZ",
+          "CA",
+          "CC",
+          "CD",
+          "CF",
+          "CG",
+          "CH",
+          "CI",
+          "CK",
+          "CL",
+          "CM",
+          "CN",
+          "CO",
+          "CR",
+          "CU",
+          "CV",
+          "CW",
+          "CX",
+          "CY",
+          "CZ",
+          "DE",
+          "DJ",
+          "DK",
+          "DM",
+          "DO",
+          "DZ",
+          "EC",
+          "EE",
+          "EG",
+          "EH",
+          "ER",
+          "ES",
+          "ET",
+          "FI",
+          "FJ",
+          "FK",
+          "FM",
+          "FO",
+          "FR",
+          "GA",
+          "GB",
+          "GD",
+          "GE",
+          "GF",
+          "GG",
+          "GH",
+          "GI",
+          "GL",
+          "GM",
+          "GN",
+          "GP",
+          "GQ",
+          "GR",
+          "GS",
+          "GT",
+          "GU",
+          "GW",
+          "GY",
+          "HK",
+          "HM",
+          "HN",
+          "HR",
+          "HT",
+          "HU",
+          "ID",
+          "IE",
+          "IL",
+          "IM",
+          "IN",
+          "IO",
+          "IQ",
+          "IR",
+          "IS",
+          "IT",
+          "JE",
+          "JM",
+          "JO",
+          "JP",
+          "KE",
+          "KG",
+          "KH",
+          "KI",
+          "KM",
+          "KN",
+          "KP",
+          "KR",
+          "KW",
+          "KY",
+          "KZ",
+          "LA",
+          "LB",
+          "LC",
+          "LI",
+          "LK",
+          "LR",
+          "LS",
+          "LT",
+          "LU",
+          "LV",
+          "LY",
+          "MA",
+          "MC",
+          "MD",
+          "ME",
+          "MF",
+          "MG",
+          "MH",
+          "MK",
+          "ML",
+          "MM",
+          "MN",
+          "MO",
+          "MP",
+          "MQ",
+          "MR",
+          "MS",
+          "MT",
+          "MU",
+          "MV",
+          "MW",
+          "MX",
+          "MY",
+          "MZ",
+          "NA",
+          "NC",
+          "NE",
+          "NF",
+          "NG",
+          "NI",
+          "NL",
+          "NO",
+          "NP",
+          "NR",
+          "NU",
+          "NZ",
+          "OM",
+          "PA",
+          "PE",
+          "PF",
+          "PG",
+          "PH",
+          "PK",
+          "PL",
+          "PM",
+          "PN",
+          "PR",
+          "PS",
+          "PT",
+          "PW",
+          "PY",
+          "QA",
+          "RE",
+          "RO",
+          "RS",
+          "RU",
+          "RW",
+          "SA",
+          "SB",
+          "SC",
+          "SD",
+          "SE",
+          "SG",
+          "SH",
+          "SI",
+          "SJ",
+          "SK",
+          "SL",
+          "SM",
+          "SN",
+          "SO",
+          "SR",
+          "SS",
+          "ST",
+          "SV",
+          "SX",
+          "SY",
+          "SZ",
+          "TC",
+          "TD",
+          "TF",
+          "TG",
+          "TH",
+          "TJ",
+          "TK",
+          "TL",
+          "TM",
+          "TN",
+          "TO",
+          "TR",
+          "TT",
+          "TV",
+          "TW",
+          "TZ",
+          "UA",
+          "UG",
+          "UM",
+          "US",
+          "UY",
+          "UZ",
+          "VA",
+          "VC",
+          "VE",
+          "VG",
+          "VI",
+          "VN",
+          "VU",
+          "WF",
+          "WS",
+          "YE",
+          "YT",
+          "ZA",
+          "ZM",
+          "ZW"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "speciesTypeKey": {
+      "description": "The annotation key applied to a Synapse entity that contains a species identifier.",
+      "type": "string"
+    },
+    "speciesTypeValue": {
+      "description": "The value that will be assigned to the key provided under speciesTypeKey. Value should be applied to Synapse entities released with this AR.",
+      "type": "string"
+    },
+    "studyAnnotationKey": {
+      "description": "The annotation key applied to a Synapse entity that contains a study identifier.",
+      "type": "string"
+    },
+    "studyAnnotationValue": {
+      "description": "The value that will be assigned to the key provided under studyAnnotationKey. Value should be applied to Synapse entities released with this AR.",
+      "type": "string"
+    },
+    "timeLimitOnUse": {
+      "description": "Time limit on the use of the data associated with the access requirement.",
+      "type": "number"
+    },
+    "userSpecificRestriction": {
+      "description": "The user-specific restrictions associated with the access requirement.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "governance_duo",
+  "type": "object"
+}

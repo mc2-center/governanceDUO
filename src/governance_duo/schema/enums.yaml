@@ -1,0 +1,152 @@
+id: https://w3id.org/sage-bionetworks/governance-duo/enums
+name: governance_duo_enums
+title: Governance enums
+description: >-
+  Controlled vocabularies for the governanceDUO model. An enum that
+  `implements: [skos:Concept]` is a SKOS vocabulary. Its enum_uri is a concept
+  class (rdfs:subClassOf skos:Concept). Each value is a concept of that class.
+license: https://creativecommons.org/publicdomain/zero/1.0/
+prefixes:
+  gov: https://w3id.org/synapse/governance#
+  linkml: https://w3id.org/linkml/
+  skos: http://www.w3.org/2004/02/skos/core#
+  acl: http://www.w3.org/ns/auth/acl#
+default_prefix: gov
+imports:
+  - linkml:types
+enums:
+  Permission:
+    enum_uri: gov:Permission
+    implements: [skos:Concept]
+    description: >-
+      A Synapse ACCESS_TYPE (org.sagebionetworks.repo.model.ACCESS_TYPE), as a
+      Web Access Control access mode. Each value is also rdfs:subClassOf the WAC
+      mode it amounts to (acl:Read, acl:Write, acl:Append, acl:Control), or of
+      acl:Access when it has no WAC counterpart.
+    permissible_values:
+      CREATE:
+        meaning: gov:Create
+        description: Permission to create a new entity or resource.
+        implements: [acl:Write]
+      READ:
+        meaning: gov:Read
+        description: Permission to read or view the entity or resource.
+        implements: [acl:Read]
+      UPDATE:
+        meaning: gov:Update
+        description: Permission to modify or update the entity or resource.
+        implements: [acl:Write]
+      DELETE:
+        meaning: gov:Delete
+        description: Permission to delete the entity or resource.
+        implements: [acl:Write]
+      CHANGE_PERMISSIONS:
+        meaning: gov:ChangePermissions
+        description: Permission to change access permissions for the entity or resource.
+        implements: [acl:Control]
+      DOWNLOAD:
+        meaning: gov:Download
+        description: Permission to download files or data from the entity or resource.
+        implements: [acl:Read]
+      UPLOAD:
+        meaning: gov:Upload
+        description: Deprecated; adding this to an ACL has no effect.
+        implements: [acl:Append]
+      PARTICIPATE:
+        meaning: gov:Participate
+        description: Permission to participate in activities related to the entity, such as discussions or challenges.
+        implements: [acl:Access]
+      SUBMIT:
+        meaning: gov:Submit
+        description: Permission to submit content or data to the entity or resource.
+        implements: [acl:Access]
+      READ_PRIVATE_SUBMISSION:
+        meaning: gov:ReadPrivateSubmission
+        description: Permission to read private submissions associated with the entity.
+        implements: [acl:Access]
+      UPDATE_SUBMISSION:
+        meaning: gov:UpdateSubmission
+        description: Permission to update or modify a submission.
+        implements: [acl:Access]
+      DELETE_SUBMISSION:
+        meaning: gov:DeleteSubmission
+        description: Permission to delete a submission.
+        implements: [acl:Access]
+      TEAM_MEMBERSHIP_UPDATE:
+        meaning: gov:TeamMembershipUpdate
+        description: Permission to update team membership, such as adding or removing members.
+        implements: [acl:Access]
+      SEND_MESSAGE:
+        meaning: gov:SendMessage
+        description: Permission to send messages related to the entity or resource.
+        implements: [acl:Access]
+      CHANGE_SETTINGS:
+        meaning: gov:ChangeSettings
+        description: Permission to change settings or configuration for the entity or resource.
+        implements: [acl:Access]
+      MODERATE:
+        meaning: gov:Moderate
+        description: Permission to moderate content or activity related to the entity or resource.
+        implements: [acl:Access]
+      REVIEW_SUBMISSIONS:
+        meaning: gov:ReviewSubmissions
+        description: Enables reviewing submission groups (e.g., on Access Requirements) for specified objects.
+        implements: [acl:Access]
+      EXEMPTION_ELIGIBLE:
+        meaning: gov:ExemptionEligible
+        description: Qualifies for exemption when granted on Access Requirement ACLs.
+        implements: [acl:Access]
+  AccessRequirementType:
+    enum_uri: gov:AccessRequirementType
+    implements: [skos:Concept]
+    description: >-
+      An Access Requirement's Synapse concreteType, by its short class name.
+    permissible_values:
+      TermsOfUseAccessRequirement:
+        meaning: gov:TermsOfUseRequirement
+        description: Restricted by terms of use (AccessRequirementType.TOU).
+      SelfSignAccessRequirement:
+        meaning: gov:SelfSignRequirement
+        description: Restricted by terms of use, self-signed (AccessRequirementType.SELF_SIGNED).
+      ACTAccessRequirement:
+        meaning: gov:ACTRequirement
+        description: Controlled by the Access and Compliance Team (AccessRequirementType.ATC).
+      ManagedACTAccessRequirement:
+        meaning: gov:ManagedACTRequirement
+        description: >-
+          Controlled by the Access and Compliance Team, with a managed data
+          access submission workflow (AccessRequirementType.MANAGED_ATC). The
+          only type with DataAccessSubmissions.
+      LockAccessRequirement:
+        meaning: gov:LockRequirement
+        description: Controlled by the Access and Compliance Team; locks an entity (AccessRequirementType.LOCK).
+  DataTier:
+    enum_uri: gov:DataTier
+    implements: [skos:Concept]
+    description: >-
+      How restricted data is, in increasing order. The rank of each value is
+      its position.
+    permissible_values:
+      Anonymous:
+        meaning: gov:AnonymousTier
+        rank: 0
+        description: Data can be viewed and downloaded anonymously by anyone on the internet.
+      Open:
+        meaning: gov:OpenTier
+        rank: 1
+        description: Users must have a Synapse account to download data.
+      Controlled:
+        meaning: gov:ControlledTier
+        rank: 2
+        description: Users must have a Synapse account and satisfy access conditions to download data.
+      Private:
+        meaning: gov:PrivateTier
+        rank: 3
+        description: Users must be provided access to data in Synapse by a project administrator.
+      Unclassified:
+        meaning: gov:UnclassifiedTier
+        rank: 4
+        description: >-
+          Tier not yet determined by a curator. Ranked above Private, so an
+          entity bound to an Access Requirement with no recorded tier fails
+          closed rather than reading as unrestricted.

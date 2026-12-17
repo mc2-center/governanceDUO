@@ -1,0 +1,16 @@
+# build-time scratch dir for `make docs` (renamed copies of examples/*.yaml
+# for gen-doc's --example-directory convention); regenerated on every build
+docs/example_instances/
+
+__pycache__/
+*.pyc
+
+# `make docs-build`/`docs-serve` output (mkdocs)
+site/
+
+# scratch build output (e.g. `make json-schemas-check`)
+build/
+.DS_Store
+
+# working plans stay local
+plans/

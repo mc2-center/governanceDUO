@@ -1,0 +1,45 @@
+{
+  "$id": "https://w3id.org/sage-bionetworks/governance-duo/governance_duo",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Information that is relevant to resource access conditions.",
+  "properties": {
+    "AccessRequirementKey": {
+      "description": "The Access Requirement id(s) associated with this object. Provide multiple values as a comma-separated list.",
+      "items": {
+        "pattern": "^access_requirement\\.\\d+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "ResourceKey": {
+      "description": "The identifier(s) for the Resource(s) associated with this schema. Provide multiple values as a comma-separated list.",
+      "items": {
+        "pattern": "^resource\\.[A-Za-z0-9]+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "StudyKey": {
+      "description": "The Study id(s) associated with this object. Provide multiple values as a comma-separated list.",
+      "items": {
+        "pattern": "^study\\.[A-Za-z0-9_-]+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "id": {
+      "description": "A unique identifier for the schema.",
+      "pattern": "^schema\\.[A-Za-z0-9_-]+$",
+      "type": "string"
+    },
+    "schemaUrl": {
+      "description": "The registered URL associated with the access requirement JSON schema.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "governance_duo",
+  "type": "object"
+}

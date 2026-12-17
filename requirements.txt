@@ -1,0 +1,8 @@
+# Pinned exactly: the generated json_schemas/ and docs/reference/ are committed, and CI
+# compares json_schemas/ with a fresh build, so a generator upgrade must be a deliberate
+# change (bump, `make test`, commit the regenerated artifacts).
+linkml==1.11.1
+linkml-runtime==1.11.1
+mkdocs>=1.6
+mkdocs-material>=9.5
+mkdocs-awesome-pages-plugin>=2.9
