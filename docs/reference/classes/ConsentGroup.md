@@ -494,9 +494,15 @@ attributes:
   consentGroupName:
     name: consentGroupName
     description: The name of the consent group.
+    comments:
+    - NCIT:C207544 "Study Cohort Name" — a cohort name, but a consent group is a consent-defined
+      cohort and not always a study cohort, so the mapping is close, not exact. Verified
+      live and non-obsolete via the OLS4 API.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     see_also:
     - https://hl7.org/fhir/R5/group-definitions.html#Group.name
+    close_mappings:
+    - NCIT:C207544
     rank: 1000
     owner: ConsentGroup
     domain_of:
@@ -507,9 +513,15 @@ attributes:
     name: consentGroupDescription
     description: A description of the consent group. Include how the group is defined
       and what its consent covers.
+    comments:
+    - NCIT:C207542 "Study Cohort Description" — a narrative of a study cohort. A consent
+      group also describes its consent, so the mapping is close, not exact. Verified
+      live and non-obsolete via the OLS4 API.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     see_also:
     - https://hl7.org/fhir/R5/group-definitions.html#Group.description
+    close_mappings:
+    - NCIT:C207542
     rank: 1000
     owner: ConsentGroup
     domain_of:
@@ -545,9 +557,16 @@ attributes:
   consentGroupAgeMin:
     name: consentGroupAgeMin
     description: The lowest age of the participants in the consent group, in years.
+    comments:
+    - NCIT:C200031 "Actual Minimum Age of Subject" — the term covers subjects in a
+      clinical trial and has no unit. This slot covers a consent group and uses years,
+      so the mapping is close, not exact. Verified live and non-obsolete via the OLS4
+      API.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     see_also:
     - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
+    close_mappings:
+    - NCIT:C200031
     rank: 1000
     owner: ConsentGroup
     domain_of:
@@ -557,9 +576,16 @@ attributes:
   consentGroupAgeMax:
     name: consentGroupAgeMax
     description: The highest age of the participants in the consent group, in years.
+    comments:
+    - NCIT:C200032 "Actual Maximum Age of Subject" — the term covers subjects in a
+      clinical trial and has no unit. This slot covers a consent group and uses years,
+      so the mapping is close, not exact. Verified live and non-obsolete via the OLS4
+      API.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     see_also:
     - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
+    close_mappings:
+    - NCIT:C200032
     rank: 1000
     owner: ConsentGroup
     domain_of:
@@ -570,9 +596,15 @@ attributes:
     name: consentGroupSex
     description: The sex of the participants in the consent group. Provide multiple
       values as a comma-separated list.
+    comments:
+    - NCIT:C28421 "Sex" — the term is the sex of one individual. This slot lists the
+      sexes of a group, so the mapping is close, not exact. Verified live and non-obsolete
+      via the OLS4 API.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     see_also:
     - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
+    close_mappings:
+    - NCIT:C28421
     rank: 1000
     owner: ConsentGroup
     domain_of:
@@ -627,10 +659,16 @@ attributes:
     name: consentGroupFormReference
     description: A reference to the consent form. Provide a Synapse id (synNNN) or
       a URL.
+    comments:
+    - NCIT:C16468 "Consent Form" — the term is the consent form document. This slot
+      holds a reference to that document, so the mapping is close, not exact. Verified
+      live and non-obsolete via the OLS4 API.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     see_also:
     - https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference
     - https://hl7.org/fhir/R5/consent-definitions.html#Consent.policyText
+    close_mappings:
+    - NCIT:C16468
     rank: 1000
     owner: ConsentGroup
     domain_of:

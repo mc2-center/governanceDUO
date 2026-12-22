@@ -60,6 +60,10 @@ URI: [governanceduo:slot/consentGroupFormReference](https://w3id.org/sage-bionet
 
 
 
+## Comments
+
+* NCIT:C16468 "Consent Form" — the term is the consent form document. This slot holds a reference to that document, so the mapping is close, not exact. Verified live and non-obsolete via the OLS4 API.
+
 ## See Also
 
 * [https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference](https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference)
@@ -87,6 +91,7 @@ URI: [governanceduo:slot/consentGroupFormReference](https://w3id.org/sage-bionet
 | ---  | ---  |
 | self | governanceduo:consentGroupFormReference |
 | native | governanceduo:consentGroupFormReference |
+| close | NCIT:C16468 |
 
 
 
@@ -97,10 +102,16 @@ URI: [governanceduo:slot/consentGroupFormReference](https://w3id.org/sage-bionet
 ```yaml
 name: consentGroupFormReference
 description: A reference to the consent form. Provide a Synapse id (synNNN) or a URL.
+comments:
+- NCIT:C16468 "Consent Form" — the term is the consent form document. This slot holds
+  a reference to that document, so the mapping is close, not exact. Verified live
+  and non-obsolete via the OLS4 API.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 see_also:
 - https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference
 - https://hl7.org/fhir/R5/consent-definitions.html#Consent.policyText
+close_mappings:
+- NCIT:C16468
 rank: 1000
 domain_of:
 - ConsentGroup

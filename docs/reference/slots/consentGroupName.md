@@ -54,6 +54,10 @@ URI: [governanceduo:slot/consentGroupName](https://w3id.org/sage-bionetworks/gov
 
 
 
+## Comments
+
+* NCIT:C207544 "Study Cohort Name" — a cohort name, but a consent group is a consent-defined cohort and not always a study cohort, so the mapping is close, not exact. Verified live and non-obsolete via the OLS4 API.
+
 ## See Also
 
 * [https://hl7.org/fhir/R5/group-definitions.html#Group.name](https://hl7.org/fhir/R5/group-definitions.html#Group.name)
@@ -80,6 +84,7 @@ URI: [governanceduo:slot/consentGroupName](https://w3id.org/sage-bionetworks/gov
 | ---  | ---  |
 | self | governanceduo:consentGroupName |
 | native | governanceduo:consentGroupName |
+| close | NCIT:C207544 |
 
 
 
@@ -90,9 +95,15 @@ URI: [governanceduo:slot/consentGroupName](https://w3id.org/sage-bionetworks/gov
 ```yaml
 name: consentGroupName
 description: The name of the consent group.
+comments:
+- NCIT:C207544 "Study Cohort Name" — a cohort name, but a consent group is a consent-defined
+  cohort and not always a study cohort, so the mapping is close, not exact. Verified
+  live and non-obsolete via the OLS4 API.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 see_also:
 - https://hl7.org/fhir/R5/group-definitions.html#Group.name
+close_mappings:
+- NCIT:C207544
 rank: 1000
 domain_of:
 - ConsentGroup

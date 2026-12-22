@@ -62,6 +62,10 @@ slots:
   consentGroupName:
     description: The name of the consent group.
     required: true
+    close_mappings:
+      - NCIT:C207544
+    comments:
+      - 'NCIT:C207544 "Study Cohort Name" — a cohort name, but a consent group is a consent-defined cohort and not always a study cohort, so the mapping is close, not exact. Verified live and non-obsolete via the OLS4 API.'
     see_also:
       - https://hl7.org/fhir/R5/group-definitions.html#Group.name
   consentGroupDescription:
@@ -69,6 +73,10 @@ slots:
       A description of the consent group. Include how the group is defined
       and what its consent covers.
     required: true
+    close_mappings:
+      - NCIT:C207542
+    comments:
+      - 'NCIT:C207542 "Study Cohort Description" — a narrative of a study cohort. A consent group also describes its consent, so the mapping is close, not exact. Verified live and non-obsolete via the OLS4 API.'
     see_also:
       - https://hl7.org/fhir/R5/group-definitions.html#Group.description
   consentGroupParticipantCount:
@@ -90,6 +98,10 @@ slots:
       The lowest age of the participants in the consent group, in years.
     range: float
     minimum_value: 0
+    close_mappings:
+      - NCIT:C200031
+    comments:
+      - 'NCIT:C200031 "Actual Minimum Age of Subject" — the term covers subjects in a clinical trial and has no unit. This slot covers a consent group and uses years, so the mapping is close, not exact. Verified live and non-obsolete via the OLS4 API.'
     see_also:
       - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
   consentGroupAgeMax:
@@ -97,6 +109,10 @@ slots:
       The highest age of the participants in the consent group, in years.
     range: float
     minimum_value: 0
+    close_mappings:
+      - NCIT:C200032
+    comments:
+      - 'NCIT:C200032 "Actual Maximum Age of Subject" — the term covers subjects in a clinical trial and has no unit. This slot covers a consent group and uses years, so the mapping is close, not exact. Verified live and non-obsolete via the OLS4 API.'
     see_also:
       - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
   consentGroupSex:
@@ -105,6 +121,10 @@ slots:
       values as a comma-separated list.
     multivalued: true
     range: ConsentGroupSexEnum
+    close_mappings:
+      - NCIT:C28421
+    comments:
+      - 'NCIT:C28421 "Sex" — the term is the sex of one individual. This slot lists the sexes of a group, so the mapping is close, not exact. Verified live and non-obsolete via the OLS4 API.'
     see_also:
       - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
   consentGroupStatus:
@@ -131,6 +151,10 @@ slots:
       A reference to the consent form. Provide a Synapse id (synNNN) or a
       URL.
     pattern: '^(syn\d+|https?://\S+)$'
+    close_mappings:
+      - NCIT:C16468
+    comments:
+      - 'NCIT:C16468 "Consent Form" — the term is the consent form document. This slot holds a reference to that document, so the mapping is close, not exact. Verified live and non-obsolete via the OLS4 API.'
     see_also:
       - https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference
       - https://hl7.org/fhir/R5/consent-definitions.html#Consent.policyText
