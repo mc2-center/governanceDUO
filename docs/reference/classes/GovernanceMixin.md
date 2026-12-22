@@ -30,6 +30,8 @@ URI: [governanceduo:class/GovernanceMixin](https://w3id.org/sage-bionetworks/gov
         click Resource href "../../classes/Resource/"
       GovernanceMixin <|-- Study
         click Study href "../../classes/Study/"
+      GovernanceMixin <|-- ConsentGroup
+        click ConsentGroup href "../../classes/ConsentGroup/"
       
       GovernanceMixin : allowedAccountTypes
         
@@ -204,6 +206,7 @@ URI: [governanceduo:class/GovernanceMixin](https://w3id.org/sage-bionetworks/gov
 | [AccessRequirement](../classes/AccessRequirement.md) | Representation of a Synapse Access Requirement and its relationships to entit... |
 | [Resource](../classes/Resource.md) | Information that is relevant to resource access conditions |
 | [Study](../classes/Study.md) | Studies associated with a grant |
+| [ConsentGroup](../classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |
 
 
 

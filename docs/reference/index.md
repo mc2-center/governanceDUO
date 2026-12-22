@@ -1,6 +1,6 @@
 # governance_duo
 
-LinkML representation of the Sage Bionetworks governanceDUO data model. The model has four main classes: AccessRequirement, Resource, Schema, and Study. It also has an IRB class and the Policy Fabric fields in policy_fabric.yaml. The layout follows SageCommonDataModel (https://github.com/Sage-Bionetworks/SageCommonDataModel): one file for each entity, a shared BaseEntity with mixins, slot_usage narrowing, and prefix/URI discipline. The model reuses real Data Use Ontology (DUO) terms by IRI through `meaning:` CURIEs. It does not mint them again. The `sagebrain` and `biolink` prefixes match the namespaces of sagebrain-model (https://github.com/Sage-Bionetworks/sagebrain-model). This file is the single entry point. Import this file to get the whole model. Import one file below for partial use.
+LinkML representation of the Sage Bionetworks governanceDUO data model. The model has four main classes: AccessRequirement, Resource, Schema, and Study. It also has an IRB class, a ConsentGroup class, and the Policy Fabric fields in policy_fabric.yaml. The layout follows SageCommonDataModel (https://github.com/Sage-Bionetworks/SageCommonDataModel): one file for each entity, a shared BaseEntity with mixins, slot_usage narrowing, and prefix/URI discipline. The model reuses real Data Use Ontology (DUO) terms by IRI through `meaning:` CURIEs. It does not mint them again. The `sagebrain` and `biolink` prefixes match the namespaces of sagebrain-model (https://github.com/Sage-Bionetworks/sagebrain-model). This file is the single entry point. Import this file to get the whole model. Import one file below for partial use.
 
 URI: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 
@@ -15,6 +15,7 @@ Name: governance_duo
 | [AssetBinding](classes/AssetBinding.md) | One (Synapse entity id -> Policy Fabric Asset DID) pairing |
 | [BaseEntity](classes/BaseEntity.md) | Abstract root shared by every governanceDUO class |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[AccessRequirement](classes/AccessRequirement.md) | Representation of a Synapse Access Requirement and its relationships to entit... |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ConsentGroup](classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[IRB](classes/IRB.md) | An Institutional Review Board (or equivalent Ethics Review Board) approval re... |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Resource](classes/Resource.md) | Information that is relevant to resource access conditions |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Schema](classes/Schema.md) | Information that is relevant to resource access conditions |
@@ -49,6 +50,19 @@ Name: governance_duo
 | [capabilityOperation](slots/capabilityOperation.md) | The "name" field of the Capability Granted this policy_card's Rego emits on s... |
 | [collaborationRequired](slots/collaborationRequired.md) | If collaboration is required for the access requirement, provide the PI email... |
 | [concreteType](slots/concreteType.md) | Which kind of Access Requirement this is (ACCESS_REQUIREMENT |
+| [consentGroupAgeMax](slots/consentGroupAgeMax.md) | The highest age of the participants in the consent group, in years |
+| [consentGroupAgeMin](slots/consentGroupAgeMin.md) | The lowest age of the participants in the consent group, in years |
+| [consentGroupDescription](slots/consentGroupDescription.md) | A description of the consent group |
+| [consentGroupDiseases](slots/consentGroupDiseases.md) | The diseases of the participants in the consent group |
+| [consentGroupFormReference](slots/consentGroupFormReference.md) | A reference to the consent form |
+| [consentGroupFormVersion](slots/consentGroupFormVersion.md) | The version of the consent form that the group signed |
+| [consentGroupName](slots/consentGroupName.md) | The name of the consent group |
+| [consentGroupParticipantCount](slots/consentGroupParticipantCount.md) | The number of participants in the consent group |
+| [consentGroupPeriodEnd](slots/consentGroupPeriodEnd.md) | The date on which the consent ends |
+| [consentGroupPeriodStart](slots/consentGroupPeriodStart.md) | The date on which the consent starts |
+| [consentGroupRegulatoryBasis](slots/consentGroupRegulatoryBasis.md) | The regulation or policy that is the legal basis of the consent |
+| [consentGroupSex](slots/consentGroupSex.md) | The sex of the participants in the consent group |
+| [consentGroupStatus](slots/consentGroupStatus.md) | The status of the consent for this group |
 | [contributionDate](slots/contributionDate.md) | The date on which the access requirement was added |
 | [contributorName](slots/contributorName.md) | The name of the person who added this access requirement |
 | [createdBy](slots/createdBy.md) | Synapse numeric user id of the record's creator |
@@ -135,6 +149,9 @@ Name: governance_duo
 | Enumeration | Description |
 | --- | --- |
 | [AccessRequirementType](enums/AccessRequirementType.md) | An Access Requirement's Synapse concreteType, by its short class name |
+| [ConsentGroupSexEnum](enums/ConsentGroupSexEnum.md) | The sex of the participants in a consent group |
+| [ConsentRegulatoryBasisEnum](enums/ConsentRegulatoryBasisEnum.md) | The regulation or policy that is the legal basis of a consent |
+| [ConsentStatusEnum](enums/ConsentStatusEnum.md) | The state of a consent |
 | [CredentialTypeEnum](enums/CredentialTypeEnum.md) | The 15 Verifiable Credential types defined in tmp-policies/credentials/* |
 | [DataPermissionEnum](enums/DataPermissionEnum.md) |  |
 | [DataTier](enums/DataTier.md) | How restricted data is, in increasing order |

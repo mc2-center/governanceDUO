@@ -31,6 +31,7 @@ URI: [dcterms:identifier](http://purl.org/dc/terms/identifier)
 | [Schema](../classes/Schema.md) | Information that is relevant to resource access conditions |  yes  |
 | [Study](../classes/Study.md) | Studies associated with a grant |  yes  |
 | [IRB](../classes/IRB.md) | An Institutional Review Board (or equivalent Ethics Review Board) approval re... |  yes  |
+| [ConsentGroup](../classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |  yes  |
 
 
 

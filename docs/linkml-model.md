@@ -21,6 +21,7 @@ graph LR
     res[resource.yaml]
     study[study.yaml]
     irb[irb.yaml]
+    cg[consent_group.yaml]
     schema[schema.yaml]
     umbrella[governance_duo.yaml]
 
@@ -44,6 +45,9 @@ graph LR
     irb --> base
     irb --> mixins
     irb --> props
+    cg --> base
+    cg --> mixins
+    cg --> props
     schema --> base
     schema --> props
 
@@ -56,6 +60,7 @@ graph LR
     umbrella --> res
     umbrella --> study
     umbrella --> irb
+    umbrella --> cg
     umbrella --> schema
 ```
 
@@ -71,6 +76,7 @@ graph LR
 | [`resource.yaml`](https://github.com/mc2-center/governanceDUO/blob/main/src/governance_duo/schema/resource.yaml) | `Resource` | `is_a BaseEntity` and `GovernanceMixin` |
 | [`study.yaml`](https://github.com/mc2-center/governanceDUO/blob/main/src/governance_duo/schema/study.yaml) | `Study` | `is_a BaseEntity` and `GovernanceMixin`. Several slots carry caDSR `cde_id` annotations. |
 | [`irb.yaml`](https://github.com/mc2-center/governanceDUO/blob/main/src/governance_duo/schema/irb.yaml) | `IRB`: an IRB approval record with protocol number, name, status, and the `AccessRequirement` and `Study` it covers | `is_a BaseEntity` and `ContributionMixin`; `IRBApprovalStatusEnum` |
+| [`consent_group.yaml`](https://github.com/mc2-center/governanceDUO/blob/main/src/governance_duo/schema/consent_group.yaml) | `ConsentGroup`: a cohort that consented into a study under the same terms, with the `AccessRequirement` and `Study` it links to | `is_a BaseEntity`, `GovernanceMixin`, and `ContributionMixin`; `ConsentStatusEnum`, `ConsentRegulatoryBasisEnum`, `ConsentGroupSexEnum` |
 | [`schema.yaml`](https://github.com/mc2-center/governanceDUO/blob/main/src/governance_duo/schema/schema.yaml) | `Schema`: a registered JSON schema | `is_a BaseEntity` |
 | [`policy_fabric.yaml`](https://github.com/mc2-center/governanceDUO/blob/main/src/governance_duo/schema/policy_fabric.yaml) | The Policy Fabric binding schema. See [Policy Fabric](policy-fabric.md). | `PolicyCardBinding`, `PolicyCardBindingCollection`, `CredentialRequirement`, `ReferenceValueSource`, `CredentialTypeEnum` |
 
@@ -145,6 +151,7 @@ Each class sets a regex `pattern` for its `id` slot in `slot_usage`:
 | `Study` | `^study\.[A-Za-z0-9_-]+$` |
 | `IRB` | `^irb\.[A-Za-z0-9_-]+$` |
 | `Schema` | `^schema\.[A-Za-z0-9_-]+$` |
+| `ConsentGroup` | `^consent_group\.[A-Za-z0-9_-]+$` |
 
 The `id` slot on `BaseEntity` has `identifier: true` and `slot_uri: dcterms:identifier`.
 The ids are dotted strings without a colon. This follows the convention of

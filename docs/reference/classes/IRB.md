@@ -227,6 +227,7 @@ attributes:
     - Schema
     - Study
     - IRB
+    - ConsentGroup
     range: string
     multivalued: true
     pattern: ^access_requirement\.\d+$
@@ -246,6 +247,7 @@ attributes:
     - Resource
     - Schema
     - IRB
+    - ConsentGroup
     range: string
     multivalued: true
     pattern: ^study\.[A-Za-z0-9_-]+$

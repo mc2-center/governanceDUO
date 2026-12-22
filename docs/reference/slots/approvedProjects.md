@@ -29,6 +29,7 @@ URI: [governanceduo:slot/approvedProjects](https://w3id.org/sage-bionetworks/gov
 | [AccessRequirement](../classes/AccessRequirement.md) | Representation of a Synapse Access Requirement and its relationships to entit... |  no  |
 | [Resource](../classes/Resource.md) | Information that is relevant to resource access conditions |  no  |
 | [Study](../classes/Study.md) | Studies associated with a grant |  no  |
+| [ConsentGroup](../classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |  no  |
 
 
 

@@ -29,6 +29,7 @@ URI: [governanceduo:slot/StudyKey](https://w3id.org/sage-bionetworks/governance-
 | [Resource](../classes/Resource.md) | Information that is relevant to resource access conditions |  no  |
 | [Schema](../classes/Schema.md) | Information that is relevant to resource access conditions |  no  |
 | [IRB](../classes/IRB.md) | An Institutional Review Board (or equivalent Ethics Review Board) approval re... |  no  |
+| [ConsentGroup](../classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |  yes  |
 
 
 
@@ -42,7 +43,7 @@ URI: [governanceduo:slot/StudyKey](https://w3id.org/sage-bionetworks/governance-
 | Property | Value |
 | --- | --- |
 | Range | [String](../types/String.md) |
-| Domain Of | [AccessRequirement](../classes/AccessRequirement.md), [Resource](../classes/Resource.md), [Schema](../classes/Schema.md), [IRB](../classes/IRB.md) |
+| Domain Of | [AccessRequirement](../classes/AccessRequirement.md), [Resource](../classes/Resource.md), [Schema](../classes/Schema.md), [IRB](../classes/IRB.md), [ConsentGroup](../classes/ConsentGroup.md) |
 
 ### Cardinality and Requirements
 
@@ -115,6 +116,7 @@ domain_of:
 - Resource
 - Schema
 - IRB
+- ConsentGroup
 range: string
 multivalued: true
 pattern: ^study\.[A-Za-z0-9_-]+$

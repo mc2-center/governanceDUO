@@ -3,7 +3,8 @@ name: governance_duo
 description: >-
   LinkML representation of the Sage Bionetworks governanceDUO data model. The
   model has four main classes: AccessRequirement, Resource, Schema, and Study.
-  It also has an IRB class and the Policy Fabric fields in policy_fabric.yaml.
+  It also has an IRB class, a ConsentGroup class, and the Policy Fabric fields
+  in policy_fabric.yaml.
   The layout follows SageCommonDataModel
   (https://github.com/Sage-Bionetworks/SageCommonDataModel): one file for each
   entity, a shared BaseEntity with mixins, slot_usage narrowing, and prefix/URI
@@ -32,6 +33,9 @@ prefixes:
   dpv: https://w3id.org/dpv#
   sagegov: https://sagebionetworks.org/governance/
   syn: "https://www.synapse.org/Synapse:"
+  fhir: http://hl7.org/fhir/
+  consentstate: http://hl7.org/fhir/consent-state-codes#
+  consentpolicy: http://terminology.hl7.org/CodeSystem/consentpolicycodes#
 default_prefix: governanceduo
 default_range: string
 imports:
@@ -46,3 +50,4 @@ imports:
   - schema
   - study
   - irb
+  - consent_group

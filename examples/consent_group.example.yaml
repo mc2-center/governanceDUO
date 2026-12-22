@@ -1,0 +1,29 @@
+id: consent_group.mc2-jax-5xfad-v2
+contributorName: Jane Doe
+contributionDate: "2026-12-21"
+AccessRequirementKey: [access_requirement.201]
+StudyKey: [study.mc2-jax-5xfad]
+consentGroupName: MC2 Pilot Cohort, Consent Version 2
+consentGroupDescription: >-
+  Adult participants who signed version 2 of the consent form. The consent
+  allows research on Alzheimer disease only.
+consentGroupParticipantCount: 25
+consentGroupDiseases:
+  - MONDO:0004975
+consentGroupAgeMin: 18
+consentGroupAgeMax: 90
+consentGroupSex:
+  - Female
+  - Male
+consentGroupStatus: active
+consentGroupPeriodStart: "2025-01-01"
+consentGroupPeriodEnd: "2030-12-31"
+consentGroupFormVersion: "2.0"
+consentGroupFormReference: syn12345678
+consentGroupRegulatoryBasis:
+  - hipaa-research
+  - cric
+dataUseModifiers:
+  - DUO:0000007
+diseaseSpecificResearch:
+  - MONDO:0004975

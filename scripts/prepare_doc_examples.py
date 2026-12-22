@@ -20,6 +20,7 @@ EXAMPLE_MAP = {
     "access_requirement_two_irbs.example.yaml": "AccessRequirement-003-two-irbs.yaml",
     "study.example.yaml": "Study-001.yaml",
     "irb.example.yaml": "IRB-001.yaml",
+    "consent_group.example.yaml": "ConsentGroup-001.yaml",
 }
 
 

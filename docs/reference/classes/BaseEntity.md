@@ -36,6 +36,8 @@ URI: [governanceduo:class/BaseEntity](https://w3id.org/sage-bionetworks/governan
         click Study href "../../classes/Study/"
       BaseEntity <|-- IRB
         click IRB href "../../classes/IRB/"
+      BaseEntity <|-- ConsentGroup
+        click ConsentGroup href "../../classes/ConsentGroup/"
       
       BaseEntity : id
         
@@ -53,6 +55,7 @@ URI: [governanceduo:class/BaseEntity](https://w3id.org/sage-bionetworks/governan
     * [Schema](../classes/Schema.md)
     * [Study](../classes/Study.md) [ [GovernanceMixin](../classes/GovernanceMixin.md)]
     * [IRB](../classes/IRB.md) [ [ContributionMixin](../classes/ContributionMixin.md)]
+    * [ConsentGroup](../classes/ConsentGroup.md) [ [GovernanceMixin](../classes/GovernanceMixin.md) [ContributionMixin](../classes/ContributionMixin.md)]
 
 
 ## Slots

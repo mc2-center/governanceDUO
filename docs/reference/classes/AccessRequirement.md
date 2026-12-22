@@ -452,6 +452,7 @@ attributes:
     - Resource
     - Schema
     - IRB
+    - ConsentGroup
     range: string
     multivalued: true
     pattern: ^study\.[A-Za-z0-9_-]+$

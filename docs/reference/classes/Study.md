@@ -402,6 +402,7 @@ attributes:
     - Schema
     - Study
     - IRB
+    - ConsentGroup
     range: string
     multivalued: true
     pattern: ^access_requirement\.\d+$

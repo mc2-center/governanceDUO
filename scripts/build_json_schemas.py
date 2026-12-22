@@ -2,7 +2,7 @@
 build_json_schemas.py
 
 Generates one Synapse-compatible JSON Schema for each curation class
-(AccessRequirement, Study, Resource, Schema, IRB) from the LinkML schema, using
+(AccessRequirement, Study, Resource, Schema, IRB, ConsentGroup) from the LinkML schema, using
 LinkML's JsonSchemaGenerator. The DUO conditional rules compile into allOf/if/then
 blocks. Property names are the camelCase slot names.
 
@@ -19,7 +19,7 @@ from linkml.generators.jsonschemagen import JsonSchemaGenerator
 SCHEMA = "src/governance_duo/schema/governance_duo.yaml"
 # Record-layer classes filled through curation. PolicyCardBindingCollection is
 # reference data, so it is not listed.
-CURATOR_CLASSES = ["AccessRequirement", "Study", "Resource", "Schema", "IRB"]
+CURATOR_CLASSES = ["AccessRequirement", "Study", "Resource", "Schema", "IRB", "ConsentGroup"]
 
 
 def _drop_boolean_additional_properties(node):

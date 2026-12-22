@@ -1,0 +1,222 @@
+id: https://w3id.org/sage-bionetworks/governance-duo/consent_group
+name: governance_duo_consent_group
+description: LinkML representation of the ConsentGroup component.
+prefixes:
+  governanceduo: https://w3id.org/sage-bionetworks/governance-duo/
+  linkml: https://w3id.org/linkml/
+  fhir: http://hl7.org/fhir/
+  consentstate: http://hl7.org/fhir/consent-state-codes#
+  consentpolicy: http://terminology.hl7.org/CodeSystem/consentpolicycodes#
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  MONDO: http://purl.obolibrary.org/obo/MONDO_
+default_prefix: governanceduo
+default_range: string
+imports:
+  - linkml:types
+  - base_entity
+  - mixins
+  - props
+classes:
+  ConsentGroup:
+    description: >-
+      A cohort of individuals who consented into a study under the same
+      consent terms. The record describes the cohort, its consent, and the
+      access requirements that apply to it. The DUO codes in
+      dataUseModifiers record what the cohort consented to.
+    is_a: BaseEntity
+    mixins:
+      - GovernanceMixin
+      - ContributionMixin
+    tree_root: true
+    close_mappings:
+      - fhir:Group
+    related_mappings:
+      - fhir:Consent
+    slot_usage:
+      id:
+        description: A unique identifier for the consent group record.
+        pattern: '^consent_group\.[A-Za-z0-9_-]+$'
+        examples:
+          - value: consent_group.mc2-jax-5xfad-v2
+      AccessRequirementKey:
+        required: true
+      StudyKey:
+        required: true
+    slots:
+      - AccessRequirementKey
+      - StudyKey
+      - consentGroupName
+      - consentGroupDescription
+      - consentGroupParticipantCount
+      - consentGroupDiseases
+      - consentGroupAgeMin
+      - consentGroupAgeMax
+      - consentGroupSex
+      - consentGroupStatus
+      - consentGroupPeriodStart
+      - consentGroupPeriodEnd
+      - consentGroupFormVersion
+      - consentGroupFormReference
+      - consentGroupRegulatoryBasis
+slots:
+  consentGroupName:
+    description: The name of the consent group.
+    required: true
+    see_also:
+      - https://hl7.org/fhir/R5/group-definitions.html#Group.name
+  consentGroupDescription:
+    description: >-
+      A description of the consent group. Include how the group is defined
+      and what its consent covers.
+    required: true
+    see_also:
+      - https://hl7.org/fhir/R5/group-definitions.html#Group.description
+  consentGroupParticipantCount:
+    description: The number of participants in the consent group.
+    range: integer
+    minimum_value: 0
+    see_also:
+      - https://hl7.org/fhir/R5/group-definitions.html#Group.quantity
+  consentGroupDiseases:
+    description: >-
+      The diseases of the participants in the consent group. Provide the MONDO
+      ID in format MONDO:id. Provide multiple values as a comma-separated list.
+    multivalued: true
+    pattern: '^MONDO:\d{7}$'
+    see_also:
+      - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
+  consentGroupAgeMin:
+    description: >-
+      The lowest age of the participants in the consent group, in years.
+    range: float
+    minimum_value: 0
+    see_also:
+      - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
+  consentGroupAgeMax:
+    description: >-
+      The highest age of the participants in the consent group, in years.
+    range: float
+    minimum_value: 0
+    see_also:
+      - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
+  consentGroupSex:
+    description: >-
+      The sex of the participants in the consent group. Provide multiple
+      values as a comma-separated list.
+    multivalued: true
+    range: ConsentGroupSexEnum
+    see_also:
+      - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic
+  consentGroupStatus:
+    description: The status of the consent for this group.
+    range: ConsentStatusEnum
+    see_also:
+      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.status
+  consentGroupPeriodStart:
+    description: >-
+      The date on which the consent starts. Use the format YYYY-MM-DD.
+    see_also:
+      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.period
+  consentGroupPeriodEnd:
+    description: >-
+      The date on which the consent ends. Use the format YYYY-MM-DD.
+    see_also:
+      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.period
+  consentGroupFormVersion:
+    description: The version of the consent form that the group signed.
+    see_also:
+      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference
+  consentGroupFormReference:
+    description: >-
+      A reference to the consent form. Provide a Synapse id (synNNN) or a
+      URL.
+    pattern: '^(syn\d+|https?://\S+)$'
+    see_also:
+      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference
+      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.policyText
+  consentGroupRegulatoryBasis:
+    description: >-
+      The regulation or policy that is the legal basis of the consent. Provide
+      multiple values as a comma-separated list.
+    multivalued: true
+    range: ConsentRegulatoryBasisEnum
+    see_also:
+      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.regulatoryBasis
+enums:
+  ConsentStatusEnum:
+    description: >-
+      The state of a consent. The values are the codes of the FHIR
+      consent-state-codes code system.
+    permissible_values:
+      draft:
+        description: >-
+          Pending. The consent is in development or awaiting use. It is not
+          yet intended to be acted upon.
+        meaning: consentstate:draft
+      active:
+        description: Active. The consent is to be followed and enforced.
+        meaning: consentstate:active
+      inactive:
+        description: Inactive. The consent is terminated or replaced.
+        meaning: consentstate:inactive
+      not-done:
+        description: >-
+          Abandoned. The consent development ended before it was complete.
+        meaning: consentstate:not-done
+      entered-in-error:
+        description: >-
+          Entered in Error. The consent was created wrongly (for example, for
+          the wrong patient). Ignore it.
+        meaning: consentstate:entered-in-error
+      unknown:
+        description: Unknown. The consent is in an indeterminate state.
+        meaning: consentstate:unknown
+  ConsentRegulatoryBasisEnum:
+    description: >-
+      The regulation or policy that is the legal basis of a consent. The
+      values are codes of the FHIR consentpolicycodes code system that relate
+      to research.
+    permissible_values:
+      hipaa-auth:
+        description: HIPAA Authorization.
+        meaning: consentpolicy:hipaa-auth
+      hipaa-research:
+        description: HIPAA Research Authorization.
+        meaning: consentpolicy:hipaa-research
+      nih-hipaa:
+        description: HHS NIH HIPAA Research Authorization.
+        meaning: consentpolicy:nih-hipaa
+      nci:
+        description: NCI Cancer Clinical Trial consent.
+        meaning: consentpolicy:nci
+      nih-grdr:
+        description: >-
+          NIH Global Rare Disease Patient Registry and Data Repository
+          consent.
+        meaning: consentpolicy:nih-grdr
+      nih-527:
+        description: NIH Authorization for the Release of Medical Information.
+        meaning: consentpolicy:nih-527
+      ga4gh:
+        description: Population origins and ancestry research consent.
+        meaning: consentpolicy:ga4gh
+      cric:
+        description: Common Rule Informed Consent.
+        meaning: consentpolicy:cric
+  ConsentGroupSexEnum:
+    description: The sex of the participants in a consent group.
+    permissible_values:
+      Female:
+        description: An individual who belongs to the sex that normally produces ova.
+        meaning: NCIT:C16576
+      Male:
+        description: An individual who belongs to the sex that normally produces sperm.
+        meaning: NCIT:C20197
+      Intersex:
+        description: >-
+          An individual who was born with sex characteristics that are not
+          clearly female or male.
+        meaning: NCIT:C45908
+      Unknown:
+        description: The sex is not known, not observed, or not recorded.
+        meaning: NCIT:C17998

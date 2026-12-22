@@ -28,6 +28,7 @@ URI: [governanceduo:slot/contributionDate](https://w3id.org/sage-bionetworks/gov
 | [ContributionMixin](../classes/ContributionMixin.md) | Contribution/authorship tracking |  yes  |
 | [AccessRequirement](../classes/AccessRequirement.md) | Representation of a Synapse Access Requirement and its relationships to entit... |  no  |
 | [IRB](../classes/IRB.md) | An Institutional Review Board (or equivalent Ethics Review Board) approval re... |  no  |
+| [ConsentGroup](../classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |  no  |
 
 
 

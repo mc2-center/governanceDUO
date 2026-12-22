@@ -28,6 +28,8 @@ URI: [governanceduo:class/ContributionMixin](https://w3id.org/sage-bionetworks/g
         click AccessRequirement href "../../classes/AccessRequirement/"
       ContributionMixin <|-- IRB
         click IRB href "../../classes/IRB/"
+      ContributionMixin <|-- ConsentGroup
+        click ConsentGroup href "../../classes/ConsentGroup/"
       
       ContributionMixin : contributionDate
         
@@ -63,6 +65,7 @@ URI: [governanceduo:class/ContributionMixin](https://w3id.org/sage-bionetworks/g
 | --- | --- |
 | [AccessRequirement](../classes/AccessRequirement.md) | Representation of a Synapse Access Requirement and its relationships to entit... |
 | [IRB](../classes/IRB.md) | An Institutional Review Board (or equivalent Ethics Review Board) approval re... |
+| [ConsentGroup](../classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |
 
 
 

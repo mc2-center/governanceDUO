@@ -30,6 +30,7 @@ FILES = {
     "examples/access_requirement_two_irbs.example.yaml": "AccessRequirement",
     "examples/access_requirement_policy_fabric.example.yaml": "AccessRequirement",
     "examples/irb.example.yaml": "IRB",
+    "examples/consent_group.example.yaml": "ConsentGroup",
     "examples/study.example.yaml": "Study",
     "data/policy_fabric_bindings.yaml": "PolicyCardBindingCollection",
 }

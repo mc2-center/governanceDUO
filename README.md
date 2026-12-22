@@ -17,7 +17,7 @@ extends DUO with seven local terms (see [DUOPlus1-7](#the-duoplus1-7-extension))
 Synapse can use these terms as derived annotations. Synapse then assigns ARs to
 entities based on those annotations.
 
-The model has five classes:
+The model has six classes:
 
 | Class | Purpose |
 | --- | --- |
@@ -26,8 +26,9 @@ The model has five classes:
 | `Resource` | A file, code, or other resource that is stored in Synapse |
 | `Schema` | A registered JSON schema |
 | `IRB` | An Institutional Review Board approval record |
+| `ConsentGroup` | A cohort of individuals who consented into a study under the same consent terms |
 
-All five classes extend the abstract class `BaseEntity`. The classes use four mixins:
+All six classes extend the abstract class `BaseEntity`. The classes use four mixins:
 
 | Mixin | Purpose |
 | --- | --- |
@@ -75,7 +76,7 @@ Run the targets from the repository root:
 | `make test` | Run `lint`, `validate-examples`, and `json-schemas-check`. This is the default target. |
 | `make lint` | Lint the LinkML schema |
 | `make validate-examples` | Validate every file in `examples/` and the Policy Fabric binding data |
-| `make json-schemas` | Write `json_schemas/<Class>.json` for `AccessRequirement`, `Study`, `Resource`, `Schema`, and `IRB` |
+| `make json-schemas` | Write `json_schemas/<Class>.json` for `AccessRequirement`, `Study`, `Resource`, `Schema`, `IRB`, and `ConsentGroup` |
 | `make json-schemas-check` | Check that `json_schemas/` matches a fresh build |
 | `make docs` | Generate the schema reference pages in `docs/reference/` |
 | `make docs-build` | Build the documentation site |
@@ -150,7 +151,7 @@ The script reads the schema name and version from the file name when you give no
 `-v`. The function `get_schema_from_url` in the script documents the file name
 conventions.
 
-For `Study`, `Resource`, `Schema`, and `IRB`, use the file in `json_schemas/` as it
+For `Study`, `Resource`, `Schema`, `IRB`, and `ConsentGroup`, use the file in `json_schemas/` as it
 is. Always give `-v`. The value must start with `v`, for example `v1.0.0`.
 
 For `AccessRequirement`, do these steps:
