@@ -6,7 +6,7 @@ search:
 # Slot: collaborationRequired 
 
 
-_If collaboration is required for the access requirement, provide the PI email address. Provide multiple as a comma-separated list._
+_If collaboration is required for this record, provide the PI email address. Provide multiple as a comma-separated list._
 
 
 
@@ -94,8 +94,8 @@ URI: [governanceduo:slot/collaborationRequired](https://w3id.org/sage-bionetwork
 <details>
 ```yaml
 name: collaborationRequired
-description: If collaboration is required for the access requirement, provide the
-  PI email address. Provide multiple as a comma-separated list.
+description: If collaboration is required for this record, provide the PI email address.
+  Provide multiple as a comma-separated list.
 comments:
 - Required when dataUseModifiers contains DUO:0000020 — see GovernanceMixin rules.
 - NCIT:C221739 "Consent for Use Requires Collaboration Agreement" carries the synonyms

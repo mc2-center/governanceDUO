@@ -39,7 +39,7 @@ URI: [governanceduo:enum/LicenseEnum](https://w3id.org/sage-bionetworks/governan
 
 | Name | Description |
 | ---  | --- |
-| [license](../slots/license.md) | The license under which the data associated with the access requirement is sh... |
+| [license](../slots/license.md) | The license under which the data associated with this record is shared |
 
 
 

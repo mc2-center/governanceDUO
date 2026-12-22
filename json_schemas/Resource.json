@@ -957,7 +957,7 @@
       "type": "array"
     },
     "approvedProjects": {
-      "description": "DID(s) of project(s) approved to use the data under this access requirement. Added to close a Policy Fabric gap: project-specific-restriction keys its Reference Values Schema on a multivalued approvedProjects list of DIDs, which no existing slot held.",
+      "description": "DID(s) of project(s) approved to use the data under this record. Added to close a Policy Fabric gap: project-specific-restriction keys its Reference Values Schema on a multivalued approvedProjects list of DIDs, which no existing slot held.",
       "items": {
         "pattern": "^did:[a-z0-9]+:.+$",
         "type": "string"
@@ -972,15 +972,15 @@
       "type": "array"
     },
     "attribution": {
-      "description": "The attribution statement for the data associated with the access requirement. Equivalent to DUOPlus7.",
+      "description": "The attribution statement for the data associated with this record. Equivalent to DUOPlus7.",
       "type": "string"
     },
     "collaborationRequired": {
-      "description": "If collaboration is required for the access requirement, provide the PI email address. Provide multiple as a comma-separated list.",
+      "description": "If collaboration is required for this record, provide the PI email address. Provide multiple as a comma-separated list.",
       "type": "string"
     },
     "dataPermission": {
-      "description": "The permissions associated with the data under the access requirement. Equivalent to DUOPlus4.",
+      "description": "The permissions associated with the data under this record. Equivalent to DUOPlus4.",
       "items": {
         "description": "",
         "enum": [
@@ -994,7 +994,7 @@
       "type": "array"
     },
     "dataTier": {
-      "description": "The tier of data access associated with the access requirement. Equivalent to DUOPlus5. Range is the DataTier enum (enums.yaml).",
+      "description": "The tier of data access associated with this record. Equivalent to DUOPlus5. Range is the DataTier enum (enums.yaml).",
       "items": {
         "description": "How restricted data is, in increasing order. The rank of each value is its position.",
         "enum": [
@@ -1017,7 +1017,7 @@
       "type": "string"
     },
     "dataUseModifiers": {
-      "description": "A list of data use modifiers that apply to the access requirement. Includes real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see README) and the literal value \"Pending Annotation\".",
+      "description": "A list of data use modifiers that apply to this record. Includes real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see README) and the literal value \"Pending Annotation\".",
       "items": {
         "description": "Data Use Ontology (DUO) modifier codes, plus Sage-local DUOPlus1-7 extensions (see README) and \"Pending Annotation\". Real DUO terms carry `meaning:` pointing at the actual obo:DUO_ IRI (reuse-by-IRI, not re-minting \u2014 the same convention sagebrain-model documents for its own external-term reuse). The Sage-local DUOPlus1-7 extensions carry `meaning:` sagegov: IRIs (namespace https://sagebionetworks.org/governance/). \"Pending Annotation\" has no meaning: it is a curation state, not a data-use condition.",
         "enum": [
@@ -1059,7 +1059,7 @@
       "type": "array"
     },
     "deidentificationType": {
-      "description": "The type of de-identification applied to the data associated with the access requirement. Equivalent to DUOPlus3.",
+      "description": "The type of de-identification applied to the data associated with this record. Equivalent to DUOPlus3.",
       "items": {
         "description": "De-identification method categories. Shared by Study.studyDeidentificationType and the shared/GovernanceMixin deidentificationType slot (DUOPlus3) \u2014 the source CSV duplicated this same value list under both attributes; this schema keeps one enum and points both slots at it.",
         "enum": [
@@ -1075,7 +1075,7 @@
       "type": "array"
     },
     "diseaseSpecificResearch": {
-      "description": "The type(s) of disease research allowed by this access requirement. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated list. MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo",
+      "description": "The type(s) of disease research that the data-use terms of this record allow. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated list. MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo",
       "items": {
         "pattern": "MONDO:\\d{7}",
         "type": "string"
@@ -1083,7 +1083,7 @@
       "type": "array"
     },
     "geographicalRestriction": {
-      "description": "The specific geographic region(s) to which use is limited by the access requirement.",
+      "description": "The specific geographic region(s) to which use is limited by this record.",
       "items": {
         "description": "ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) \u2014 the one enum serves both slots.",
         "enum": [
@@ -1355,7 +1355,7 @@
       "type": "string"
     },
     "institutionDids": {
-      "description": "Institutions with specific restrictions associated with the access requirement, as decentralized identifiers (DIDs) rather than ROR ids. Policy Fabric (https://github.com/hasan7n/tmp-policies)'s institution-specific-restriction policy_card expects its allowedInstitutions reference values, and the AffiliationCredential.isMemberOf claim it checks against them, to both be organization DIDs \u2014 not ROR ids. No standard ROR-to-DID resolution exists yet, so this is a separate, companion slot rather than a reinterpretation of institutionSpecificRestriction's existing pattern.",
+      "description": "Institutions with specific restrictions associated with this record, as decentralized identifiers (DIDs) rather than ROR ids. Policy Fabric (https://github.com/hasan7n/tmp-policies)'s institution-specific-restriction policy_card expects its allowedInstitutions reference values, and the AffiliationCredential.isMemberOf claim it checks against them, to both be organization DIDs \u2014 not ROR ids. No standard ROR-to-DID resolution exists yet, so this is a separate, companion slot rather than a reinterpretation of institutionSpecificRestriction's existing pattern.",
       "items": {
         "pattern": "^did:[a-z0-9]+:.+$",
         "type": "string"
@@ -1363,7 +1363,7 @@
       "type": "array"
     },
     "institutionSpecificRestriction": {
-      "description": "Institutions with specific restrictions associated with the access requirement. Provide the institution ROR ID in format ROR:id. Provide multiple entries as a comma-separated list. ROR IDs can be found here: https://ror.org/search",
+      "description": "Institutions with specific restrictions associated with this record. Provide the institution ROR ID in format ROR:id. Provide multiple entries as a comma-separated list. ROR IDs can be found here: https://ror.org/search",
       "items": {
         "pattern": "ROR:[a-z0-9]{9}",
         "type": "string"
@@ -1371,7 +1371,7 @@
       "type": "array"
     },
     "license": {
-      "description": "The license under which the data associated with the access requirement is shared. Equivalent to DUOPlus6.",
+      "description": "The license under which the data associated with this record is shared. Equivalent to DUOPlus6.",
       "items": {
         "description": "Licenses that can apply to a resource.",
         "enum": [
@@ -1403,7 +1403,7 @@
       "type": "string"
     },
     "populationType": {
-      "description": "The population studied in the research associated with the access requirement. Equivalent to DUOPlus2.",
+      "description": "The population studied in the research associated with this record. Equivalent to DUOPlus2.",
       "type": "string"
     },
     "prohibitedPurposes": {
@@ -1414,7 +1414,7 @@
       "type": "array"
     },
     "publicationMoratorium": {
-      "description": "End date of the publication moratorium associated with the access requirement.",
+      "description": "End date of the publication moratorium associated with this record.",
       "type": "string"
     },
     "registeredSchemaUrl": {
@@ -1422,7 +1422,7 @@
       "type": "string"
     },
     "requiredAgreementDocumentId": {
-      "description": "DID of the terms/agreement document the requester must accept before this access requirement's data use modifiers are satisfied. Added to close a Policy Fabric (https://github.com/hasan7n/tmp-policies) gap: its general-research-use, publication-moratorium, return-to-database-or-resource, and time-limit-on-use policy_cards all key their Reference Values Schema on a single requiredDocumentID, which no existing slot held \u2014 publicationMoratorium and timeLimitOnUse hold a date/duration, not a document identifier, so this is a new, distinct slot rather than a reinterpretation of either.",
+      "description": "DID of the terms/agreement document the requester must accept before this record's data use modifiers are satisfied. Added to close a Policy Fabric (https://github.com/hasan7n/tmp-policies) gap: its general-research-use, publication-moratorium, return-to-database-or-resource, and time-limit-on-use policy_cards all key their Reference Values Schema on a single requiredDocumentID, which no existing slot held \u2014 publicationMoratorium and timeLimitOnUse hold a date/duration, not a document identifier, so this is a new, distinct slot rather than a reinterpretation of either.",
       "pattern": "^did:[a-z0-9]+:.+$",
       "type": "string"
     },
@@ -1434,11 +1434,11 @@
       "type": "array"
     },
     "researchSpecificRestrictions": {
-      "description": "Research-specific restrictions associated with the access requirement.",
+      "description": "Research-specific restrictions associated with this record.",
       "type": "string"
     },
     "sourceGeography": {
-      "description": "The geographical source of the data associated with the access requirement. Equivalent to DUOPlus1.",
+      "description": "The geographical source of the data associated with this record. Equivalent to DUOPlus1.",
       "items": {
         "description": "ISO 3166-1 alpha-2 country codes. Shared by the shared/GovernanceMixin slots geographicalRestriction (DUO:0000022) and sourceGeography (DUOPlus1) \u2014 the one enum serves both slots.",
         "enum": [
@@ -1713,11 +1713,11 @@
       "type": "string"
     },
     "timeLimitOnUse": {
-      "description": "Time limit on the use of the data associated with the access requirement.",
+      "description": "Time limit on the use of the data associated with this record.",
       "type": "number"
     },
     "userSpecificRestriction": {
-      "description": "The user-specific restrictions associated with the access requirement.",
+      "description": "The user-specific restrictions associated with this record.",
       "type": "string"
     }
   },

@@ -6,7 +6,7 @@ search:
 # Slot: userSpecificRestriction 
 
 
-_The user-specific restrictions associated with the access requirement._
+_The user-specific restrictions associated with this record._
 
 
 
@@ -92,7 +92,7 @@ URI: [governanceduo:slot/userSpecificRestriction](https://w3id.org/sage-bionetwo
 <details>
 ```yaml
 name: userSpecificRestriction
-description: The user-specific restrictions associated with the access requirement.
+description: The user-specific restrictions associated with this record.
 comments:
 - Required when dataUseModifiers contains DUO:0000026 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

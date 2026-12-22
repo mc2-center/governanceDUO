@@ -60,7 +60,7 @@ URI: [governanceduo:enum/DataUseModifierEnum](https://w3id.org/sage-bionetworks/
 
 | Name | Description |
 | ---  | --- |
-| [dataUseModifiers](../slots/dataUseModifiers.md) | A list of data use modifiers that apply to the access requirement |
+| [dataUseModifiers](../slots/dataUseModifiers.md) | A list of data use modifiers that apply to this record |
 | [dataUseModifier](../slots/dataUseModifier.md) | The DUO code (or Sage DUOPlus extension) this binding documents |
 
 

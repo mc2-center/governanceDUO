@@ -6,7 +6,7 @@ search:
 # Slot: publicationMoratorium 
 
 
-_End date of the publication moratorium associated with the access requirement._
+_End date of the publication moratorium associated with this record._
 
 
 
@@ -92,7 +92,7 @@ URI: [governanceduo:slot/publicationMoratorium](https://w3id.org/sage-bionetwork
 <details>
 ```yaml
 name: publicationMoratorium
-description: End date of the publication moratorium associated with the access requirement.
+description: End date of the publication moratorium associated with this record.
 comments:
 - Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

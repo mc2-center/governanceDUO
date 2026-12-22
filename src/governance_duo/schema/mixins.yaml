@@ -27,14 +27,14 @@ imports:
 slots:
   dataUseModifiers:
     description: >-
-      A list of data use modifiers that apply to the access requirement. Includes
+      A list of data use modifiers that apply to this record. Includes
       real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see
       README) and the literal value "Pending Annotation".
     multivalued: true
     range: DataUseModifierEnum
   collaborationRequired:
     description: >-
-      If collaboration is required for the access requirement, provide the PI email
+      If collaboration is required for this record, provide the PI email
       address. Provide multiple as a comma-separated list.
     exact_mappings:
       - NCIT:C221739
@@ -45,7 +45,7 @@ slots:
         uses for DUO:0000020 — verified live and non-obsolete via the OLS4 API.'
   diseaseSpecificResearch:
     description: >-
-      The type(s) of disease research allowed by this access requirement. Provide the
+      The type(s) of disease research that the data-use terms of this record allow. Provide the
       MONDO ID in format MONDO:id. Provide multiple values as a comma-separated list.
       MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo
     multivalued: true
@@ -54,15 +54,14 @@ slots:
       - 'Required when dataUseModifiers contains DUO:0000007 — see GovernanceMixin rules.'
   geographicalRestriction:
     description: >-
-      The specific geographic region(s) to which use is limited by the access
-      requirement.
+      The specific geographic region(s) to which use is limited by this record.
     multivalued: true
     range: GeographicalRegionEnum
     comments:
       - 'Required when dataUseModifiers contains DUO:0000022 — see GovernanceMixin rules.'
   institutionSpecificRestriction:
     description: >-
-      Institutions with specific restrictions associated with the access requirement.
+      Institutions with specific restrictions associated with this record.
       Provide the institution ROR ID in format ROR:id. Provide multiple entries as a
       comma-separated list. ROR IDs can be found here: https://ror.org/search
     multivalued: true
@@ -71,7 +70,7 @@ slots:
       - 'Required when dataUseModifiers contains DUO:0000028 — see GovernanceMixin rules.'
   institutionDids:
     description: >-
-      Institutions with specific restrictions associated with the access requirement,
+      Institutions with specific restrictions associated with this record,
       as decentralized identifiers (DIDs) rather than ROR ids. Policy Fabric
       (https://github.com/hasan7n/tmp-policies)'s institution-specific-restriction
       policy_card expects its allowedInstitutions reference values, and the
@@ -82,25 +81,25 @@ slots:
     multivalued: true
     pattern: '^did:[a-z0-9]+:.+$'
   publicationMoratorium:
-    description: End date of the publication moratorium associated with the access requirement.
+    description: End date of the publication moratorium associated with this record.
     comments:
       - 'Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.'
   researchSpecificRestrictions:
-    description: Research-specific restrictions associated with the access requirement.
+    description: Research-specific restrictions associated with this record.
     comments:
       - 'Required when dataUseModifiers contains DUO:0000012 — see GovernanceMixin rules.'
   timeLimitOnUse:
-    description: Time limit on the use of the data associated with the access requirement.
+    description: Time limit on the use of the data associated with this record.
     range: float
     comments:
       - 'Required when dataUseModifiers contains DUO:0000025 — see GovernanceMixin rules.'
   userSpecificRestriction:
-    description: The user-specific restrictions associated with the access requirement.
+    description: The user-specific restrictions associated with this record.
     comments:
       - 'Required when dataUseModifiers contains DUO:0000026 — see GovernanceMixin rules.'
   sourceGeography:
     description: >-
-      The geographical source of the data associated with the access requirement.
+      The geographical source of the data associated with this record.
       Equivalent to DUOPlus1.
     multivalued: true
     range: GeographicalRegionEnum
@@ -108,14 +107,13 @@ slots:
       - 'Required when dataUseModifiers contains DUOPlus1 — see GovernanceMixin rules.'
   populationType:
     description: >-
-      The population studied in the research associated with the access requirement.
+      The population studied in the research associated with this record.
       Equivalent to DUOPlus2.
     comments:
       - 'Required when dataUseModifiers contains DUOPlus2 — see GovernanceMixin rules.'
   deidentificationType:
     description: >-
-      The type of de-identification applied to the data associated with the access
-      requirement. Equivalent to DUOPlus3.
+      The type of de-identification applied to the data associated with this record. Equivalent to DUOPlus3.
     multivalued: true
     range: DeidentificationTypeEnum
     close_mappings:
@@ -128,7 +126,7 @@ slots:
         term describes the general technique.'
   dataPermission:
     description: >-
-      The permissions associated with the data under the access requirement.
+      The permissions associated with the data under this record.
       Equivalent to DUOPlus4.
     multivalued: true
     range: DataPermissionEnum
@@ -136,7 +134,7 @@ slots:
       - 'Required when dataUseModifiers contains DUOPlus4 — see GovernanceMixin rules.'
   dataTier:
     description: >-
-      The tier of data access associated with the access requirement. Equivalent to
+      The tier of data access associated with this record. Equivalent to
       DUOPlus5. Range is the DataTier enum (enums.yaml).
     multivalued: true
     range: DataTier
@@ -150,14 +148,14 @@ slots:
         Anonymous/Open/Controlled/Private tiers.'
   license:
     description: >-
-      The license under which the data associated with the access requirement is
+      The license under which the data associated with this record is
       shared. Equivalent to DUOPlus6.
     multivalued: true
     range: LicenseEnum
     comments:
       - 'Required when dataUseModifiers contains DUOPlus6 — see GovernanceMixin rules.'
   attribution:
-    description: The attribution statement for the data associated with the access requirement. Equivalent to DUOPlus7.
+    description: The attribution statement for the data associated with this record. Equivalent to DUOPlus7.
     close_mappings:
       - ebiswo:9000006
     comments:
@@ -166,7 +164,7 @@ slots:
         mcro ontology) — a license-clause-shaped close mapping; this slot instead
         holds the free-text statement itself, not the clause concept.'
   contributorName:
-    description: The name of the person who added this access requirement.
+    description: The name of the person who added this record.
     close_mappings:
       - prov:wasAttributedTo
     comments:
@@ -174,7 +172,7 @@ slots:
         a literal name rather than an Agent reference, so the mapping is close, not
         exact.'
   contributionDate:
-    description: The date on which the access requirement was added.
+    description: The date on which this record was added.
     close_mappings:
       - prov:generatedAtTime
     comments:
@@ -235,7 +233,7 @@ slots:
   requiredAgreementDocumentId:
     description: >-
       DID of the terms/agreement document the requester must accept before this
-      access requirement's data use modifiers are satisfied. Added to close a
+      record's data use modifiers are satisfied. Added to close a
       Policy Fabric (https://github.com/hasan7n/tmp-policies) gap: its
       general-research-use, publication-moratorium, return-to-database-or-resource,
       and time-limit-on-use policy_cards all key their Reference Values Schema on a
@@ -290,7 +288,7 @@ slots:
       - 'Required when dataUseModifiers contains DUO:0000045 or DUO:0000018 — see GovernanceMixin rules.'
   approvedProjects:
     description: >-
-      DID(s) of project(s) approved to use the data under this access requirement.
+      DID(s) of project(s) approved to use the data under this record.
       Added to close a Policy Fabric gap: project-specific-restriction keys its
       Reference Values Schema on a multivalued approvedProjects list of DIDs, which
       no existing slot held.
@@ -648,7 +646,7 @@ classes:
     description: >-
       DUO-based data-use-modifier vocabulary and its conditional-requirement rules,
       shared by every class that uses dataUseModifiers (AccessRequirement,
-      Resource, Study).
+      Resource, Study, ConsentGroup).
     slots:
       - dataUseModifiers
       - collaborationRequired
@@ -969,11 +967,8 @@ classes:
   ContributionMixin:
     mixin: true
     description: >-
-      Contribution/authorship tracking. Only AccessRequirement uses this today, but
-      it is factored out here (rather than inlined) so any class that later needs the
-      same fields reuses it instead of duplicating — mirroring SageCommonDataModel's
-      practice of factoring cross-cutting concerns out of individual entity files
-      even before a second consumer exists.
+      Contribution/authorship tracking: who added a record and when.
+      AccessRequirement, IRB, and ConsentGroup use this mixin.
     slots:
       - contributorName
       - contributionDate

@@ -6,7 +6,7 @@ search:
 # Class: ContributionMixin 
 
 
-_Contribution/authorship tracking. Only AccessRequirement uses this today, but it is factored out here (rather than inlined) so any class that later needs the same fields reuses it instead of duplicating — mirroring SageCommonDataModel's practice of factoring cross-cutting concerns out of individual entity files even before a second consumer exists._
+_Contribution/authorship tracking: who added a record and when. AccessRequirement, IRB, and ConsentGroup use this mixin._
 
 
 
@@ -54,8 +54,8 @@ URI: [governanceduo:class/ContributionMixin](https://w3id.org/sage-bionetworks/g
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [contributorName](../slots/contributorName.md) | 1 <br/> [String](../types/String.md) | The name of the person who added this access requirement | direct |
-| [contributionDate](../slots/contributionDate.md) | 1 <br/> [String](../types/String.md) | The date on which the access requirement was added | direct |
+| [contributorName](../slots/contributorName.md) | 1 <br/> [String](../types/String.md) | The name of the person who added this record | direct |
+| [contributionDate](../slots/contributionDate.md) | 1 <br/> [String](../types/String.md) | The date on which this record was added | direct |
 
 
 
@@ -115,11 +115,8 @@ URI: [governanceduo:class/ContributionMixin](https://w3id.org/sage-bionetworks/g
 <details>
 ```yaml
 name: ContributionMixin
-description: Contribution/authorship tracking. Only AccessRequirement uses this today,
-  but it is factored out here (rather than inlined) so any class that later needs
-  the same fields reuses it instead of duplicating — mirroring SageCommonDataModel's
-  practice of factoring cross-cutting concerns out of individual entity files even
-  before a second consumer exists.
+description: 'Contribution/authorship tracking: who added a record and when. AccessRequirement,
+  IRB, and ConsentGroup use this mixin.'
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 mixin: true
 slots:
@@ -141,11 +138,8 @@ slot_usage:
 <details>
 ```yaml
 name: ContributionMixin
-description: Contribution/authorship tracking. Only AccessRequirement uses this today,
-  but it is factored out here (rather than inlined) so any class that later needs
-  the same fields reuses it instead of duplicating — mirroring SageCommonDataModel's
-  practice of factoring cross-cutting concerns out of individual entity files even
-  before a second consumer exists.
+description: 'Contribution/authorship tracking: who added a record and when. AccessRequirement,
+  IRB, and ConsentGroup use this mixin.'
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 mixin: true
 slot_usage:
@@ -158,7 +152,7 @@ slot_usage:
 attributes:
   contributorName:
     name: contributorName
-    description: The name of the person who added this access requirement.
+    description: The name of the person who added this record.
     comments:
     - prov:wasAttributedTo relates a prov:Entity to a prov:Agent; this slot holds
       a literal name rather than an Agent reference, so the mapping is close, not
@@ -174,7 +168,7 @@ attributes:
     required: true
   contributionDate:
     name: contributionDate
-    description: The date on which the access requirement was added.
+    description: The date on which this record was added.
     comments:
     - prov:generatedAtTime ("The time at which an entity was completely created and
       is available for use") matches this slot's semantics closely, treating the AccessRequirement

@@ -6,7 +6,7 @@ search:
 # Slot: approvedProjects 
 
 
-_DID(s) of project(s) approved to use the data under this access requirement. Added to close a Policy Fabric gap: project-specific-restriction keys its Reference Values Schema on a multivalued approvedProjects list of DIDs, which no existing slot held._
+_DID(s) of project(s) approved to use the data under this record. Added to close a Policy Fabric gap: project-specific-restriction keys its Reference Values Schema on a multivalued approvedProjects list of DIDs, which no existing slot held._
 
 
 
@@ -100,10 +100,9 @@ URI: [governanceduo:slot/approvedProjects](https://w3id.org/sage-bionetworks/gov
 <details>
 ```yaml
 name: approvedProjects
-description: 'DID(s) of project(s) approved to use the data under this access requirement.
-  Added to close a Policy Fabric gap: project-specific-restriction keys its Reference
-  Values Schema on a multivalued approvedProjects list of DIDs, which no existing
-  slot held.'
+description: 'DID(s) of project(s) approved to use the data under this record. Added
+  to close a Policy Fabric gap: project-specific-restriction keys its Reference Values
+  Schema on a multivalued approvedProjects list of DIDs, which no existing slot held.'
 comments:
 - Required when dataUseModifiers contains DUO:0000027 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

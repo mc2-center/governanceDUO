@@ -277,8 +277,8 @@ URI: [governanceduo:enum/GeographicalRegionEnum](https://w3id.org/sage-bionetwor
 
 | Name | Description |
 | ---  | --- |
-| [geographicalRestriction](../slots/geographicalRestriction.md) | The specific geographic region(s) to which use is limited by the access requi... |
-| [sourceGeography](../slots/sourceGeography.md) | The geographical source of the data associated with the access requirement |
+| [geographicalRestriction](../slots/geographicalRestriction.md) | The specific geographic region(s) to which use is limited by this record |
+| [sourceGeography](../slots/sourceGeography.md) | The geographical source of the data associated with this record |
 
 
 

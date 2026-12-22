@@ -6,7 +6,7 @@ search:
 # Slot: populationType 
 
 
-_The population studied in the research associated with the access requirement. Equivalent to DUOPlus2._
+_The population studied in the research associated with this record. Equivalent to DUOPlus2._
 
 
 
@@ -92,8 +92,8 @@ URI: [governanceduo:slot/populationType](https://w3id.org/sage-bionetworks/gover
 <details>
 ```yaml
 name: populationType
-description: The population studied in the research associated with the access requirement.
-  Equivalent to DUOPlus2.
+description: The population studied in the research associated with this record. Equivalent
+  to DUOPlus2.
 comments:
 - Required when dataUseModifiers contains DUOPlus2 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

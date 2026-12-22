@@ -6,7 +6,7 @@ search:
 # Slot: dataTier 
 
 
-_The tier of data access associated with the access requirement. Equivalent to DUOPlus5. Range is the DataTier enum (enums.yaml)._
+_The tier of data access associated with this record. Equivalent to DUOPlus5. Range is the DataTier enum (enums.yaml)._
 
 
 
@@ -95,8 +95,8 @@ URI: [governanceduo:slot/dataTier](https://w3id.org/sage-bionetworks/governance-
 <details>
 ```yaml
 name: dataTier
-description: The tier of data access associated with the access requirement. Equivalent
-  to DUOPlus5. Range is the DataTier enum (enums.yaml).
+description: The tier of data access associated with this record. Equivalent to DUOPlus5.
+  Range is the DataTier enum (enums.yaml).
 comments:
 - Required when dataUseModifiers contains DUOPlus5 — see GovernanceMixin rules.
 - 'NCIT:C175887 "Open or Controlled Data Access Indicator" (synonym: "Data Access

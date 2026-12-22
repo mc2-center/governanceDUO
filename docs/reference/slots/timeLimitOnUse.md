@@ -6,7 +6,7 @@ search:
 # Slot: timeLimitOnUse 
 
 
-_Time limit on the use of the data associated with the access requirement._
+_Time limit on the use of the data associated with this record._
 
 
 
@@ -92,7 +92,7 @@ URI: [governanceduo:slot/timeLimitOnUse](https://w3id.org/sage-bionetworks/gover
 <details>
 ```yaml
 name: timeLimitOnUse
-description: Time limit on the use of the data associated with the access requirement.
+description: Time limit on the use of the data associated with this record.
 comments:
 - Required when dataUseModifiers contains DUO:0000025 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

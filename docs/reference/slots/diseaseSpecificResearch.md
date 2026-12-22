@@ -6,7 +6,7 @@ search:
 # Slot: diseaseSpecificResearch 
 
 
-_The type(s) of disease research allowed by this access requirement. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated list. MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo_
+_The type(s) of disease research that the data-use terms of this record allow. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated list. MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo_
 
 
 
@@ -100,8 +100,8 @@ URI: [governanceduo:slot/diseaseSpecificResearch](https://w3id.org/sage-bionetwo
 <details>
 ```yaml
 name: diseaseSpecificResearch
-description: 'The type(s) of disease research allowed by this access requirement.
-  Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated
+description: 'The type(s) of disease research that the data-use terms of this record
+  allow. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated
   list. MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo'
 comments:
 - Required when dataUseModifiers contains DUO:0000007 — see GovernanceMixin rules.

@@ -36,7 +36,7 @@ URI: [gov:DataTier](https://w3id.org/synapse/governance#DataTier)
 
 | Name | Description |
 | ---  | --- |
-| [dataTier](../slots/dataTier.md) | The tier of data access associated with the access requirement |
+| [dataTier](../slots/dataTier.md) | The tier of data access associated with this record |
 
 
 

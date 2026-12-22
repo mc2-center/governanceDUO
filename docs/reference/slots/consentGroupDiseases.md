@@ -6,7 +6,7 @@ search:
 # Slot: consentGroupDiseases 
 
 
-_The diseases of the participants in the consent group. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated list._
+_The diseases or conditions that the participants in the consent group have. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated list. To record the disease research that the consent allows, use diseaseSpecificResearch._
 
 
 
@@ -96,8 +96,9 @@ URI: [governanceduo:slot/consentGroupDiseases](https://w3id.org/sage-bionetworks
 <details>
 ```yaml
 name: consentGroupDiseases
-description: The diseases of the participants in the consent group. Provide the MONDO
-  ID in format MONDO:id. Provide multiple values as a comma-separated list.
+description: The diseases or conditions that the participants in the consent group
+  have. Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated
+  list. To record the disease research that the consent allows, use diseaseSpecificResearch.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 see_also:
 - https://hl7.org/fhir/R5/group-definitions.html#Group.characteristic

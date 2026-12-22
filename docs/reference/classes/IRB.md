@@ -91,8 +91,8 @@ URI: [governanceduo:class/IRB](https://w3id.org/sage-bionetworks/governance-duo/
 | [irbApprovalDate](../slots/irbApprovalDate.md) | 0..1 <br/> [String](../types/String.md) | The date this IRB approval was granted | direct |
 | [irbExpirationDate](../slots/irbExpirationDate.md) | 0..1 <br/> [String](../types/String.md) | The date this IRB approval expires, if applicable | direct |
 | [irbAssociatedProjects](../slots/irbAssociatedProjects.md) | * <br/> [String](../types/String.md) | Synapse Project id(s) this IRB approval covers directly, for cases not alread... | direct |
-| [contributorName](../slots/contributorName.md) | 1 <br/> [String](../types/String.md) | The name of the person who added this access requirement | [ContributionMixin](../classes/ContributionMixin.md) |
-| [contributionDate](../slots/contributionDate.md) | 1 <br/> [String](../types/String.md) | The date on which the access requirement was added | [ContributionMixin](../classes/ContributionMixin.md) |
+| [contributorName](../slots/contributorName.md) | 1 <br/> [String](../types/String.md) | The name of the person who added this record | [ContributionMixin](../classes/ContributionMixin.md) |
+| [contributionDate](../slots/contributionDate.md) | 1 <br/> [String](../types/String.md) | The date on which this record was added | [ContributionMixin](../classes/ContributionMixin.md) |
 | [id](../slots/id.md) | 1 <br/> [String](../types/String.md) | A unique identifier for the IRB approval record | [BaseEntity](../classes/BaseEntity.md) |
 
 
@@ -315,7 +315,7 @@ attributes:
     pattern: ^syn\d+$
   contributorName:
     name: contributorName
-    description: The name of the person who added this access requirement.
+    description: The name of the person who added this record.
     comments:
     - prov:wasAttributedTo relates a prov:Entity to a prov:Agent; this slot holds
       a literal name rather than an Agent reference, so the mapping is close, not
@@ -331,7 +331,7 @@ attributes:
     required: true
   contributionDate:
     name: contributionDate
-    description: The date on which the access requirement was added.
+    description: The date on which this record was added.
     comments:
     - prov:generatedAtTime ("The time at which an entity was completely created and
       is available for use") matches this slot's semantics closely, treating the AccessRequirement

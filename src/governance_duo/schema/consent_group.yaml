@@ -8,7 +8,6 @@ prefixes:
   consentstate: http://hl7.org/fhir/consent-state-codes#
   consentpolicy: http://terminology.hl7.org/CodeSystem/consentpolicycodes#
   NCIT: http://purl.obolibrary.org/obo/NCIT_
-  MONDO: http://purl.obolibrary.org/obo/MONDO_
 default_prefix: governanceduo
 default_range: string
 imports:
@@ -87,8 +86,10 @@ slots:
       - https://hl7.org/fhir/R5/group-definitions.html#Group.quantity
   consentGroupDiseases:
     description: >-
-      The diseases of the participants in the consent group. Provide the MONDO
-      ID in format MONDO:id. Provide multiple values as a comma-separated list.
+      The diseases or conditions that the participants in the consent group
+      have. Provide the MONDO ID in format MONDO:id. Provide multiple values as
+      a comma-separated list. To record the disease research that the consent
+      allows, use diseaseSpecificResearch.
     multivalued: true
     pattern: '^MONDO:\d{7}$'
     see_also:
@@ -145,7 +146,7 @@ slots:
   consentGroupFormVersion:
     description: The version of the consent form that the group signed.
     see_also:
-      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference
+      - https://hl7.org/fhir/R5/consent-definitions.html#Consent.policyBasis
   consentGroupFormReference:
     description: >-
       A reference to the consent form. Provide a Synapse id (synNNN) or a

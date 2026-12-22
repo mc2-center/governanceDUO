@@ -6,7 +6,7 @@ search:
 # Slot: sourceGeography 
 
 
-_The geographical source of the data associated with the access requirement. Equivalent to DUOPlus1._
+_The geographical source of the data associated with this record. Equivalent to DUOPlus1._
 
 
 
@@ -93,8 +93,8 @@ URI: [governanceduo:slot/sourceGeography](https://w3id.org/sage-bionetworks/gove
 <details>
 ```yaml
 name: sourceGeography
-description: The geographical source of the data associated with the access requirement.
-  Equivalent to DUOPlus1.
+description: The geographical source of the data associated with this record. Equivalent
+  to DUOPlus1.
 comments:
 - Required when dataUseModifiers contains DUOPlus1 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

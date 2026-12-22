@@ -213,29 +213,29 @@ URI: [governanceduo:class/Resource](https://w3id.org/sage-bionetworks/governance
 | [activatedByAttribute](../slots/activatedByAttribute.md) | 0..1 <br/> [String](../types/String.md) | The name of a Synapse annotation key that will be applied to entities release... | direct |
 | [activationValue](../slots/activationValue.md) | 0..1 <br/> [String](../types/String.md) | The value of Synapse annotation recorded under activatedByAttribute that will... | direct |
 | [registeredSchemaUrl](../slots/registeredSchemaUrl.md) | 0..1 <br/> [String](../types/String.md) | URL associated with the annotation schema that will be applied to the resourc... | direct |
-| [dataUseModifiers](../slots/dataUseModifiers.md) | * <br/> [DataUseModifierEnum](../enums/DataUseModifierEnum.md) | A list of data use modifiers that apply to the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [collaborationRequired](../slots/collaborationRequired.md) | 0..1 <br/> [String](../types/String.md) | If collaboration is required for the access requirement, provide the PI email... | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [diseaseSpecificResearch](../slots/diseaseSpecificResearch.md) | * <br/> [String](../types/String.md) | The type(s) of disease research allowed by this access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [geographicalRestriction](../slots/geographicalRestriction.md) | * <br/> [GeographicalRegionEnum](../enums/GeographicalRegionEnum.md) | The specific geographic region(s) to which use is limited by the access requi... | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [institutionSpecificRestriction](../slots/institutionSpecificRestriction.md) | * <br/> [String](../types/String.md) | Institutions with specific restrictions associated with the access requiremen... | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [institutionDids](../slots/institutionDids.md) | * <br/> [String](../types/String.md) | Institutions with specific restrictions associated with the access requiremen... | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [publicationMoratorium](../slots/publicationMoratorium.md) | 0..1 <br/> [String](../types/String.md) | End date of the publication moratorium associated with the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [researchSpecificRestrictions](../slots/researchSpecificRestrictions.md) | 0..1 <br/> [String](../types/String.md) | Research-specific restrictions associated with the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [timeLimitOnUse](../slots/timeLimitOnUse.md) | 0..1 <br/> [Float](../types/Float.md) | Time limit on the use of the data associated with the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [userSpecificRestriction](../slots/userSpecificRestriction.md) | 0..1 <br/> [String](../types/String.md) | The user-specific restrictions associated with the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [sourceGeography](../slots/sourceGeography.md) | * <br/> [GeographicalRegionEnum](../enums/GeographicalRegionEnum.md) | The geographical source of the data associated with the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [populationType](../slots/populationType.md) | 0..1 <br/> [String](../types/String.md) | The population studied in the research associated with the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [deidentificationType](../slots/deidentificationType.md) | * <br/> [DeidentificationTypeEnum](../enums/DeidentificationTypeEnum.md) | The type of de-identification applied to the data associated with the access ... | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [dataPermission](../slots/dataPermission.md) | * <br/> [DataPermissionEnum](../enums/DataPermissionEnum.md) | The permissions associated with the data under the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [dataTier](../slots/dataTier.md) | * <br/> [DataTier](../enums/DataTier.md) | The tier of data access associated with the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [license](../slots/license.md) | * <br/> [LicenseEnum](../enums/LicenseEnum.md) | The license under which the data associated with the access requirement is sh... | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [attribution](../slots/attribution.md) | 0..1 <br/> [String](../types/String.md) | The attribution statement for the data associated with the access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [requiredAgreementDocumentId](../slots/requiredAgreementDocumentId.md) | 0..1 <br/> [String](../types/String.md) | DID of the terms/agreement document the requester must accept before this acc... | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [dataUseModifiers](../slots/dataUseModifiers.md) | * <br/> [DataUseModifierEnum](../enums/DataUseModifierEnum.md) | A list of data use modifiers that apply to this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [collaborationRequired](../slots/collaborationRequired.md) | 0..1 <br/> [String](../types/String.md) | If collaboration is required for this record, provide the PI email address | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [diseaseSpecificResearch](../slots/diseaseSpecificResearch.md) | * <br/> [String](../types/String.md) | The type(s) of disease research that the data-use terms of this record allow | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [geographicalRestriction](../slots/geographicalRestriction.md) | * <br/> [GeographicalRegionEnum](../enums/GeographicalRegionEnum.md) | The specific geographic region(s) to which use is limited by this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [institutionSpecificRestriction](../slots/institutionSpecificRestriction.md) | * <br/> [String](../types/String.md) | Institutions with specific restrictions associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [institutionDids](../slots/institutionDids.md) | * <br/> [String](../types/String.md) | Institutions with specific restrictions associated with this record, as decen... | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [publicationMoratorium](../slots/publicationMoratorium.md) | 0..1 <br/> [String](../types/String.md) | End date of the publication moratorium associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [researchSpecificRestrictions](../slots/researchSpecificRestrictions.md) | 0..1 <br/> [String](../types/String.md) | Research-specific restrictions associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [timeLimitOnUse](../slots/timeLimitOnUse.md) | 0..1 <br/> [Float](../types/Float.md) | Time limit on the use of the data associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [userSpecificRestriction](../slots/userSpecificRestriction.md) | 0..1 <br/> [String](../types/String.md) | The user-specific restrictions associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [sourceGeography](../slots/sourceGeography.md) | * <br/> [GeographicalRegionEnum](../enums/GeographicalRegionEnum.md) | The geographical source of the data associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [populationType](../slots/populationType.md) | 0..1 <br/> [String](../types/String.md) | The population studied in the research associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [deidentificationType](../slots/deidentificationType.md) | * <br/> [DeidentificationTypeEnum](../enums/DeidentificationTypeEnum.md) | The type of de-identification applied to the data associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [dataPermission](../slots/dataPermission.md) | * <br/> [DataPermissionEnum](../enums/DataPermissionEnum.md) | The permissions associated with the data under this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [dataTier](../slots/dataTier.md) | * <br/> [DataTier](../enums/DataTier.md) | The tier of data access associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [license](../slots/license.md) | * <br/> [LicenseEnum](../enums/LicenseEnum.md) | The license under which the data associated with this record is shared | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [attribution](../slots/attribution.md) | 0..1 <br/> [String](../types/String.md) | The attribution statement for the data associated with this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [requiredAgreementDocumentId](../slots/requiredAgreementDocumentId.md) | 0..1 <br/> [String](../types/String.md) | DID of the terms/agreement document the requester must accept before this rec... | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [notAfter](../slots/notAfter.md) | 0..1 <br/> [String](../types/String.md) | ISO-8601 datetime after which use is no longer permitted | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [allowedPurposes](../slots/allowedPurposes.md) | * <br/> [String](../types/String.md) | Research purpose term(s) for which use is allowed | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [prohibitedPurposes](../slots/prohibitedPurposes.md) | * <br/> [String](../types/String.md) | Research purpose term(s) for which use is explicitly disallowed | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [nonprofitLegalForms](../slots/nonprofitLegalForms.md) | * <br/> [String](../types/String.md) | Legal entity form(s) qualifying as not-for-profit, coded per ISO 20275:2017 (... | [GovernanceMixin](../classes/GovernanceMixin.md) |
-| [approvedProjects](../slots/approvedProjects.md) | * <br/> [String](../types/String.md) | DID(s) of project(s) approved to use the data under this access requirement | [GovernanceMixin](../classes/GovernanceMixin.md) |
+| [approvedProjects](../slots/approvedProjects.md) | * <br/> [String](../types/String.md) | DID(s) of project(s) approved to use the data under this record | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [approvedUsers](../slots/approvedUsers.md) | * <br/> [String](../types/String.md) | Identifier(s) of specifically approved users | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [allowedAccountTypes](../slots/allowedAccountTypes.md) | * <br/> [String](../types/String.md) | Account type(s) permitted to access the data (checked against UserPlatformCre... | [GovernanceMixin](../classes/GovernanceMixin.md) |
 | [requiredProfileStatuses](../slots/requiredProfileStatuses.md) | * <br/> [String](../types/String.md) | Profile status value(s) a requester's account must have (checked against User... | [GovernanceMixin](../classes/GovernanceMixin.md) |
@@ -523,9 +523,9 @@ attributes:
     range: string
   dataUseModifiers:
     name: dataUseModifiers
-    description: A list of data use modifiers that apply to the access requirement.
-      Includes real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions
-      (see README) and the literal value "Pending Annotation".
+    description: A list of data use modifiers that apply to this record. Includes
+      real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see
+      README) and the literal value "Pending Annotation".
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     owner: Resource
@@ -535,8 +535,8 @@ attributes:
     multivalued: true
   collaborationRequired:
     name: collaborationRequired
-    description: If collaboration is required for the access requirement, provide
-      the PI email address. Provide multiple as a comma-separated list.
+    description: If collaboration is required for this record, provide the PI email
+      address. Provide multiple as a comma-separated list.
     comments:
     - Required when dataUseModifiers contains DUO:0000020 — see GovernanceMixin rules.
     - NCIT:C221739 "Consent for Use Requires Collaboration Agreement" carries the
@@ -552,9 +552,9 @@ attributes:
     range: string
   diseaseSpecificResearch:
     name: diseaseSpecificResearch
-    description: 'The type(s) of disease research allowed by this access requirement.
-      Provide the MONDO ID in format MONDO:id. Provide multiple values as a comma-separated
-      list. MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo'
+    description: 'The type(s) of disease research that the data-use terms of this
+      record allow. Provide the MONDO ID in format MONDO:id. Provide multiple values
+      as a comma-separated list. MONDO terms can be found here: https://ols.monarchinitiative.org/ontologies/mondo'
     comments:
     - Required when dataUseModifiers contains DUO:0000007 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -567,8 +567,8 @@ attributes:
     pattern: MONDO:\d{7}
   geographicalRestriction:
     name: geographicalRestriction
-    description: The specific geographic region(s) to which use is limited by the
-      access requirement.
+    description: The specific geographic region(s) to which use is limited by this
+      record.
     comments:
     - Required when dataUseModifiers contains DUO:0000022 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -580,9 +580,9 @@ attributes:
     multivalued: true
   institutionSpecificRestriction:
     name: institutionSpecificRestriction
-    description: 'Institutions with specific restrictions associated with the access
-      requirement. Provide the institution ROR ID in format ROR:id. Provide multiple
-      entries as a comma-separated list. ROR IDs can be found here: https://ror.org/search'
+    description: 'Institutions with specific restrictions associated with this record.
+      Provide the institution ROR ID in format ROR:id. Provide multiple entries as
+      a comma-separated list. ROR IDs can be found here: https://ror.org/search'
     comments:
     - Required when dataUseModifiers contains DUO:0000028 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -595,14 +595,13 @@ attributes:
     pattern: ROR:[a-z0-9]{9}
   institutionDids:
     name: institutionDids
-    description: Institutions with specific restrictions associated with the access
-      requirement, as decentralized identifiers (DIDs) rather than ROR ids. Policy
-      Fabric (https://github.com/hasan7n/tmp-policies)'s institution-specific-restriction
-      policy_card expects its allowedInstitutions reference values, and the AffiliationCredential.isMemberOf
-      claim it checks against them, to both be organization DIDs — not ROR ids. No
-      standard ROR-to-DID resolution exists yet, so this is a separate, companion
-      slot rather than a reinterpretation of institutionSpecificRestriction's existing
-      pattern.
+    description: Institutions with specific restrictions associated with this record,
+      as decentralized identifiers (DIDs) rather than ROR ids. Policy Fabric (https://github.com/hasan7n/tmp-policies)'s
+      institution-specific-restriction policy_card expects its allowedInstitutions
+      reference values, and the AffiliationCredential.isMemberOf claim it checks against
+      them, to both be organization DIDs — not ROR ids. No standard ROR-to-DID resolution
+      exists yet, so this is a separate, companion slot rather than a reinterpretation
+      of institutionSpecificRestriction's existing pattern.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
     rank: 1000
     owner: Resource
@@ -613,8 +612,7 @@ attributes:
     pattern: ^did:[a-z0-9]+:.+$
   publicationMoratorium:
     name: publicationMoratorium
-    description: End date of the publication moratorium associated with the access
-      requirement.
+    description: End date of the publication moratorium associated with this record.
     comments:
     - Required when dataUseModifiers contains DUO:0000024 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -625,7 +623,7 @@ attributes:
     range: string
   researchSpecificRestrictions:
     name: researchSpecificRestrictions
-    description: Research-specific restrictions associated with the access requirement.
+    description: Research-specific restrictions associated with this record.
     comments:
     - Required when dataUseModifiers contains DUO:0000012 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -636,7 +634,7 @@ attributes:
     range: string
   timeLimitOnUse:
     name: timeLimitOnUse
-    description: Time limit on the use of the data associated with the access requirement.
+    description: Time limit on the use of the data associated with this record.
     comments:
     - Required when dataUseModifiers contains DUO:0000025 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -647,7 +645,7 @@ attributes:
     range: float
   userSpecificRestriction:
     name: userSpecificRestriction
-    description: The user-specific restrictions associated with the access requirement.
+    description: The user-specific restrictions associated with this record.
     comments:
     - Required when dataUseModifiers contains DUO:0000026 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -658,7 +656,7 @@ attributes:
     range: string
   sourceGeography:
     name: sourceGeography
-    description: The geographical source of the data associated with the access requirement.
+    description: The geographical source of the data associated with this record.
       Equivalent to DUOPlus1.
     comments:
     - Required when dataUseModifiers contains DUOPlus1 — see GovernanceMixin rules.
@@ -671,8 +669,8 @@ attributes:
     multivalued: true
   populationType:
     name: populationType
-    description: The population studied in the research associated with the access
-      requirement. Equivalent to DUOPlus2.
+    description: The population studied in the research associated with this record.
+      Equivalent to DUOPlus2.
     comments:
     - Required when dataUseModifiers contains DUOPlus2 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -684,7 +682,7 @@ attributes:
   deidentificationType:
     name: deidentificationType
     description: The type of de-identification applied to the data associated with
-      the access requirement. Equivalent to DUOPlus3.
+      this record. Equivalent to DUOPlus3.
     comments:
     - Required when dataUseModifiers contains DUOPlus3 — see GovernanceMixin rules.
     - T4FS:0000414 "de-identification" (Terminology for Food Safety, but the term
@@ -702,8 +700,8 @@ attributes:
     multivalued: true
   dataPermission:
     name: dataPermission
-    description: The permissions associated with the data under the access requirement.
-      Equivalent to DUOPlus4.
+    description: The permissions associated with the data under this record. Equivalent
+      to DUOPlus4.
     comments:
     - Required when dataUseModifiers contains DUOPlus4 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -715,8 +713,8 @@ attributes:
     multivalued: true
   dataTier:
     name: dataTier
-    description: The tier of data access associated with the access requirement. Equivalent
-      to DUOPlus5. Range is the DataTier enum (enums.yaml).
+    description: The tier of data access associated with this record. Equivalent to
+      DUOPlus5. Range is the DataTier enum (enums.yaml).
     comments:
     - Required when dataUseModifiers contains DUOPlus5 — see GovernanceMixin rules.
     - 'NCIT:C175887 "Open or Controlled Data Access Indicator" (synonym: "Data Access
@@ -734,8 +732,8 @@ attributes:
     multivalued: true
   license:
     name: license
-    description: The license under which the data associated with the access requirement
-      is shared. Equivalent to DUOPlus6.
+    description: The license under which the data associated with this record is shared.
+      Equivalent to DUOPlus6.
     comments:
     - Required when dataUseModifiers contains DUOPlus6 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
@@ -747,8 +745,8 @@ attributes:
     multivalued: true
   attribution:
     name: attribution
-    description: The attribution statement for the data associated with the access
-      requirement. Equivalent to DUOPlus7.
+    description: The attribution statement for the data associated with this record.
+      Equivalent to DUOPlus7.
     comments:
     - Required when dataUseModifiers contains DUOPlus7 — see GovernanceMixin rules.
     - SWO:9000006 "Attribution clause" (Software Ontology term, reused via the mcro
@@ -765,13 +763,13 @@ attributes:
   requiredAgreementDocumentId:
     name: requiredAgreementDocumentId
     description: 'DID of the terms/agreement document the requester must accept before
-      this access requirement''s data use modifiers are satisfied. Added to close
-      a Policy Fabric (https://github.com/hasan7n/tmp-policies) gap: its general-research-use,
-      publication-moratorium, return-to-database-or-resource, and time-limit-on-use
-      policy_cards all key their Reference Values Schema on a single requiredDocumentID,
-      which no existing slot held — publicationMoratorium and timeLimitOnUse hold
-      a date/duration, not a document identifier, so this is a new, distinct slot
-      rather than a reinterpretation of either.'
+      this record''s data use modifiers are satisfied. Added to close a Policy Fabric
+      (https://github.com/hasan7n/tmp-policies) gap: its general-research-use, publication-moratorium,
+      return-to-database-or-resource, and time-limit-on-use policy_cards all key their
+      Reference Values Schema on a single requiredDocumentID, which no existing slot
+      held — publicationMoratorium and timeLimitOnUse hold a date/duration, not a
+      document identifier, so this is a new, distinct slot rather than a reinterpretation
+      of either.'
     comments:
     - Required when dataUseModifiers contains DUO:0000042, DUO:0000024, DUO:0000029,
       or DUO:0000025 — see GovernanceMixin rules.
@@ -854,10 +852,10 @@ attributes:
     multivalued: true
   approvedProjects:
     name: approvedProjects
-    description: 'DID(s) of project(s) approved to use the data under this access
-      requirement. Added to close a Policy Fabric gap: project-specific-restriction
-      keys its Reference Values Schema on a multivalued approvedProjects list of DIDs,
-      which no existing slot held.'
+    description: 'DID(s) of project(s) approved to use the data under this record.
+      Added to close a Policy Fabric gap: project-specific-restriction keys its Reference
+      Values Schema on a multivalued approvedProjects list of DIDs, which no existing
+      slot held.'
     comments:
     - Required when dataUseModifiers contains DUO:0000027 — see GovernanceMixin rules.
     from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

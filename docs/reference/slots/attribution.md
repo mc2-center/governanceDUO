@@ -6,7 +6,7 @@ search:
 # Slot: attribution 
 
 
-_The attribution statement for the data associated with the access requirement. Equivalent to DUOPlus7._
+_The attribution statement for the data associated with this record. Equivalent to DUOPlus7._
 
 
 
@@ -94,8 +94,8 @@ URI: [governanceduo:slot/attribution](https://w3id.org/sage-bionetworks/governan
 <details>
 ```yaml
 name: attribution
-description: The attribution statement for the data associated with the access requirement.
-  Equivalent to DUOPlus7.
+description: The attribution statement for the data associated with this record. Equivalent
+  to DUOPlus7.
 comments:
 - Required when dataUseModifiers contains DUOPlus7 — see GovernanceMixin rules.
 - SWO:9000006 "Attribution clause" (Software Ontology term, reused via the mcro ontology)

@@ -6,7 +6,7 @@ search:
 # Slot: deidentificationType 
 
 
-_The type of de-identification applied to the data associated with the access requirement. Equivalent to DUOPlus3._
+_The type of de-identification applied to the data associated with this record. Equivalent to DUOPlus3._
 
 
 
@@ -95,8 +95,8 @@ URI: [governanceduo:slot/deidentificationType](https://w3id.org/sage-bionetworks
 <details>
 ```yaml
 name: deidentificationType
-description: The type of de-identification applied to the data associated with the
-  access requirement. Equivalent to DUOPlus3.
+description: The type of de-identification applied to the data associated with this
+  record. Equivalent to DUOPlus3.
 comments:
 - Required when dataUseModifiers contains DUOPlus3 — see GovernanceMixin rules.
 - T4FS:0000414 "de-identification" (Terminology for Food Safety, but the term itself

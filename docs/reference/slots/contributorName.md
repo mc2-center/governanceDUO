@@ -6,7 +6,7 @@ search:
 # Slot: contributorName 
 
 
-_The name of the person who added this access requirement._
+_The name of the person who added this record._
 
 
 
@@ -25,7 +25,7 @@ URI: [governanceduo:slot/contributorName](https://w3id.org/sage-bionetworks/gove
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [ContributionMixin](../classes/ContributionMixin.md) | Contribution/authorship tracking |  yes  |
+| [ContributionMixin](../classes/ContributionMixin.md) | Contribution/authorship tracking: who added a record and when |  yes  |
 | [AccessRequirement](../classes/AccessRequirement.md) | Representation of a Synapse Access Requirement and its relationships to entit... |  no  |
 | [IRB](../classes/IRB.md) | An Institutional Review Board (or equivalent Ethics Review Board) approval re... |  no  |
 | [ConsentGroup](../classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |  no  |
@@ -92,7 +92,7 @@ URI: [governanceduo:slot/contributorName](https://w3id.org/sage-bionetworks/gove
 <details>
 ```yaml
 name: contributorName
-description: The name of the person who added this access requirement.
+description: The name of the person who added this record.
 comments:
 - prov:wasAttributedTo relates a prov:Entity to a prov:Agent; this slot holds a literal
   name rather than an Agent reference, so the mapping is close, not exact.

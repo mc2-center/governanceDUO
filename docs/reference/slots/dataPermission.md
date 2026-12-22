@@ -6,7 +6,7 @@ search:
 # Slot: dataPermission 
 
 
-_The permissions associated with the data under the access requirement. Equivalent to DUOPlus4._
+_The permissions associated with the data under this record. Equivalent to DUOPlus4._
 
 
 
@@ -93,8 +93,8 @@ URI: [governanceduo:slot/dataPermission](https://w3id.org/sage-bionetworks/gover
 <details>
 ```yaml
 name: dataPermission
-description: The permissions associated with the data under the access requirement.
-  Equivalent to DUOPlus4.
+description: The permissions associated with the data under this record. Equivalent
+  to DUOPlus4.
 comments:
 - Required when dataUseModifiers contains DUOPlus4 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

@@ -6,7 +6,7 @@ search:
 # Slot: license 
 
 
-_The license under which the data associated with the access requirement is shared. Equivalent to DUOPlus6._
+_The license under which the data associated with this record is shared. Equivalent to DUOPlus6._
 
 
 
@@ -93,8 +93,8 @@ URI: [governanceduo:slot/license](https://w3id.org/sage-bionetworks/governance-d
 <details>
 ```yaml
 name: license
-description: The license under which the data associated with the access requirement
-  is shared. Equivalent to DUOPlus6.
+description: The license under which the data associated with this record is shared.
+  Equivalent to DUOPlus6.
 comments:
 - Required when dataUseModifiers contains DUOPlus6 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

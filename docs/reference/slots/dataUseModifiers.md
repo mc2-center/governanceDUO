@@ -6,7 +6,7 @@ search:
 # Slot: dataUseModifiers 
 
 
-_A list of data use modifiers that apply to the access requirement. Includes real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see README) and the literal value "Pending Annotation"._
+_A list of data use modifiers that apply to this record. Includes real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see README) and the literal value "Pending Annotation"._
 
 
 
@@ -89,8 +89,8 @@ URI: [governanceduo:slot/dataUseModifiers](https://w3id.org/sage-bionetworks/gov
 <details>
 ```yaml
 name: dataUseModifiers
-description: A list of data use modifiers that apply to the access requirement. Includes
-  real Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see README)
+description: A list of data use modifiers that apply to this record. Includes real
+  Data Use Ontology (DUO) terms plus Sage-local DUOPlus1-7 extensions (see README)
   and the literal value "Pending Annotation".
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 rank: 1000

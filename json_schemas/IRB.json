@@ -20,11 +20,11 @@
       "type": "array"
     },
     "contributionDate": {
-      "description": "The date on which the access requirement was added.",
+      "description": "The date on which this record was added.",
       "type": "string"
     },
     "contributorName": {
-      "description": "The name of the person who added this access requirement.",
+      "description": "The name of the person who added this record.",
       "type": "string"
     },
     "id": {

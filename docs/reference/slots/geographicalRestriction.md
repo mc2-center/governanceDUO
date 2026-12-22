@@ -6,7 +6,7 @@ search:
 # Slot: geographicalRestriction 
 
 
-_The specific geographic region(s) to which use is limited by the access requirement._
+_The specific geographic region(s) to which use is limited by this record._
 
 
 
@@ -93,8 +93,7 @@ URI: [governanceduo:slot/geographicalRestriction](https://w3id.org/sage-bionetwo
 <details>
 ```yaml
 name: geographicalRestriction
-description: The specific geographic region(s) to which use is limited by the access
-  requirement.
+description: The specific geographic region(s) to which use is limited by this record.
 comments:
 - Required when dataUseModifiers contains DUO:0000022 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

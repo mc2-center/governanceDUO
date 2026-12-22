@@ -6,7 +6,7 @@ search:
 # Slot: researchSpecificRestrictions 
 
 
-_Research-specific restrictions associated with the access requirement._
+_Research-specific restrictions associated with this record._
 
 
 
@@ -92,7 +92,7 @@ URI: [governanceduo:slot/researchSpecificRestrictions](https://w3id.org/sage-bio
 <details>
 ```yaml
 name: researchSpecificRestrictions
-description: Research-specific restrictions associated with the access requirement.
+description: Research-specific restrictions associated with this record.
 comments:
 - Required when dataUseModifiers contains DUO:0000012 — see GovernanceMixin rules.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo

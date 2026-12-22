@@ -6,7 +6,7 @@ search:
 # Slot: institutionDids 
 
 
-_Institutions with specific restrictions associated with the access requirement, as decentralized identifiers (DIDs) rather than ROR ids. Policy Fabric (https://github.com/hasan7n/tmp-policies)'s institution-specific-restriction policy_card expects its allowedInstitutions reference values, and the AffiliationCredential.isMemberOf claim it checks against them, to both be organization DIDs — not ROR ids. No standard ROR-to-DID resolution exists yet, so this is a separate, companion slot rather than a reinterpretation of institutionSpecificRestriction's existing pattern._
+_Institutions with specific restrictions associated with this record, as decentralized identifiers (DIDs) rather than ROR ids. Policy Fabric (https://github.com/hasan7n/tmp-policies)'s institution-specific-restriction policy_card expects its allowedInstitutions reference values, and the AffiliationCredential.isMemberOf claim it checks against them, to both be organization DIDs — not ROR ids. No standard ROR-to-DID resolution exists yet, so this is a separate, companion slot rather than a reinterpretation of institutionSpecificRestriction's existing pattern._
 
 
 
@@ -96,7 +96,7 @@ URI: [governanceduo:slot/institutionDids](https://w3id.org/sage-bionetworks/gove
 <details>
 ```yaml
 name: institutionDids
-description: Institutions with specific restrictions associated with the access requirement,
+description: Institutions with specific restrictions associated with this record,
   as decentralized identifiers (DIDs) rather than ROR ids. Policy Fabric (https://github.com/hasan7n/tmp-policies)'s
   institution-specific-restriction policy_card expects its allowedInstitutions reference
   values, and the AffiliationCredential.isMemberOf claim it checks against them, to

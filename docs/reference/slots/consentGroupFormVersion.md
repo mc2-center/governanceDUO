@@ -55,7 +55,7 @@ URI: [governanceduo:slot/consentGroupFormVersion](https://w3id.org/sage-bionetwo
 
 ## See Also
 
-* [https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference](https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference)
+* [https://hl7.org/fhir/R5/consent-definitions.html#Consent.policyBasis](https://hl7.org/fhir/R5/consent-definitions.html#Consent.policyBasis)
 
 
 
@@ -91,7 +91,7 @@ name: consentGroupFormVersion
 description: The version of the consent form that the group signed.
 from_schema: https://w3id.org/sage-bionetworks/governance-duo/governance_duo
 see_also:
-- https://hl7.org/fhir/R5/consent-definitions.html#Consent.sourceReference
+- https://hl7.org/fhir/R5/consent-definitions.html#Consent.policyBasis
 rank: 1000
 domain_of:
 - ConsentGroup

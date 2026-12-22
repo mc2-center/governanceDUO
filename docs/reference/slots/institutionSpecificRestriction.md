@@ -6,7 +6,7 @@ search:
 # Slot: institutionSpecificRestriction 
 
 
-_Institutions with specific restrictions associated with the access requirement. Provide the institution ROR ID in format ROR:id. Provide multiple entries as a comma-separated list. ROR IDs can be found here: https://ror.org/search_
+_Institutions with specific restrictions associated with this record. Provide the institution ROR ID in format ROR:id. Provide multiple entries as a comma-separated list. ROR IDs can be found here: https://ror.org/search_
 
 
 
@@ -100,7 +100,7 @@ URI: [governanceduo:slot/institutionSpecificRestriction](https://w3id.org/sage-b
 <details>
 ```yaml
 name: institutionSpecificRestriction
-description: 'Institutions with specific restrictions associated with the access requirement.
+description: 'Institutions with specific restrictions associated with this record.
   Provide the institution ROR ID in format ROR:id. Provide multiple entries as a comma-separated
   list. ROR IDs can be found here: https://ror.org/search'
 comments:

@@ -20,7 +20,7 @@ Name: governance_duo
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Resource](classes/Resource.md) | Information that is relevant to resource access conditions |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Schema](classes/Schema.md) | Information that is relevant to resource access conditions |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Study](classes/Study.md) | Studies associated with a grant |
-| [ContributionMixin](classes/ContributionMixin.md) | Contribution/authorship tracking |
+| [ContributionMixin](classes/ContributionMixin.md) | Contribution/authorship tracking: who added a record and when |
 | [CredentialRequirement](classes/CredentialRequirement.md) | One credential type a Policy Fabric policy_card requires the requester to pre... |
 | [GovernanceMixin](classes/GovernanceMixin.md) | DUO-based data-use-modifier vocabulary and its conditional-requirement rules,... |
 | [PolicyCardBinding](classes/PolicyCardBinding.md) | One row per verified tmp-policies policy_cards/<name>/ folder: which DUO code... |
@@ -41,19 +41,19 @@ Name: governance_duo
 | [activationValue](slots/activationValue.md) | The value of Synapse annotation recorded under activatedByAttribute that will... |
 | [allowedAccountTypes](slots/allowedAccountTypes.md) | Account type(s) permitted to access the data (checked against UserPlatformCre... |
 | [allowedPurposes](slots/allowedPurposes.md) | Research purpose term(s) for which use is allowed |
-| [approvedProjects](slots/approvedProjects.md) | DID(s) of project(s) approved to use the data under this access requirement |
+| [approvedProjects](slots/approvedProjects.md) | DID(s) of project(s) approved to use the data under this record |
 | [approvedUsers](slots/approvedUsers.md) | Identifier(s) of specifically approved users |
 | [assetBindings](slots/assetBindings.md) | Policy Fabric Asset-registry DID(s), each paired with the Synapse entity id i... |
 | [assetDid](slots/assetDid.md) | The Policy Fabric Asset-registry DID for synapseId |
-| [attribution](slots/attribution.md) | The attribution statement for the data associated with the access requirement |
+| [attribution](slots/attribution.md) | The attribution statement for the data associated with this record |
 | [bindings](slots/bindings.md) |  |
 | [capabilityOperation](slots/capabilityOperation.md) | The "name" field of the Capability Granted this policy_card's Rego emits on s... |
-| [collaborationRequired](slots/collaborationRequired.md) | If collaboration is required for the access requirement, provide the PI email... |
+| [collaborationRequired](slots/collaborationRequired.md) | If collaboration is required for this record, provide the PI email address |
 | [concreteType](slots/concreteType.md) | Which kind of Access Requirement this is (ACCESS_REQUIREMENT |
 | [consentGroupAgeMax](slots/consentGroupAgeMax.md) | The highest age of the participants in the consent group, in years |
 | [consentGroupAgeMin](slots/consentGroupAgeMin.md) | The lowest age of the participants in the consent group, in years |
 | [consentGroupDescription](slots/consentGroupDescription.md) | A description of the consent group |
-| [consentGroupDiseases](slots/consentGroupDiseases.md) | The diseases of the participants in the consent group |
+| [consentGroupDiseases](slots/consentGroupDiseases.md) | The diseases or conditions that the participants in the consent group have |
 | [consentGroupFormReference](slots/consentGroupFormReference.md) | A reference to the consent form |
 | [consentGroupFormVersion](slots/consentGroupFormVersion.md) | The version of the consent form that the group signed |
 | [consentGroupName](slots/consentGroupName.md) | The name of the consent group |
@@ -63,31 +63,31 @@ Name: governance_duo
 | [consentGroupRegulatoryBasis](slots/consentGroupRegulatoryBasis.md) | The regulation or policy that is the legal basis of the consent |
 | [consentGroupSex](slots/consentGroupSex.md) | The sex of the participants in the consent group |
 | [consentGroupStatus](slots/consentGroupStatus.md) | The status of the consent for this group |
-| [contributionDate](slots/contributionDate.md) | The date on which the access requirement was added |
-| [contributorName](slots/contributorName.md) | The name of the person who added this access requirement |
+| [contributionDate](slots/contributionDate.md) | The date on which this record was added |
+| [contributorName](slots/contributorName.md) | The name of the person who added this record |
 | [createdBy](slots/createdBy.md) | Synapse numeric user id of the record's creator |
 | [createdOn](slots/createdOn.md) | When the record was created (epoch milliseconds in the source Synapse tables) |
 | [credentialType](slots/credentialType.md) |  |
 | [currentRevNum](slots/currentRevNum.md) | The current revision number of the record (ACCESS_REQUIREMENT |
-| [dataPermission](slots/dataPermission.md) | The permissions associated with the data under the access requirement |
-| [dataTier](slots/dataTier.md) | The tier of data access associated with the access requirement |
+| [dataPermission](slots/dataPermission.md) | The permissions associated with the data under this record |
+| [dataTier](slots/dataTier.md) | The tier of data access associated with this record |
 | [dataTypeKey](slots/dataTypeKey.md) | The annotation key applied to a Synapse entity that contains a data type iden... |
 | [dataTypeValue](slots/dataTypeValue.md) | The value that will be assigned to the key provided under dataTypeKey |
 | [dataUseModifier](slots/dataUseModifier.md) | The DUO code (or Sage DUOPlus extension) this binding documents |
-| [dataUseModifiers](slots/dataUseModifiers.md) | A list of data use modifiers that apply to the access requirement |
-| [deidentificationType](slots/deidentificationType.md) | The type of de-identification applied to the data associated with the access ... |
-| [diseaseSpecificResearch](slots/diseaseSpecificResearch.md) | The type(s) of disease research allowed by this access requirement |
+| [dataUseModifiers](slots/dataUseModifiers.md) | A list of data use modifiers that apply to this record |
+| [deidentificationType](slots/deidentificationType.md) | The type of de-identification applied to the data associated with this record |
+| [diseaseSpecificResearch](slots/diseaseSpecificResearch.md) | The type(s) of disease research that the data-use terms of this record allow |
 | [entityIdList](slots/entityIdList.md) | Synapse ID(s) for Synapse container(s) (e |
 | [etag](slots/etag.md) | Entity tag for optimistic concurrency control (a 36-character UUID) (ACCESS_R... |
-| [geographicalRestriction](slots/geographicalRestriction.md) | The specific geographic region(s) to which use is limited by the access requi... |
+| [geographicalRestriction](slots/geographicalRestriction.md) | The specific geographic region(s) to which use is limited by this record |
 | [grantAnnotationKey](slots/grantAnnotationKey.md) | The annotation key applied to a Synapse entity that contains a grant identifi... |
 | [grantAnnotationValue](slots/grantAnnotationValue.md) | The value that will be assigned to the key provided under grantAnnotationKey |
 | [grantNumber](slots/grantNumber.md) | The identifier associated with the award funding this study |
 | [guardianDataSource](slots/guardianDataSource.md) | The data path/source configured for this asset's Guardian |
 | [guardianUrl](slots/guardianUrl.md) | The deployed Guardian service URL for this asset |
 | [id](slots/id.md) | A unique identifier for this record |
-| [institutionDids](slots/institutionDids.md) | Institutions with specific restrictions associated with the access requiremen... |
-| [institutionSpecificRestriction](slots/institutionSpecificRestriction.md) | Institutions with specific restrictions associated with the access requiremen... |
+| [institutionDids](slots/institutionDids.md) | Institutions with specific restrictions associated with this record, as decen... |
+| [institutionSpecificRestriction](slots/institutionSpecificRestriction.md) | Institutions with specific restrictions associated with this record |
 | [irbApprovalDate](slots/irbApprovalDate.md) | The date this IRB approval was granted |
 | [irbApprovalStatus](slots/irbApprovalStatus.md) | The current status of this IRB approval |
 | [irbAssociatedProjects](slots/irbAssociatedProjects.md) | Synapse Project id(s) this IRB approval covers directly, for cases not alread... |
@@ -97,30 +97,30 @@ Name: governance_duo
 | [irbProtocolNumber](slots/irbProtocolNumber.md) | The IRB's own protocol or registration number for this approval, as assigned ... |
 | [isTwoFaRequired](slots/isTwoFaRequired.md) | Whether two-factor authentication is required (ACCESS_REQUIREMENT |
 | [keyIsMultivalued](slots/keyIsMultivalued.md) | True if this referenceValueKey's own policy_data_schema |
-| [license](slots/license.md) | The license under which the data associated with the access requirement is sh... |
+| [license](slots/license.md) | The license under which the data associated with this record is shared |
 | [name](slots/name.md) | A Synapse-native display name (ACCESS_REQUIREMENT |
 | [nonprofitLegalForms](slots/nonprofitLegalForms.md) | Legal entity form(s) qualifying as not-for-profit, coded per ISO 20275:2017 (... |
 | [notAfter](slots/notAfter.md) | ISO-8601 datetime after which use is no longer permitted |
 | [notes](slots/notes.md) | Free-text notes — used in particular to record why sourceSlot is left unset (... |
 | [policyCardName](slots/policyCardName.md) | The literal tmp-policies policy_cards/<name>/ folder name, e |
 | [policyContractDid](slots/policyContractDid.md) | The DID of the deployed rego_policy_agent/rego_token contract pair once this ... |
-| [populationType](slots/populationType.md) | The population studied in the research associated with the access requirement |
+| [populationType](slots/populationType.md) | The population studied in the research associated with this record |
 | [prohibitedPurposes](slots/prohibitedPurposes.md) | Research purpose term(s) for which use is explicitly disallowed |
-| [publicationMoratorium](slots/publicationMoratorium.md) | End date of the publication moratorium associated with the access requirement |
+| [publicationMoratorium](slots/publicationMoratorium.md) | End date of the publication moratorium associated with this record |
 | [referenceValueKey](slots/referenceValueKey.md) | One of the containing binding's referenceValueKeys, e |
 | [referenceValueKeys](slots/referenceValueKeys.md) | The policy_data_schema |
 | [referenceValueSources](slots/referenceValueSources.md) |  |
 | [registeredSchemaUrl](slots/registeredSchemaUrl.md) | URL associated with the annotation schema that will be applied to the resourc... |
-| [requiredAgreementDocumentId](slots/requiredAgreementDocumentId.md) | DID of the terms/agreement document the requester must accept before this acc... |
+| [requiredAgreementDocumentId](slots/requiredAgreementDocumentId.md) | DID of the terms/agreement document the requester must accept before this rec... |
 | [requiredClaims](slots/requiredClaims.md) | Dot-path claim name(s) this policy_card's Rego logic actually reads, e |
 | [requiredCredentials](slots/requiredCredentials.md) |  |
 | [requiredProfileStatuses](slots/requiredProfileStatuses.md) | Profile status value(s) a requester's account must have (checked against User... |
-| [researchSpecificRestrictions](slots/researchSpecificRestrictions.md) | Research-specific restrictions associated with the access requirement |
+| [researchSpecificRestrictions](slots/researchSpecificRestrictions.md) | Research-specific restrictions associated with this record |
 | [ResourceKey](slots/ResourceKey.md) | The identifier(s) for the Resource(s) associated with this schema |
 | [SchemaKey](slots/SchemaKey.md) | The Schema id corresponding to a registered JSON schema that describes the ac... |
 | [schemaUrl](slots/schemaUrl.md) | The registered URL associated with the access requirement JSON schema |
 | [sourceField](slots/sourceField.md) | When sourceSlot names an inlined class (e |
-| [sourceGeography](slots/sourceGeography.md) | The geographical source of the data associated with the access requirement |
+| [sourceGeography](slots/sourceGeography.md) | The geographical source of the data associated with this record |
 | [sourceSlot](slots/sourceSlot.md) | The name of the governanceDUO slot (on GovernanceMixin, Study, or the PolicyF... |
 | [speciesTypeKey](slots/speciesTypeKey.md) | The annotation key applied to a Synapse entity that contains a species identi... |
 | [speciesTypeValue](slots/speciesTypeValue.md) | The value that will be assigned to the key provided under speciesTypeKey |
@@ -139,9 +139,9 @@ Name: governance_duo
 | [studyProjectIdentifier](slots/studyProjectIdentifier.md) | The Synapse Project identifier (synID) with which this Study is related |
 | [studySampleNumber](slots/studySampleNumber.md) | The number of specimens associated with systematic investigation into a subje... |
 | [synapseId](slots/synapseId.md) | A Synapse entity id |
-| [timeLimitOnUse](slots/timeLimitOnUse.md) | Time limit on the use of the data associated with the access requirement |
+| [timeLimitOnUse](slots/timeLimitOnUse.md) | Time limit on the use of the data associated with this record |
 | [trustedIssuerDids](slots/trustedIssuerDids.md) | DID(s) of the Verifiable Credential issuer(s) this AccessRequirement's owner ... |
-| [userSpecificRestriction](slots/userSpecificRestriction.md) | The user-specific restrictions associated with the access requirement |
+| [userSpecificRestriction](slots/userSpecificRestriction.md) | The user-specific restrictions associated with this record |
 
 
 ## Enumerations

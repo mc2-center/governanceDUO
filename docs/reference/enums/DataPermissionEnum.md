@@ -27,7 +27,7 @@ URI: [governanceduo:enum/DataPermissionEnum](https://w3id.org/sage-bionetworks/g
 
 | Name | Description |
 | ---  | --- |
-| [dataPermission](../slots/dataPermission.md) | The permissions associated with the data under the access requirement |
+| [dataPermission](../slots/dataPermission.md) | The permissions associated with the data under this record |
 
 
 

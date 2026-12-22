@@ -34,7 +34,7 @@ URI: [governanceduo:enum/DeidentificationTypeEnum](https://w3id.org/sage-bionetw
 
 | Name | Description |
 | ---  | --- |
-| [deidentificationType](../slots/deidentificationType.md) | The type of de-identification applied to the data associated with the access ... |
+| [deidentificationType](../slots/deidentificationType.md) | The type of de-identification applied to the data associated with this record |
 | [studyDeidentificationType](../slots/studyDeidentificationType.md) | General description of the de-identification method |
 
 

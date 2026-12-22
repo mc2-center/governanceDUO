@@ -6,7 +6,7 @@ search:
 # Slot: requiredAgreementDocumentId 
 
 
-_DID of the terms/agreement document the requester must accept before this access requirement's data use modifiers are satisfied. Added to close a Policy Fabric (https://github.com/hasan7n/tmp-policies) gap: its general-research-use, publication-moratorium, return-to-database-or-resource, and time-limit-on-use policy_cards all key their Reference Values Schema on a single requiredDocumentID, which no existing slot held — publicationMoratorium and timeLimitOnUse hold a date/duration, not a document identifier, so this is a new, distinct slot rather than a reinterpretation of either._
+_DID of the terms/agreement document the requester must accept before this record's data use modifiers are satisfied. Added to close a Policy Fabric (https://github.com/hasan7n/tmp-policies) gap: its general-research-use, publication-moratorium, return-to-database-or-resource, and time-limit-on-use policy_cards all key their Reference Values Schema on a single requiredDocumentID, which no existing slot held — publicationMoratorium and timeLimitOnUse hold a date/duration, not a document identifier, so this is a new, distinct slot rather than a reinterpretation of either._
 
 
 
@@ -100,13 +100,12 @@ URI: [governanceduo:slot/requiredAgreementDocumentId](https://w3id.org/sage-bion
 ```yaml
 name: requiredAgreementDocumentId
 description: 'DID of the terms/agreement document the requester must accept before
-  this access requirement''s data use modifiers are satisfied. Added to close a Policy
-  Fabric (https://github.com/hasan7n/tmp-policies) gap: its general-research-use,
-  publication-moratorium, return-to-database-or-resource, and time-limit-on-use policy_cards
-  all key their Reference Values Schema on a single requiredDocumentID, which no existing
-  slot held — publicationMoratorium and timeLimitOnUse hold a date/duration, not a
-  document identifier, so this is a new, distinct slot rather than a reinterpretation
-  of either.'
+  this record''s data use modifiers are satisfied. Added to close a Policy Fabric
+  (https://github.com/hasan7n/tmp-policies) gap: its general-research-use, publication-moratorium,
+  return-to-database-or-resource, and time-limit-on-use policy_cards all key their
+  Reference Values Schema on a single requiredDocumentID, which no existing slot held
+  — publicationMoratorium and timeLimitOnUse hold a date/duration, not a document
+  identifier, so this is a new, distinct slot rather than a reinterpretation of either.'
 comments:
 - Required when dataUseModifiers contains DUO:0000042, DUO:0000024, DUO:0000029, or
   DUO:0000025 — see GovernanceMixin rules.

@@ -6,7 +6,7 @@ search:
 # Slot: contributionDate 
 
 
-_The date on which the access requirement was added._
+_The date on which this record was added._
 
 
 
@@ -25,7 +25,7 @@ URI: [governanceduo:slot/contributionDate](https://w3id.org/sage-bionetworks/gov
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [ContributionMixin](../classes/ContributionMixin.md) | Contribution/authorship tracking |  yes  |
+| [ContributionMixin](../classes/ContributionMixin.md) | Contribution/authorship tracking: who added a record and when |  yes  |
 | [AccessRequirement](../classes/AccessRequirement.md) | Representation of a Synapse Access Requirement and its relationships to entit... |  no  |
 | [IRB](../classes/IRB.md) | An Institutional Review Board (or equivalent Ethics Review Board) approval re... |  no  |
 | [ConsentGroup](../classes/ConsentGroup.md) | A cohort of individuals who consented into a study under the same consent ter... |  no  |
@@ -92,7 +92,7 @@ URI: [governanceduo:slot/contributionDate](https://w3id.org/sage-bionetworks/gov
 <details>
 ```yaml
 name: contributionDate
-description: The date on which the access requirement was added.
+description: The date on which this record was added.
 comments:
 - prov:generatedAtTime ("The time at which an entity was completely created and is
   available for use") matches this slot's semantics closely, treating the AccessRequirement

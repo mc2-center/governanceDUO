@@ -40,7 +40,8 @@ All six classes extend the abstract class `BaseEntity`. The classes use four mix
 The model also defines these enums:
 `DataUseModifierEnum`, `DataPermissionEnum`, `LicenseEnum`, `Permission`,
 `AccessRequirementType`, `DataTier`, `GeographicalRegionEnum`,
-`DeidentificationTypeEnum`, `IRBApprovalStatusEnum`, `StudyIndexDateEnum`, and
+`DeidentificationTypeEnum`, `IRBApprovalStatusEnum`, `StudyIndexDateEnum`,
+`ConsentStatusEnum`, `ConsentRegulatoryBasisEnum`, `ConsentGroupSexEnum`, and
 `CredentialTypeEnum`.
 
 Policy Fabric is part of the model. Read [Policy Fabric](docs/policy-fabric.md)
@@ -106,6 +107,12 @@ property.
 | `Study.studyDbgapAccessionId` | exact | `NCIT:C173940` "dbGaP Accession Number" |
 | `Study.grantNumber` | exact | `EVORAO:grantNumber` |
 | `Resource.registeredSchemaUrl`, `Schema.schemaUrl` | exact | `dcterms:conformsTo` |
+| `ConsentGroup.consentGroupName` | close | `NCIT:C207544` "Study Cohort Name" |
+| `ConsentGroup.consentGroupDescription` | close | `NCIT:C207542` "Study Cohort Description" |
+| `ConsentGroup.consentGroupAgeMin` | close | `NCIT:C200031` "Actual Minimum Age of Subject" |
+| `ConsentGroup.consentGroupAgeMax` | close | `NCIT:C200032` "Actual Maximum Age of Subject" |
+| `ConsentGroup.consentGroupSex` | close | `NCIT:C28421` "Sex" |
+| `ConsentGroup.consentGroupFormReference` | close | `NCIT:C16468` "Consent Form" |
 
 The `ebiswo:` prefix is `http://www.ebi.ac.uk/swo/SWO_`. The name `SWO:` is not used.
 That name is the canonical OBO Foundry Software Ontology namespace, which is a
